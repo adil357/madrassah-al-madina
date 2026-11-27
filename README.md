@@ -1,25 +1,16 @@
 # Madrassah Al Madina
 
-Prototype de l'interface du site de la Madrassah Al Madina.
+## Fonctionnalités connectées dans cette version
+- Coran : liste des 114 sourates, texte arabe, traduction française Hamidullah, audio par sourate et lecture audio par verset via AlQuran Cloud.
+- Mosquées : carte Leaflet/OpenStreetMap, recherche et filtres sur les lieux musulmans renseignés dans OpenStreetMap via Overpass.
 
-## Fichiers
-- `index.html` : structure de l'application.
-- `style.css` : thème vert, blanc et or, responsive.
-- `app.js` : navigation et contenu de démonstration.
+## Sources
+- API et textes : https://alquran.cloud/api
+- Audio : https://alquran.cloud/cdn
+- Carte : https://leafletjs.com/ et https://www.openstreetmap.org/copyright
+- Données mosquées : OpenStreetMap / Overpass API.
 
-## Lancer en local
-Ouvrir `index.html` dans un navigateur. Pour les fonctionnalités nécessitant des API navigateur, utiliser un serveur local ou HTTPS.
+Les données sont chargées en arrière-plan sans rediriger l'utilisateur hors du site. Les services tiers peuvent être temporairement indisponibles. L'annuaire OSM n'est pas exhaustif et ne doit pas être présenté comme la liste officielle de toutes les mosquées de l'île.
 
-## État actuel
-Cette version est un prototype front-end. Les pages et la navigation sont présentes, mais il n'y a pas encore d'authentification réelle, de base de données, de stockage sécurisé, de messagerie, de notifications push, de récitations audio complètes ni d'annuaire vérifié des mosquées.
-
-Ne pas utiliser ce prototype pour stocker des données personnelles d'élèves ou de familles.
-
-## Prochaines étapes
-1. Ajouter un backend et une base de données sécurisée.
-2. Mettre en place les rôles et autorisations (élève, parent, enseignant, administration, directeur, super administrateur).
-3. Intégrer les contenus religieux à partir de sources fiables et autorisées.
-4. Ajouter les modules scolaires et notifications.
-5. Déployer sous HTTPS avec politique de confidentialité et sauvegardes.
-
-Le dépôt est privé.
+## Modules encore à développer
+Authentification réelle, rôles, base de données, notes, messagerie, notifications push, documents privés, gestion des familles, cours administrables et espaces parents/enseignants nécessitent un backend sécurisé et un hébergement HTTPS. Ne pas saisir de données personnelles d'élèves dans ce prototype.
