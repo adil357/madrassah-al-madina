@@ -57,10 +57,10 @@ stage.innerHTML='<div class="quiz-head"><span class="pill">'+quizData[currentQui
 stage.querySelectorAll('[data-answer]').forEach(b=>b.onclick=()=>{if(answered)return;answered=true;const ok=Number(b.dataset.answer)===item[2];if(ok)score++;stage.querySelectorAll('[data-answer]').forEach(x=>{x.disabled=true;if(Number(x.dataset.answer)===item[2])x.classList.add('correct');else if(x===b)x.classList.add('wrong');});document.getElementById('quiz-feedback').textContent=(ok?'Bonne réponse ! ':'Pas tout à fait. ')+item[3];document.getElementById('quiz-next').disabled=false;});
 document.getElementById('quiz-next').onclick=()=>{if(index<quizData[currentQuiz].questions.length-1){index++;answered=false;renderQuestion();}else{const p=JSON.parse(localStorage.getItem('madinaQuizProgress')||'{}');p[currentQuiz]={best:Math.max(p[currentQuiz]?.best||0,score),last:score};localStorage.setItem('madinaQuizProgress',JSON.stringify(p));stage.innerHTML='<h3>Quiz terminé !</h3><div class="stat">'+score+' / '+quizData[currentQuiz].questions.length+'</div><button class="primary" id="again">Recommencer</button>';document.getElementById('again').onclick=()=>startQuiz(currentQuiz);}};
 }
-const adminButton=document.createElement('button');adminButton.className='nav-item';adminButton.dataset.schoolPage='admin';adminButton.innerHTML='✦ <span>Super administrateur</span>';nav.appendChild(adminButton);
-const spacesButton=document.createElement('button');spacesButton.className='nav-item';spacesButton.dataset.schoolPage='spaces';spacesButton.innerHTML='◉ <span>Espaces</span>';nav.appendChild(spacesButton);
-const quizButton=document.createElement('button');quizButton.className='nav-item';quizButton.dataset.schoolPage='quizzes';quizButton.innerHTML='✧ <span>Quiz & apprentissage</span>';nav.appendChild(quizButton);
-adminButton.addEventListener('click',()=>adminPage());
-spacesButton.addEventListener('click',()=>rolePage('Super administrateur'));
-quizButton.addEventListener('click',quizPage);
+const adminButton=nav.querySelector('[data-school-page="admin"]');
+const spacesButton=nav.querySelector('[data-school-page="spaces"]');
+const quizButton=nav.querySelector('[data-school-page="quizzes"]');
+adminButton?.addEventListener('click',()=>adminPage());
+spacesButton?.addEventListener('click',()=>rolePage('Super administrateur'));
+quizButton?.addEventListener('click',quizPage);
 })();
