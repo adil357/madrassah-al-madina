@@ -118,7 +118,13 @@ document.getElementById('madina-town-title').textContent='Mosquées de '+town;
 document.getElementById('madina-town-subtitle').textContent='Annuaire enregistré · affichage instantané';
 document.getElementById('madina-results').innerHTML='';
 document.getElementById('madina-search').value='';
-townPlaces=known.filter(p=>norm(p.town)===norm(town));
+const wanted=norm(town);
+townPlaces=known.filter(p=>norm(p.town)===wanted);
+if(!townPlaces.length){
+const aliases={'saint denis':'Saint-Denis','st denis':'Saint-Denis','saint denis ':'Saint-Denis'};
+const canonical=aliases[wanted]||town;
+townPlaces=known.filter(p=>norm(p.town)===norm(canonical));
+}
 renderTown();
 }
 function renderTown(){
