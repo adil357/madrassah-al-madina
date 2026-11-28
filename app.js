@@ -10,8 +10,7 @@ dashboard:{title:"Tableau de bord",html:`<h2 class="section-title">Bienvenue à 
 <div id="general-prayer-status" class="general-prayer-status" role="status">Récupération des horaires du jour…</div>
 <div class="general-prayer-grid prayer-times-grid" id="general-prayer-grid"><div data-prayer="Fajr"><b>Fadjr</b><strong>--:--:--</strong></div><div data-prayer="Dhuhr"><b>Zohr</b><strong>--:--:--</strong></div><div data-prayer="Asr"><b>Assr</b><strong>--:--:--</strong></div><div data-prayer="Maghrib"><b>Maghrib</b><strong>--:--:--</strong></div><div data-prayer="Isha"><b>Icha</b><strong>--:--:--</strong></div></div>
 <p class="general-prayer-footnote">Horaires généraux calculés pour Saint-Denis, La Réunion. Ils sont indépendants des horaires de jama’a de chaque mosquée.</p></section><div class="grid"><article class="card"><h3>Mes cours</h3><div class="stat">—</div><p>Les cours et devoirs apparaîtront ici après connexion à la base de données.</p></article><article class="card"><h3>Présences</h3><div class="stat">—</div><p>Suivi des présences et retards.</p></article><article class="card"><h3>Progression Coran</h3><div class="stat">—</div><p>Suivi de la mémorisation et des révisions.</p></article><article class="card wide"><h3>Informations</h3><p class="section-sub">Garde tes coordonnées à jour et retrouve ici l’aide pour ton compte.</p><div id="parent-contact-dashboard" hidden><form id="parent-contact-form" class="grid"><label>Prénom<input class="field" name="first_name" required autocomplete="given-name"></label><label>Nom<input class="field" name="last_name" required autocomplete="family-name"></label><label>Téléphone<input class="field" name="phone" type="tel" required autocomplete="tel"></label><label>Adresse e-mail<input class="field" name="email" type="email" required autocomplete="email"></label><div class="wide"><button class="primary" type="submit">Enregistrer mes coordonnées</button><p id="parent-contact-status" class="notice" role="status">Ces coordonnées seront visibles uniquement par les professeurs des classes de tes enfants et les membres autorisés de l’administration.</p></div></form></div><div class="notice"><b>Mot de passe oublié ?</b><p>Si tu n’arrives plus à te connecter, consulte la procédure d’aide pour retrouver l’accès à ton compte.</p><button class="action" type="button" data-open-password-help>Voir la procédure</button></div></article><article class="card"><h3>Accès rapides</h3><div class="list"><div class="list-row">Coran <span class="pill">Ouvrir</span></div><div class="list-row">Documents <span class="pill">Ouvrir</span></div><div class="list-row">Messagerie <span class="pill">Ouvrir</span></div></div></article></div>`},
-quran:{title:"Coran",html:`<h2 class="section-title">Le Saint Coran</h2><p class="section-sub">Lecture, écoute et mémorisation · القرآن الكريم</p><div class="quran-layout"><article class="card"><h3>Choisir une sourate</h3><div class="list" id="surah-list"><div class="list-row surah selected" data-surah="Al-Fatiha">1. Al-Fatiha <span class="pill">7 versets</span></div><div class="list-row surah" data-surah="Al-Baqara">2. Al-Baqara <span class="pill">286 versets</span></div><div class="list-row surah" data-surah="Al-Imran">3. Al-Imran <span class="pill">200 versets</span></div><div class="list-row surah" data-surah="An-Nisa">4. An-Nisa <span class="pill">176 versets</span></div></div><p>La liste complète des 114 sourates et les textes vérifiés seront intégrés avec une source autorisée.</p></article><article class="card"><div class="reader"><small id="reader-label">SOURATE 001 · AL-FATIHA</small><div class="arabic-text" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><p>Au nom d'Allah, le Tout Miséricordieux, le Très Miséricordieux.</p><div class="toolbar" style="justify-content:center"><button class="action" id="prev">‹</button><button class="primary" id="play">▶</button><button class="action" id="next">›</button></div><p>Récitateur : à configurer</p></div><p>Le lecteur audio et les téléchargements seront activés après intégration de fichiers de récitation autorisés.</p></article></div>`},
-duas:{title:"Douas & Kalimas",html:`<h2 class="section-title">Douas &amp; les six Kalimas</h2><p class="section-sub">Apprendre, écouter et mémoriser.</p><div class="grid"><article class="card"><h3>Douas du quotidien</h3><p>Matin et soir, repas, sommeil, protection et prières.</p></article><article class="card"><h3>Les six Kalimas</h3><p>Tayyibah, Shahadah, Tamjeed, Tawheed, Astaghfar et Radde Kufr.</p></article><article class="card"><h3>Mode apprentissage</h3><p>Écoute, répétition, mémorisation et quiz.</p></article></div><div class="empty">Les textes, traductions, translittérations et audios seront ajoutés à partir de sources vérifiées.</div>`},
+quran:{title:"Coran",html:`<h2 class="section-title">Le Saint Coran</h2><p class="section-sub">Les 114 sourates · texte arabe et traduction française verset par verset.</p><section class="quran-reader-page"><div class="quran-reader-toolbar"><label> Sourate <select id="quran-surah-select" class="field"><option value="1">Chargement des sourates…</option></select></label><label>Écriture arabe<select id="quran-font-choice" class="field"><option value="'Amiri',serif">Amiri · Naskh classique</option><option value="'Noto Naskh Arabic',serif">Noto Naskh Arabic</option><option value="'Noto Nastaliq Urdu',serif">Nastaliq</option><option value="serif">Police système</option></select></label><label class="quran-size-control">Taille arabe <input id="quran-font-size" type="range" min="24" max="52" value="36"></label><label class="quran-translation-toggle"><input id="quran-show-translation" type="checkbox" checked> Afficher la traduction</label></div><div class="quran-reader-heading"><div><span class="admin-eyebrow">LECTEUR DU CORAN</span><h3 id="quran-surah-title">Al-Fatiha</h3><p id="quran-surah-meta" class="muted">Chargement…</p></div><span class="pill">القرآن الكريم</span></div><p id="quran-reader-status" class="notice" role="status">Chargement du Coran…</p><div id="quran-verses" class="quran-verses" aria-live="polite"></div><div class="quran-reader-pagination"><button id="quran-prev" class="action" type="button" disabled>← Sourate précédente</button><button id="quran-next" class="primary" type="button" disabled>Sourate suivante →</button></div><p class="quran-source">Texte arabe et traduction du sens en français : AlQuran Cloud · Traduction de Muhammad Hamidullah. Le texte arabe est conservé tel que fourni par la source. <a href="https://alquran.cloud/terms-and-conditions" target="_blank" rel="noopener">Conditions et crédits de la source</a>.</p></section>`},duas:{title:"Douas & Kalimas",html:`<h2 class="section-title">Douas &amp; les six Kalimas</h2><p class="section-sub">Apprendre, écouter et mémoriser.</p><div class="grid"><article class="card"><h3>Douas du quotidien</h3><p>Matin et soir, repas, sommeil, protection et prières.</p></article><article class="card"><h3>Les six Kalimas</h3><p>Tayyibah, Shahadah, Tamjeed, Tawheed, Astaghfar et Radde Kufr.</p></article><article class="card"><h3>Mode apprentissage</h3><p>Écoute, répétition, mémorisation et quiz.</p></article></div><div class="empty">Les textes, traductions, translittérations et audios seront ajoutés à partir de sources vérifiées.</div>`},
 courses:{title:"Cours & devoirs",html:`<h2 class="section-title">Cours &amp; devoirs</h2><p class="section-sub">Leçons, exercices et travail à faire.</p><div class="empty">Aucun cours n'est encore connecté. Les enseignants pourront publier les leçons et devoirs dans la version avec base de données.</div>`},
 timetable:{title:"Emploi du temps",html:`<h2 class="section-title">Emploi du temps</h2><p class="section-sub">Planning hebdomadaire des classes.</p><div class="empty">L'emploi du temps apparaîtra ici après configuration des classes, salles et horaires.</div>`},
 attendance:{title:"Présences & retards",html:`<h2 class="section-title">Présences, absences &amp; retards</h2><p class="section-sub">Suivi scolaire et justificatifs.</p><div class="empty">Les absences, retards, sanctions, commentaires et justificatifs nécessitent des comptes sécurisés et une base de données.</div>`},
@@ -334,5 +333,71 @@ function renderMosques(){
  });
 }
 
-function wireQuran(){document.querySelectorAll('[data-surah]').forEach(item=>item.addEventListener('click',()=>{document.querySelectorAll('[data-surah]').forEach(x=>x.classList.remove('selected'));item.classList.add('selected');document.getElementById('reader-label').textContent='SOURATE · '+item.dataset.surah.toUpperCase();}));document.getElementById('play')?.addEventListener('click',()=>alert('Le lecteur audio sera activé lorsque les récitations autorisées seront intégrées.'));document.getElementById('prev')?.addEventListener('click',()=>alert('Navigation des versets à connecter.'));document.getElementById('next')?.addEventListener('click',()=>alert('Navigation des versets à connecter.'));}
+function wireQuran(){
+ const root=document.querySelector('.quran-reader-page');if(!root)return;
+ const select=document.getElementById('quran-surah-select');
+ const title=document.getElementById('quran-surah-title');
+ const meta=document.getElementById('quran-surah-meta');
+ const status=document.getElementById('quran-reader-status');
+ const verses=document.getElementById('quran-verses');
+ const font=document.getElementById('quran-font-choice');
+ const size=document.getElementById('quran-font-size');
+ const translationToggle=document.getElementById('quran-show-translation');
+ const prev=document.getElementById('quran-prev'),next=document.getElementById('quran-next');
+ if(root.dataset.ready==='1')return;root.dataset.ready='1';
+ const cache=new Map();let surahs=[],current=Number(localStorage.getItem('madinaQuranLastSurah')||1);
+ const fontSaved=localStorage.getItem('madinaQuranFont');if(fontSaved)font.value=fontSaved;
+ const sizeSaved=localStorage.getItem('madinaQuranFontSize');if(sizeSaved)size.value=sizeSaved;
+ const translationSaved=localStorage.getItem('madinaQuranTranslation');if(translationSaved!==null)translationToggle.checked=translationSaved!=='false';
+ function applyPreferences(){
+  verses.style.setProperty('--quran-font',font.value);
+  verses.style.setProperty('--quran-font-size',size.value+'px');
+  root.classList.toggle('translation-hidden',!translationToggle.checked);
+  localStorage.setItem('madinaQuranFont',font.value);
+  localStorage.setItem('madinaQuranFontSize',size.value);
+  localStorage.setItem('madinaQuranTranslation',String(translationToggle.checked));
+ }
+ font.addEventListener('change',applyPreferences);size.addEventListener('input',applyPreferences);translationToggle.addEventListener('change',applyPreferences);
+ async function getSurah(n){
+  if(cache.has(n))return cache.get(n);
+  const response=await fetch('https://api.alquran.cloud/v1/surah/'+n+'/editions/quran-uthmani,fr.hamidullah');
+  if(!response.ok)throw new Error('HTTP '+response.status);
+  const json=await response.json();if(json.code!==200||!Array.isArray(json.data))throw new Error('Réponse de la source invalide');
+  const ar=json.data.find(x=>x.edition?.identifier==='quran-uthmani')||json.data[0];
+  const fr=json.data.find(x=>x.edition?.identifier==='fr.hamidullah')||json.data[1];
+  if(!ar?.ayahs||!fr?.ayahs)throw new Error('Éditions arabe/français indisponibles');
+  const value={ar,fr};cache.set(n,value);return value;
+ }
+ function fillSelect(){
+  select.replaceChildren();
+  surahs.forEach(s=>{const option=document.createElement('option');option.value=s.number;option.textContent=s.number+'. '+s.englishName+' — '+s.name+' ('+s.numberOfAyahs+' versets)';select.appendChild(option);});
+ }
+ function renderVerses(data){
+  verses.replaceChildren();
+  data.ar.ayahs.forEach((ayah,i)=>{
+   const card=document.createElement('article');card.className='quran-ayah';
+   const label=document.createElement('div');label.className='quran-ayah-label';label.textContent=data.ar.number+':'+ayah.numberInSurah;
+   const arabic=document.createElement('p');arabic.className='quran-arabic-verse';arabic.dir='rtl';arabic.lang='ar';arabic.textContent=ayah.text;
+   const french=document.createElement('p');french.className='quran-french-verse';french.lang='fr';french.textContent=data.fr.ayahs[i]?.text||'Traduction indisponible pour ce verset.';
+   card.append(label,arabic,french);verses.appendChild(card);
+  });
+ }
+ async function load(n){
+  if(n<1||n>114||!surahs.length)return;
+  current=n;select.value=String(n);localStorage.setItem('madinaQuranLastSurah',String(n));
+  const info=surahs[n-1];title.textContent=info.englishName+' · '+info.name;
+  meta.textContent=info.revelationType==='Meccan'?'Sourate mecquoise · '+info.numberOfAyahs+' versets':'Sourate médinoise · '+info.numberOfAyahs+' versets';
+  status.hidden=false;status.textContent='Chargement de la sourate…';verses.setAttribute('aria-busy','true');prev.disabled=n===1;next.disabled=n===114;
+  try{const data=await getSurah(n);renderVerses(data);status.hidden=true;}
+  catch(error){console.error('[Madrassah] Quran loading failed:',error);status.textContent='Impossible de charger cette sourate. Vérifie ta connexion puis réessaie.';}
+  finally{verses.removeAttribute('aria-busy');}
+ }
+ select.addEventListener('change',()=>load(Number(select.value)));
+ prev.addEventListener('click',()=>load(current-1));next.addEventListener('click',()=>load(current+1));
+ applyPreferences();
+ fetch('https://api.alquran.cloud/v1/surah').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(json=>{
+  if(json.code!==200||!Array.isArray(json.data))throw new Error('Liste des sourates invalide');
+  surahs=json.data;fillSelect();load(Math.min(114,Math.max(1,current)));
+ }).catch(error=>{console.error('[Madrassah] Surah list failed:',error);status.textContent='La liste des sourates ne peut pas être chargée pour le moment. Réessaie plus tard.';});
+}
 showPage('dashboard');
