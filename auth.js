@@ -132,7 +132,7 @@
     }
     showError('');
     const { error } = await client.auth.resetPasswordForEmail(address, {
-      redirectTo: window.location.origin + window.location.pathname
+      redirectTo: 'https://adil357.github.io/madrassah-al-madina/'
     });
     showError(error ? "Impossible d'envoyer le lien. Vérifie la configuration e-mail Supabase." : "Si cette adresse possède un compte, un e-mail de réinitialisation va être envoyé.");
   });
