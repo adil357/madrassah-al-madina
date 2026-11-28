@@ -56,24 +56,20 @@ document.getElementById('madina-city-list').innerHTML=regions[region].map(city=>
 document.querySelectorAll('.mosque-region-hit,.mosque-region-label').forEach(el=>el.classList.toggle('active',el.dataset.region===region));
 document.querySelectorAll('[data-city]').forEach(btn=>btn.addEventListener('click',()=>showTown(btn.dataset.city)));
 }
-async function showTown(town){
+function showTown(town){
 activeTown=town;detailPanel.hidden=true;citiesPanel.hidden=true;listPanel.hidden=false;
 document.getElementById('madina-town-title').textContent='Mosquées de '+town;
-document.getElementById('madina-town-subtitle').textContent='Lieux de prière de la commune';
-document.getElementById('madina-status').textContent='Recherche des mosquées…';
-document.getElementById('madina-results').innerHTML='';document.getElementById('madina-search').value='';
+document.getElementById('madina-town-subtitle').textContent='Annuaire enregistré · affichage instantané';
+document.getElementById('madina-results').innerHTML='';
+document.getElementById('madina-search').value='';
 townPlaces=known.filter(p=>norm(p.town)===norm(town));
-const query='[out:json][timeout:25];area["name"="'+town+'"]["boundary"="administrative"]->.a;(node(area.a)["amenity"="place_of_worship"]["religion"~"muslim|islam"];way(area.a)["amenity"="place_of_worship"]["religion"~"muslim|islam"];relation(area.a)["amenity"="place_of_worship"]["religion"~"muslim|islam"];);out center tags;';
-for(const endpoint of ['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter']){
-try{const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'data='+encodeURIComponent(query)});if(!response.ok)continue;const data=await response.json();const extra=data.elements.map(e=>{const t=e.tags||{};return{name:t.name||t['name:fr']||'Mosquée sans nom',town:town,address:[t['addr:housenumber'],t['addr:street'],t['addr:postcode'],t['addr:city']||town].filter(Boolean).join(' ')};});extra.forEach(p=>{if(!townPlaces.some(k=>norm(k.name)===norm(p.name)))townPlaces.push(p);});break;}catch(e){}
-}
-if(activeTown!==town)return;renderTown();
+renderTown();
 }
 function renderTown(){
 const term=norm(document.getElementById('madina-search').value);
 const items=townPlaces.filter(p=>norm(p.name+' '+p.address).includes(term));
-document.getElementById('madina-status').textContent=items.length+' lieu(x) affiché(s) pour '+activeTown+'.';
-document.getElementById('madina-results').innerHTML=items.map((p,index)=>'<button class="mosque-row" data-place="'+index+'"><span><b>'+esc(p.name)+'</b><small>'+esc(p.address||p.town)+'</small></span><span class="mosque-chevron">›</span></button>').join('')||'<div class="empty">Aucune mosquée référencée pour cette commune pour le moment.</div>';
+document.getElementById('madina-status').textContent=items.length+' lieu(x) enregistré(s) affiché(s) pour '+activeTown+'.';
+document.getElementById('madina-results').innerHTML=items.map((p,index)=>'<button class="mosque-row" data-place="'+index+'"><span><b>'+esc(p.name)+'</b><small>'+esc(p.address||p.town)+'</small></span><span class="mosque-chevron">›</span></button>').join('')||'<div class="empty">Aucun lieu de prière enregistré pour cette commune pour le moment.</div>';
 document.querySelectorAll('[data-place]').forEach(btn=>btn.addEventListener('click',()=>showPlace(items[Number(btn.dataset.place)])));
 }
 function showPlace(place){
