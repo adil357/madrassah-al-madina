@@ -8,13 +8,13 @@ attendance:{title:"Présences & retards",html:`<h2 class="section-title">Présen
 messages:{title:"Messagerie",html:`<h2 class="section-title">Messagerie</h2><p class="section-sub">Échanges et notifications au sein de la madrassah.</p><div id="madina-notifications" class="grid"><div class="empty">Chargement des notifications…</div></div><div class="empty">Les conversations privées seront ajoutées dans une prochaine étape.</div>`},
 documents:{title:"Documents",html:`<h2 class="section-title">Documents</h2><p class="section-sub">Fichiers utiles et ressources pédagogiques.</p><div class="empty">Les documents téléchargeables seront classés par catégorie et accessibles selon les autorisations.</div>`},
 enrollment:{title:"Inscriptions",html:`<h2 class="section-title">Espace inscriptions</h2><p class="section-sub">Préparer la rentrée à la Madrassah Al Madina.</p><div class="card"><h3>Première inscription</h3><p>La première inscription se fait directement sur place à la madrassah.</p><div class="list"><div class="list-row">Date de rentrée <span class="pill">À renseigner</span></div><div class="list-row">Documents à fournir <span class="pill">À ajouter</span></div><div class="list-row">Horaires d'accueil <span class="pill">À renseigner</span></div></div></div>`},
-mosques:{title:"Mosquées de La Réunion",html:'<h2 class="section-title">Mosquées de La Réunion</h2><p class="section-sub">Choisis une région, puis une commune pour découvrir les mosquées et leurs informations.</p><div id="mosque-directory"></div>'},
+qibla:{title:"Direction de la Qibla",html:`<h2 class="section-title">Direction de la Qibla</h2><p class="section-sub">Trouvez la direction de la Kaaba à La Mecque depuis votre position.</p><section class="qibla-card card"><div class="qibla-compass-wrap"><div class="qibla-compass" id="qibla-compass"><span class="qibla-north">N</span><span class="qibla-east">E</span><span class="qibla-south">S</span><span class="qibla-west">O</span><div class="qibla-needle" id="qibla-needle"><span>▲</span></div><div class="qibla-center">🕋</div></div></div><div class="qibla-info"><span class="qibla-kicker">DIRECTION DE LA MECQUE</span><strong id="qibla-bearing">--°</strong><p id="qibla-direction-status" role="status">Appuyez sur le bouton pour déterminer votre position.</p><button class="primary" id="qibla-locate" type="button">Détecter ma position</button><button class="action" id="qibla-calibrate" type="button" hidden>Activer la boussole</button><p class="qibla-help">Pour utiliser la boussole, autorisez la localisation et, si votre téléphone le demande, l’accès aux capteurs de mouvement. Tenez votre téléphone à plat et éloignez-le des objets métalliques.</p></div></section>`},mosques:{title:"Mosquées de La Réunion",html:'<h2 class="section-title">Mosquées de La Réunion</h2><p class="section-sub">Choisis une région, puis une commune pour découvrir les mosquées et leurs informations.</p><div id="mosque-directory"></div>'},
 "password-help":{title:"En cas d’oubli de mot de passe",html:`<h2 class="section-title">En cas d’oubli de mot de passe</h2><p class="section-sub">Tous les membres peuvent demander un lien sécurisé pour choisir un nouveau mot de passe.</p><div class="card"><form id="madina-menu-recovery"><label for="madina-menu-recovery-email">Adresse e-mail du compte</label><input id="madina-menu-recovery-email" class="field" type="email" autocomplete="email" required placeholder="nom@exemple.com"><button class="primary" type="submit">Recevoir le lien de réinitialisation</button><p id="madina-menu-recovery-status" class="notice" role="status">Un lien sera envoyé à l’adresse associée au compte.</p></form></div>`},
 teachers:{title:"Informations sur les professeurs",html:`<h2 class="section-title">Informations sur les professeurs</h2><p class="section-sub">Retrouve ici les coordonnées professionnelles communiquées par l’équipe pédagogique.</p><div class="card"><div class="empty">Les fiches des professeurs (nom, prénom, e-mail et téléphone) seront affichées ici dès qu’elles auront été renseignées et validées par la madrassah.</div><p class="section-sub">Seules les coordonnées autorisées à être diffusées seront publiées.</p></div>`},
 settings:{title:"Paramètres",html:`<h2 class="section-title">Paramètres</h2><p class="section-sub">Préférences de l'interface.</p><div class="card"><h3>Langue</h3><p>Français par défaut. Les interfaces arabe (RTL) et anglais seront ajoutées progressivement.</p><div class="toolbar"><button class="action" data-lang="Français">Français</button><button class="action" data-lang="العربية">العربية</button><button class="action" data-lang="English">English</button></div></div>`}
 };
 const content=document.getElementById('page-content');
-function showPage(key){const page=pages[key]||pages.dashboard;document.getElementById('page-title').textContent=page.title;document.getElementById('crumb').textContent=page.title;content.innerHTML=page.html;document.querySelectorAll('.nav-item[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===key));if(key==='quran')wireQuran();if(key==='dashboard')loadParentContactForm();if(key==='dashboard')initPrayerDashboard();if(key==='parent-contacts')loadTeacherParentContacts();if(key==='messages')loadContactNotifications();content.querySelector('[data-open-password-help]')?.addEventListener('click',()=>showPage('password-help'));}
+function showPage(key){const page=pages[key]||pages.dashboard;document.getElementById('page-title').textContent=page.title;document.getElementById('crumb').textContent=page.title;content.innerHTML=page.html;document.querySelectorAll('.nav-item[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===key));if(key==='quran')wireQuran();if(key==='dashboard')loadParentContactForm();if(key==='dashboard')initPrayerDashboard();if(key==='qibla')initQiblaPage();if(key==='parent-contacts')loadTeacherParentContacts();if(key==='messages')loadContactNotifications();content.querySelector('[data-open-password-help]')?.addEventListener('click',()=>showPage('password-help'));}
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
 document.getElementById('logout').addEventListener('click',()=>alert('La déconnexion réelle sera disponible après la mise en place de l’authentification sécurisée.'));
 document.getElementById('today').textContent=new Intl.DateTimeFormat('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date());
@@ -62,6 +62,59 @@ function initPrayerDashboard(){
  loadPrayerTimes().then(tick);tick();prayerClockTimer=setInterval(tick,1000);
 }
 
+function initQiblaPage(){
+ const locate=document.getElementById('qibla-locate');if(!locate)return;
+ const bearingLabel=document.getElementById('qibla-bearing'),status=document.getElementById('qibla-direction-status'),needle=document.getElementById('qibla-needle'),calibrate=document.getElementById('qibla-calibrate');
+ let qiblaBearing=null,heading=null,orientationStarted=false;
+ const kaaba={lat:21.422487,lng:39.826206};
+ const toRad=x=>x*Math.PI/180,toDeg=x=>x*180/Math.PI;
+ function calculateBearing(lat,lng){
+  const p1=toRad(lat),p2=toRad(kaaba.lat),dl=toRad(kaaba.lng-lng);
+  const y=Math.sin(dl)*Math.cos(p2),x=Math.cos(p1)*Math.sin(p2)-Math.sin(p1)*Math.cos(p2)*Math.cos(dl);
+  return (toDeg(Math.atan2(y,x))+360)%360;
+ }
+ function update(){
+  if(qiblaBearing===null)return;
+  bearingLabel.textContent=Math.round(qiblaBearing)+'°';
+  if(heading===null){needle.style.transform='rotate('+qiblaBearing+'deg)';return;}
+  needle.style.transform='rotate('+(qiblaBearing-heading)+'deg)';
+  status.textContent='Position trouvée. Tournez votre téléphone jusqu’à ce que la flèche pointe vers le haut.';
+ }
+ function onOrientation(event){
+  let h=null;
+  if(typeof event.webkitCompassHeading==='number')h=event.webkitCompassHeading;
+  else if(typeof event.alpha==='number')h=(360-event.alpha)%360;
+  if(h!==null){heading=h;update();}
+ }
+ async function startCompass(){
+  if(orientationStarted)return;
+  try{
+   if(typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function'){
+    const permission=await DeviceOrientationEvent.requestPermission();
+    if(permission!=='granted'){status.textContent='Autorisation de la boussole refusée. Vous pouvez tout de même lire l’angle de la Qibla.';return;}
+   }
+   if(!('DeviceOrientationEvent'in window)){status.textContent='La boussole n’est pas prise en charge par cet appareil. Utilisez l’angle affiché.';return;}
+   window.addEventListener('deviceorientation',onOrientation,true);
+   orientationStarted=true;
+   status.textContent='Boussole activée. Tenez le téléphone à plat.';
+  }catch(error){status.textContent='Impossible d’activer la boussole. Vérifiez les autorisations de votre téléphone.';}
+ }
+ locate.addEventListener('click',()=>{
+  if(!navigator.geolocation){status.textContent='La géolocalisation n’est pas disponible sur cet appareil.';return;}
+  locate.disabled=true;locate.textContent='Localisation en cours…';status.textContent='Recherche de votre position…';
+  navigator.geolocation.getCurrentPosition(async position=>{
+   qiblaBearing=calculateBearing(position.coords.latitude,position.coords.longitude);
+   update();locate.disabled=false;locate.textContent='Actualiser ma position';
+   status.textContent='Votre position a été trouvée. Activez la boussole pour orienter la flèche en direct.';
+   calibrate.hidden=false;
+   await startCompass();
+  },error=>{
+   locate.disabled=false;locate.textContent='Réessayer';
+   status.textContent=error.code===1?'Autorisez la localisation dans les réglages de votre navigateur pour calculer la Qibla.':'Position introuvable. Vérifiez votre connexion et réessayez.';
+  },{enableHighAccuracy:true,timeout:15000,maximumAge:60000});
+ });
+ calibrate.addEventListener('click',startCompass);
+}
 async function loadParentContactForm(){
  const role=(window.madinaProfile?.role||'').toLowerCase();
  const panel=document.getElementById('parent-contact-dashboard');
