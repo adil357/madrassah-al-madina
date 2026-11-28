@@ -87,6 +87,7 @@ Saint-Benoît~Mosquee Al It-Tihad~ZI Bras Fuzil~6 rue des Violettes~04:30,12:40,
 La Plaine-des-Palmistes~Ibadat Khana Daarous Salam~~11 rue Arzal Adolphe~04:50,13:00,13:00,17:30,20:25~Oui~28/11/2026
 Commune inconnue~Oumar-Farouq~~Rue du General Lambert~05:00,13:15,13:00,17:15,20:30~Oui~Synchronisé avec l'écran de la mosquée`.split('\n').map(line=>{const [town,name,quartier,address,times,salle,updated]=line.split('~');return {town,name,quartier,address,times:times.split(','),salle,updated};});
 window.madinaMosquePrayerData = prayerRows;
+if(document.getElementById('page-title')?.textContent==='Tableau de bord')window.initPrayerDashboard?.();
 async function mosques(){
 const root=document.getElementById('page-content');
 const regions={'Nord':['Saint-Denis','Sainte-Marie','Sainte-Suzanne'],'Sud':['Saint-Pierre','Le Tampon','La Plaine-des-Cafres','Saint-Joseph','Petite-Île','Saint-Louis','L’Étang-Salé','Les Avirons','Entre-Deux','Cilaos','Saint-Philippe'],'Est':['Saint-André','Bras-Panon','Saint-Benoît','Sainte-Rose','Salazie','La Plaine-des-Palmistes'],'Ouest':['Saint-Paul','Le Port','La Possession','Trois-Bassins','Saint-Leu']};
