@@ -6,8 +6,9 @@
   <meta name="theme-color" content="#103f34">
   <meta name="description" content="Espace numérique de la Madrassah Al Madina.">
   <title>Madrassah Al Madina</title>
-  <link rel="stylesheet" href="style.css?v=20261128-authfix">
-  <style>.app-shell{display:none!important}body.authenticated .app-shell{display:flex!important}.app-shell[hidden]{display:none!important}</style>
+  <link rel="stylesheet" href="style.css?v=20261128-authfix3">
+  <script>document.documentElement.dataset.auth="loading"</script>
+  <style>html:not([data-auth="app"]) .app-shell{display:none!important}</style>
 </head>
 <body>
   <div class="app-shell">
@@ -47,6 +48,6 @@
   <script src="features.js"></script>
   <script src="school.js?v=20261127-2"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="auth.js?v=20261128-authfix2"></script>
+  <script src="auth.js?v=20261128-authfix3"></script>
 </body>
 </html>
