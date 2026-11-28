@@ -29,8 +29,8 @@ const root=document.getElementById('page-content');
 const regions={'Nord':['Saint-Denis','Sainte-Marie','Sainte-Suzanne'],'Sud':['Saint-Pierre','Le Tampon','Saint-Joseph','Petite-Île','Saint-Louis','L’Étang-Salé','Les Avirons','Entre-Deux','Cilaos','Saint-Philippe'],'Est':['Saint-André','Bras-Panon','Saint-Benoît','Sainte-Rose','Salazie','La Plaine-des-Palmistes'],'Ouest':['Saint-Paul','Le Port','La Possession','Trois-Bassins','Saint-Leu']};
 const known=[
 {name:'Masdjid Sainte-Marie',town:'Sainte-Marie',address:'Centre-Ville'},
-{name:"Salle de priere de l'aeroport",town:'Sainte-Marie',address:"Aeroport Roland-Garros"},
-{name:'Bait Al-Beausejour',town:'Sainte-Marie',address:'Beausejour'},
+{name:"Salle de prière de l'aéroport",town:'Sainte-Marie',address:"Aeroport Roland-Garros"},
+{name:'Bait Al-Beauséjour',town:'Sainte-Marie',address:'Beausejour'},
 {name:'Mousallah Sainte-Suzanne',town:'Sainte-Suzanne',address:'Rue de la Cayenne',times:[['Fadjr','04:20'],['Zohr','12:45'],['Joumm.','13:00'],['Assr','16:35'],['Icha','20:10']],updated:'25/11/2026'}
 ];
 root.innerHTML='<div class="mosque-directory">'+
