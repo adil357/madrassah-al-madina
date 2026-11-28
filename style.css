@@ -154,3 +154,17 @@ h1,h2,h3,.section-title,.card h3{font-family:'DM Sans',Arial,sans-serif!importan
 .prayer-times-grid .prayer-maghrib{border-color:#58d9d0;background:#17413e}
 .prayer-source{color:#9eafad!important;font-size:10px!important;text-align:center;margin:13px 0 0!important}
 @media(max-width:650px){.prayer-dashboard{padding:17px}.prayer-dashboard-top{align-items:stretch;flex-direction:column}.prayer-next{min-width:0}.prayer-times-grid{gap:5px}.prayer-times-grid>div{padding:10px 3px}.prayer-times-grid b{font-size:10px}.prayer-times-grid span{font-size:15px}}
+
+/* Direction de la Qibla */
+.qibla-card{display:grid;grid-template-columns:minmax(240px,.9fr) minmax(280px,1.1fr);gap:30px;align-items:center;max-width:900px;padding:30px}
+.qibla-compass-wrap{display:grid;place-items:center;padding:12px}
+.qibla-compass{width:min( min(68vw,320px), 320px);aspect-ratio:1;border:8px solid #e3eee8;border-radius:50%;background:radial-gradient(circle,#fff 57%,#f0f6f2 58%,#fff 72%);position:relative;box-shadow:0 10px 35px #103f3418,inset 0 0 0 1px #d8e6dd}
+.qibla-compass:before,.qibla-compass:after{content:"";position:absolute;background:#d7e4dc;left:50%;top:8%;bottom:8%;width:1px;transform:translateX(-50%)}
+.qibla-compass:after{top:50%;left:8%;right:8%;bottom:auto;width:auto;height:1px;transform:none}
+.qibla-north,.qibla-east,.qibla-south,.qibla-west{position:absolute;font-weight:700;color:#547065;font-size:13px;z-index:2}
+.qibla-north{top:12px;left:50%;transform:translateX(-50%);color:#b38b38}.qibla-east{right:15px;top:50%;transform:translateY(-50%)}.qibla-south{bottom:12px;left:50%;transform:translateX(-50%)}.qibla-west{left:15px;top:50%;transform:translateY(-50%)}
+.qibla-needle{position:absolute;z-index:3;left:50%;top:50%;width:5px;height:40%;background:linear-gradient(to top,#d9e4dc 0 50%,#d1a84e 50%);transform-origin:50% 50%;transition:transform .25s ease;translate:-50% -50%;border-radius:8px}
+.qibla-needle span{position:absolute;top:-12px;left:50%;transform:translateX(-50%);font-size:26px;color:#c39b43}
+.qibla-center{position:absolute;z-index:4;left:50%;top:50%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;background:#103f34;color:white;display:grid;place-items:center;font-size:23px;border:4px solid white;box-shadow:0 2px 9px #0002}
+.qibla-info{text-align:center}.qibla-kicker{display:block;color:#a17b2f;font-size:11px;letter-spacing:1.6px;font-weight:700}.qibla-info>strong{display:block;font-size:48px;color:var(--green);margin:8px 0}.qibla-info>p{font-size:13px;line-height:1.6;color:var(--muted)}.qibla-help{margin-top:22px;padding:14px;background:#f3f7f4;border-radius:12px}
+@media(max-width:700px){.qibla-card{grid-template-columns:1fr;padding:20px;gap:12px}.qibla-compass{width:min(70vw,280px)}}
