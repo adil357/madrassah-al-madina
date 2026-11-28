@@ -197,31 +197,43 @@
 
   async function showAuthenticated(user) {
     if (recoveryMode) return;
-    const { data: profile, error } = await client.from('profiles')
-      .select('username, full_name, role, first_name, last_name, pronoun, phone, contact_email, emergency_contact_name, emergency_contact_phone, emergency_contact_relation, onboarding_completed')
-      .eq('id', user.id)
-      .single();
+    const profileTimeout = new Promise((_, reject) =>
+      setTimeout(() => reject(new Error('profile_timeout')), 7000)
+    );
+    try {
+      const profileRequest = client.from('profiles')
+        .select('username, full_name, role, first_name, last_name, pronoun, phone, contact_email, emergency_contact_name, emergency_contact_phone, emergency_contact_relation, onboarding_completed')
+        .eq('id', user.id)
+        .single();
+      const { data: profile, error } = await Promise.race([profileRequest, profileTimeout]);
 
-    if (recoveryMode) return;
-    if (error || !profile) {
-      await client.auth.signOut();
-      showLogin("Impossible de vérifier ton profil. Contacte l'administration.");
-      return;
-    }
-    if (!profile.onboarding_completed) {
-      showOnboarding(profile);
-      return;
-    }
+      if (recoveryMode) return;
+      if (error || !profile) {
+        showLogin("Impossible de vérifier ton profil. Vérifie ta connexion ou contacte l'administration.");
+        return;
+      }
+      if (!profile.onboarding_completed) {
+        showOnboarding(profile);
+        return;
+      }
 
-    setAuthState('app');
-    const adminNav = document.querySelector('[data-school-page="admin"]');
-    if (adminNav) adminNav.hidden = profile.role !== 'super_admin';
-    const spacesNav = document.querySelector('[data-school-page="spaces"]');
-    if (spacesNav) spacesNav.hidden = false;
-    const chip = document.querySelector('.user-chip');
-    if (chip) chip.innerHTML = '<span>☼</span><b>' + (profile.full_name || 'A').charAt(0).toUpperCase() + '</b>';
-    const title = document.querySelector('.welcome .muted');
-    if (title) title.textContent = 'Bienvenue, ' + (profile.full_name || profile.username || 'membre') + ' — ' + (profile.role || 'membre').replaceAll('_',' ') + '.';
+      setAuthState('app');
+      const adminNav = document.querySelector('[data-school-page="admin"]');
+      if (adminNav) adminNav.hidden = profile.role !== 'super_admin';
+      const spacesNav = document.querySelector('[data-school-page="spaces"]');
+      if (spacesNav) spacesNav.hidden = false;
+      const chip = document.querySelector('.user-chip');
+      if (chip) chip.innerHTML = '<span>☼</span><b>' + (profile.full_name || 'A').charAt(0).toUpperCase() + '</b>';
+      const title = document.querySelector('.welcome .muted');
+      if (title) title.textContent = 'Bienvenue, ' + (profile.full_name || profile.username || 'membre') + ' — ' + (profile.role || 'membre').replaceAll('_',' ') + '.';
+    } catch (error) {
+      console.error('[Madrassah] Profile loading failed:', error);
+      if (!recoveryMode) showLogin(
+        error?.message === 'profile_timeout'
+          ? "Le profil met trop de temps à charger. Vérifie ta connexion puis réessaie."
+          : "Impossible de charger ton profil. Vérifie ta connexion puis réessaie."
+      );
+    }
   }
 
   form.addEventListener('submit', async event => {
