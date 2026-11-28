@@ -29,12 +29,13 @@ function initPrayerDashboard(){
  const names=['Fadjr','Zohr','Djoummah','Assr','Icha'];
  const ids=['prayer-fajr','prayer-dhuhr','prayer-jumuah','prayer-asr','prayer-isha'];
  const data=Array.isArray(window.madinaMosquePrayerData)?window.madinaMosquePrayerData:[];
+ const sortedData=data.slice().sort((a,b)=>(a.town+a.name).localeCompare(b.town+b.name,'fr'));
  const saved=localStorage.getItem('madinaSelectedMosque')||'';
- select.innerHTML='<option value="">Choisir une mosquée pour afficher ses horaires</option>'+data.slice().sort((a,b)=>(a.town+a.name).localeCompare(b.town+b.name,'fr')).map((p,i)=>'<option value="'+i+'">'+p.name+' — '+p.town+'</option>').join('');
+ select.innerHTML='<option value="">Choisir une mosquée pour afficher ses horaires</option>'+sortedData.map((p,i)=>'<option value="'+i+'">'+p.name+' — '+p.town+'</option>').join('');
  let chosen=null;
  if(saved){const index=data.findIndex(p=>p.town+'|'+p.name===saved);if(index>=0)select.value=String(index);}
  function setMosque(){
-  chosen=select.value===''?null:data[Number(select.value)]||null;
+  chosen=select.value===''?null:sortedData[Number(select.value)]||null;
   if(chosen)localStorage.setItem('madinaSelectedMosque',chosen.town+'|'+chosen.name);else localStorage.removeItem('madinaSelectedMosque');
   ids.forEach((id,i)=>{const el=document.getElementById(id);if(el)el.textContent=chosen?(chosen.times[i]||'--'):'--:--';});
   document.getElementById('prayer-source').textContent=chosen?'Horaires de jama’a communiqués par '+chosen.name+' ('+chosen.town+'). Dernière mise à jour : '+chosen.updated+'. Salle pour les femmes : '+chosen.salle+'.':'Sélectionne une mosquée pour afficher ses horaires de prière en groupe (jama’a).';
