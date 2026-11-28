@@ -61,3 +61,45 @@ h1,h2,h3,.section-title,.card h3{font-family:'DM Sans',Arial,sans-serif!importan
 .leaflet-popup-content{color:#edf5f4!important}
 .leaflet-popup-content b{color:#61e0d8}
 .leaflet-bar{border:1px solid #40504f!important;box-shadow:none!important}
+
+
+/* Annuaire interactif des mosquées — palette officielle du site */
+.mosque-directory{max-width:1050px;margin:0 auto}
+.mosque-island-card,.mosque-panel{background:#1d2929;border:1px solid #354242;border-radius:16px;padding:20px;margin:16px 0}
+.mosque-island-heading{display:flex;justify-content:space-between;align-items:center;color:#61e0d8;font-size:17px}
+.mosque-island-heading span,.mosque-panel-heading p{color:#d5b5ef;font-size:12px}
+.mosque-island{display:block;width:min(100%,560px);height:auto;margin:12px auto 0}
+.mosque-region-part{fill:#4dd8d2;stroke:#151c1c;stroke-width:5;cursor:pointer;transition:fill .18s}
+.mosque-region-part:hover,.mosque-region-part.active{fill:#83e9e2}
+.mosque-region-line{fill:none;stroke:#151c1c;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.mosque-island-outline{fill:none;stroke:#4dd8d2;stroke-width:5;pointer-events:none}
+.mosque-region-label{cursor:pointer}
+.mosque-region-label text{font:500 39px Arial,sans-serif;fill:#152222;text-anchor:middle;dominant-baseline:middle;pointer-events:all}
+.mosque-region-label.active text,.mosque-region-label:hover text{fill:#ffffff}
+.mosque-map-note{text-align:center;color:#d5b5ef;font-size:12px;margin:12px 0 4px}
+.mosque-panel-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.mosque-panel-heading h3{margin:0;color:#61e0d8}
+.mosque-panel-heading p{margin:4px 0 0}
+.mosque-city-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.mosque-city{border:1px solid #354242;background:#202f2f;color:#edf5f4;border-radius:11px;padding:14px;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:8px;cursor:pointer}
+.mosque-city:hover{border-color:#4dd8d2;background:#263b3a}
+.mosque-city span,.mosque-row b{color:#61e0d8;font-weight:600}
+.mosque-city small,.mosque-row small{color:#d5b5ef;font-size:11px}
+.mosque-search{width:100%;max-width:100%;margin-bottom:10px}
+.mosque-results{display:grid;gap:8px}
+.mosque-row{width:100%;border:1px solid #354242;background:#202f2f;color:#edf5f4;border-radius:11px;padding:13px 14px;display:flex;align-items:center;justify-content:space-between;text-align:left;cursor:pointer}
+.mosque-row:hover{border-color:#4dd8d2}
+.mosque-row span:first-child{display:grid;gap:5px}
+.mosque-row b{font-size:14px}
+.mosque-chevron{font-size:24px;color:#d5b5ef}
+.mosque-detail{border-color:#4dd8d2}
+.mosque-detail p{color:#aebcbb;font-size:13px}
+.mosque-kicker{font-size:10px;letter-spacing:1.5px;color:#d5b5ef}
+.mosque-prayer-card{border:1px solid #354242;border-radius:12px;padding:13px;margin:14px 0;background:#202f2f}
+.mosque-prayer-card>b{color:#61e0d8}
+.mosque-prayer-times{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:12px}
+.mosque-prayer-times span{display:grid;text-align:center;gap:4px}
+.mosque-prayer-times b{font-size:11px;color:#d5b5ef}
+.mosque-prayer-times small{font-size:13px;color:#edf5f4}
+.mosque-prayer-source{color:#aebcbb!important;font-size:10px!important;text-align:right}
+@media(max-width:600px){.mosque-island-card,.mosque-panel{padding:14px}.mosque-city-list{grid-template-columns:1fr}.mosque-panel-heading{align-items:flex-start;flex-direction:column}.mosque-prayer-times{gap:3px}.mosque-prayer-times b{font-size:10px}}
