@@ -51,8 +51,8 @@
       <h1>Connexion</h1>
       <p class="auth-muted">Accède à ton espace sécurisé.</p>
       <form id="madina-login">
-        <label for="madina-email">Adresse e-mail</label>
-        <input id="madina-email" type="email" autocomplete="username" required value="">
+        <label for="madina-identifier">Identifiant</label>
+        <input id="madina-identifier" type="text" autocomplete="username" required placeholder="Ex. : Adil.rojoa" value="">
         <label for="madina-password">Mot de passe</label>
         <input id="madina-password" type="password" autocomplete="current-password" required>
         <label class="auth-remember"><input id="madina-remember" type="checkbox"> Se souvenir de moi sur cet appareil</label>
@@ -106,7 +106,7 @@
     screen.querySelector('.auth-muted').hidden = false;
     showError('');
   }
-  const email = screen.querySelector('#madina-email');
+  const identifier = screen.querySelector('#madina-identifier');
   const password = screen.querySelector('#madina-password');
   const remember = screen.querySelector('#madina-remember');
   const submit = screen.querySelector('#madina-submit');
@@ -212,11 +212,6 @@
         showLogin("Impossible de vérifier ton profil. Vérifie ta connexion ou contacte l'administration.");
         return;
       }
-      if (!profile.onboarding_completed) {
-        showOnboarding(profile);
-        return;
-      }
-
       setAuthState('app');
       const adminNav = document.querySelector('[data-school-page="admin"]');
       if (adminNav) adminNav.hidden = profile.role !== 'super_admin';
@@ -243,18 +238,25 @@
     showError('');
     submit.disabled = true;
     submit.textContent = 'Connexion…';
-    const { data, error } = await client.auth.signInWithPassword({
-      email: email.value.trim(),
-      password: password.value
+    const { data, error } = await client.functions.invoke('login-with-identifier', {
+      body: { identifier: identifier.value.trim(), password: password.value }
     });
     submit.disabled = false;
     submit.textContent = 'Se connecter';
-    if (error) {
-      showError("Connexion impossible : vérifie ton adresse e-mail et ton mot de passe.");
+    if (error || !data?.access_token || !data?.refresh_token) {
+      showError(data?.error || "Identifiant ou mot de passe incorrect.");
+      return;
+    }
+    const { data: sessionData, error: sessionError } = await client.auth.setSession({
+      access_token: data.access_token,
+      refresh_token: data.refresh_token
+    });
+    if (sessionError || !sessionData?.user) {
+      showError("Connexion impossible. Réessaie dans un instant.");
       return;
     }
     password.value = '';
-    await showAuthenticated(data.user);
+    await showAuthenticated(sessionData.user);
   });
 
   recoveryForm.addEventListener('submit', async event => {
@@ -315,18 +317,8 @@
     }
   });
 
-  screen.querySelector('#madina-forgot').addEventListener('click', async () => {
-    const address = email.value.trim();
-    if (!address) {
-      showError("Saisis d'abord ton adresse e-mail.");
-      email.focus();
-      return;
-    }
-    showError('');
-    const { error } = await client.auth.resetPasswordForEmail(address, {
-      redirectTo: 'https://adil357.github.io/madrassah-al-madina/'
-    });
-    showError(error ? "Impossible d'envoyer le lien. Vérifie la configuration e-mail Supabase." : "Si cette adresse possède un compte, un e-mail de réinitialisation va être envoyé.");
+  screen.querySelector('#madina-forgot').addEventListener('click', () => {
+    showError("Pour le moment, la vérification du compte se fait depuis la rubrique dédiée. La réinitialisation du mot de passe n'est pas encore activée.");
   });
 
   const logout = document.getElementById('logout');
