@@ -85,7 +85,7 @@ Saint-Benoît~Mosquee Habibyah~Centre-Ville~12, Rue Louis Brunet~04:55,13:15,12:
 Saint-Benoît~ibadat khana havre de la paix~~Immeuble Fragrance Rue Conardel~05:30,13:00,12:55,16:45,19:55~Non~28/10/2026
 Saint-Benoît~Mosquee Al It-Tihad~ZI Bras Fuzil~6 rue des Violettes~04:30,12:40,12:50,16:00,20:15~Non~22/11/2026
 La Plaine-des-Palmistes~Ibadat Khana Daarous Salam~~11 rue Arzal Adolphe~04:50,13:00,13:00,17:30,20:25~Oui~28/11/2026
-Commune inconnue~Oumar-Farouq~~Rue du General Lambert~05:00,13:15,13:00,17:15,20:30~Oui~Synchronisé avec l'écran de la mosquée`.split('\n').map(line=>{const [town,name,quartier,address,times,salle,updated]=line.split('~');return {town,name,quartier,address,times:times.split(','),salle,updated};});
+Commune inconnue~Oumar-Farouq~~Rue du General Lambert~05:00,13:15,13:00,17:15,20:30~Oui~Synchronisé avec l'écran de la mosquée`.split('\n').map(line=>{const [town,name,quartier,address,times,salle]=line.split('~');return {town,name,quartier,address,times:times.split(','),salle};});
 window.madinaMosquePrayerData = prayerRows;
 if(document.getElementById('page-title')?.textContent==='Tableau de bord')window.initPrayerDashboard?.();
 async function mosques(){
@@ -157,7 +157,7 @@ known.forEach(place=>{
  const info=prayerRows.find(row=>row.town===place.town && row.name===place.name);
  if(info){
   place.times=[['Fadjr',info.times[0]],['Zohr',info.times[1]],['Djoummah',info.times[2]],['Assr',info.times[3]],['Icha',info.times[4]]];
-  place.salle=info.salle;place.updated=info.updated;
+  place.salle=info.salle;
   if(info.address && info.address!=='Ouvert'){place.address=info.address+', '+place.town+', La Réunion';place.mapQuery=place.name+', '+info.address+', '+place.town+', La Réunion';place.addressNote='Adresse recopiée depuis les informations de la mosquée.';}
   else if(info.address==='Ouvert'){place.address='Adresse non indiquée (l’application affichait « Ouvert »).';place.addressNote='Adresse non communiquée.';}
   else if(info.address===''){place.address=info.quartier?info.quartier+', '+place.town+', La Réunion':place.town+', La Réunion';place.addressNote='Aucune adresse précise indiquée dans les informations reçues.';}
@@ -165,7 +165,7 @@ known.forEach(place=>{
 });
 const unknownMosque=prayerRows.find(row=>row.town==='Commune inconnue');
 if(unknownMosque && !known.some(p=>p.name===unknownMosque.name)){
- known.push({name:unknownMosque.name,town:unknownMosque.town,quartier:'',address:unknownMosque.address+', La Réunion',mapQuery:unknownMosque.name+', '+unknownMosque.address+', La Réunion',addressNote:'Commune non identifiée ; localisation à confirmer.',times:[['Fadjr',unknownMosque.times[0]],['Zohr',unknownMosque.times[1]],['Djoummah',unknownMosque.times[2]],['Assr',unknownMosque.times[3]],['Icha',unknownMosque.times[4]]],salle:unknownMosque.salle,updated:unknownMosque.updated});
+ known.push({name:unknownMosque.name,town:unknownMosque.town,quartier:'',address:unknownMosque.address+', La Réunion',mapQuery:unknownMosque.name+', '+unknownMosque.address+', La Réunion',addressNote:'Commune non identifiée ; localisation à confirmer.',times:[['Fadjr',unknownMosque.times[0]],['Zohr',unknownMosque.times[1]],['Djoummah',unknownMosque.times[2]],['Assr',unknownMosque.times[3]],['Icha',unknownMosque.times[4]]],salle:unknownMosque.salle});
 }
 root.innerHTML='<div class="mosque-directory">'+
 '<div class="mosque-intro"><h2 class="section-title">Mosquées de La Réunion</h2><p class="section-sub">Choisis un secteur, puis une commune pour découvrir les lieux de prière.</p></div>'+
