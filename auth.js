@@ -4,6 +4,7 @@
 
   const shell = document.querySelector('.app-shell');
   if (!shell) return;
+  document.body.classList.remove('authenticated');
   shell.hidden = true;
 
   let rememberDevice = localStorage.getItem('madinaRememberDevice') !== 'false';
@@ -109,6 +110,7 @@
 
   function showError(message) { errorBox.textContent = message || ''; }
   function showLogin(message) {
+    document.body.classList.remove('authenticated');
     shell.hidden = true;
     screen.hidden = false;
     showError(message);
@@ -134,6 +136,7 @@
 
     screen.hidden = true;
     shell.hidden = false;
+    document.body.classList.add('authenticated');
     const chip = document.querySelector('.user-chip');
     if (chip) chip.innerHTML = '<span>☼</span><b>' + (profile.full_name || 'A').charAt(0).toUpperCase() + '</b>';
     const title = document.querySelector('.welcome .muted');
