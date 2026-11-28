@@ -29,9 +29,9 @@
     .auth-brand b{display:block;font-size:19px}.auth-brand small{color:#d3b56c;letter-spacing:2px}
     .auth-card h1{font-size:25px;margin:0 0 8px}.auth-muted{color:#bdc9c1;margin:0 0 24px}
     .auth-card label{display:block;margin:15px 0 7px;color:#e9e4d7;font-size:14px}
-    .auth-card input[type=email],.auth-card input[type=password]{box-sizing:border-box;width:100%;padding:13px 14px;border:1px solid #49675b;border-radius:10px;background:#091b16;color:white;font:inherit;outline:none}
+    .auth-card input[type=email],.auth-card input[type=password],.auth-card input[type=text],.auth-card input[type=tel]{box-sizing:border-box;width:100%;padding:13px 14px;border:1px solid #49675b;border-radius:10px;background:#091b16;color:white;font:inherit;outline:none}
     .auth-card input:focus{border-color:#d3b56c}
-    .auth-remember{display:flex!important;align-items:center;gap:9px;margin:16px 0!important;color:#cbd5ce!important}
+    .onboard-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.onboard-grid label{margin-top:12px}.onboard-grid input,.onboard-grid select{box-sizing:border-box;width:100%;padding:12px;border:1px solid #49675b;border-radius:10px;background:#091b16;color:white;font:inherit}.onboard-full{grid-column:1/-1}.onboard-note{color:#bdc9c1;font-size:13px;line-height:1.5;margin:8px 0 16px}.onboard-section{color:#d3b56c;font-size:13px;font-weight:700;letter-spacing:.5px;margin-top:18px}.auth-remember{display:flex!important;align-items:center;gap:9px;margin:16px 0!important;color:#cbd5ce!important}
     .auth-remember input{accent-color:#d3b56c}
     .auth-actions{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:18px}
     .auth-submit{width:100%;padding:13px;border:0;border-radius:10px;background:#d3b56c;color:#102b23;font-weight:700;font-size:15px;cursor:pointer}
@@ -122,10 +122,73 @@
     setAuthState('login');
     showError(message);
   }
+  const onboardingForm = document.createElement('form');
+  onboardingForm.id = 'madina-onboarding';
+  onboardingForm.hidden = true;
+  onboardingForm.innerHTML = `
+    <h1>Complète ton profil</h1>
+    <p class="onboard-note">Lors de ta première connexion, renseigne tes coordonnées pour que la madrassah puisse te contacter si nécessaire. Les champs marqués * sont obligatoires.</p>
+    <div class="onboard-grid">
+      <label>Prénom *<input name="first_name" type="text" autocomplete="given-name" required></label>
+      <label>Nom *<input name="last_name" type="text" autocomplete="family-name" required></label>
+      <label class="onboard-full">Pronom
+        <select name="pronoun"><option value="">Choisir (facultatif)</option><option>Il</option><option>Elle</option><option>Autre</option><option>Je préfère ne pas répondre</option></select>
+      </label>
+      <label>Téléphone *<input name="phone" type="tel" autocomplete="tel" required></label>
+      <label>E-mail de contact<input name="contact_email" type="email" autocomplete="email"></label>
+      <div class="onboard-section onboard-full">CONTACT EN CAS D’URGENCE</div>
+      <label>Nom du contact<input name="emergency_contact_name" type="text"></label>
+      <label>Téléphone du contact<input name="emergency_contact_phone" type="tel"></label>
+      <label class="onboard-full">Lien avec cette personne<input name="emergency_contact_relation" type="text" placeholder="Ex. : parent, tuteur, proche"></label>
+    </div>
+    <p class="onboard-note">Ne renseigne que les informations nécessaires. Pour un élève mineur, les coordonnées d'urgence doivent être celles d'un parent ou responsable légal.</p>
+    <button class="auth-submit" type="submit" id="madina-onboarding-submit">Enregistrer mon profil</button>
+  `;
+  card.appendChild(onboardingForm);
+  const onboardingExtras = [form, screen.querySelector('.auth-actions'), screen.querySelector('.auth-user'), recoveryForm];
+  function showOnboarding(profile) {
+    setAuthState('login');
+    loginExtras.forEach(element => { if (element) element.hidden = true; });
+    onboardingExtras.forEach(element => { if (element) element.hidden = true; });
+    onboardingForm.hidden = false;
+    screen.querySelector('h1').hidden = true;
+    screen.querySelector('.auth-muted').hidden = true;
+    for (const [key, value] of Object.entries(profile || {})) {
+      const field = onboardingForm.elements.namedItem(key);
+      if (field && value != null) field.value = value;
+    }
+    showError('');
+  }
+
+  onboardingForm.addEventListener('submit', async event => {
+    event.preventDefault();
+    const values = Object.fromEntries(new FormData(onboardingForm).entries());
+    const save = onboardingForm.querySelector('#madina-onboarding-submit');
+    save.disabled = true;
+    save.textContent = 'Enregistrement…';
+    const { error } = await client.from('profiles').update({
+      first_name: values.first_name.trim(),
+      last_name: values.last_name.trim(),
+      full_name: (values.first_name.trim() + ' ' + values.last_name.trim()).trim(),
+      pronoun: values.pronoun || null,
+      phone: values.phone.trim(),
+      contact_email: values.contact_email.trim() || null,
+      emergency_contact_name: values.emergency_contact_name.trim() || null,
+      emergency_contact_phone: values.emergency_contact_phone.trim() || null,
+      emergency_contact_relation: values.emergency_contact_relation.trim() || null,
+      onboarding_completed: true
+    }).eq('id', (await client.auth.getUser()).data.user.id);
+    save.disabled = false;
+    save.textContent = 'Enregistrer mon profil';
+    if (error) { showError("Impossible d'enregistrer le profil. Réessaie dans un instant."); return; }
+    onboardingForm.hidden = true;
+    await showAuthenticated((await client.auth.getUser()).data.user);
+  });
+
   async function showAuthenticated(user) {
     if (recoveryMode) return;
     const { data: profile, error } = await client.from('profiles')
-      .select('username, full_name, role')
+      .select('username, full_name, role, first_name, last_name, pronoun, phone, contact_email, emergency_contact_name, emergency_contact_phone, emergency_contact_relation, onboarding_completed')
       .eq('id', user.id)
       .single();
 
@@ -135,17 +198,20 @@
       showLogin("Impossible de vérifier ton profil. Contacte l'administration.");
       return;
     }
-    if (profile.role !== 'super_admin') {
-      await client.auth.signOut();
-      showLogin("Ce compte n'a pas l'autorisation Super administrateur.");
+    if (!profile.onboarding_completed) {
+      showOnboarding(profile);
       return;
     }
 
     setAuthState('app');
+    const adminNav = document.querySelector('[data-school-page="admin"]');
+    if (adminNav) adminNav.hidden = profile.role !== 'super_admin';
+    const spacesNav = document.querySelector('[data-school-page="spaces"]');
+    if (spacesNav) spacesNav.hidden = false;
     const chip = document.querySelector('.user-chip');
     if (chip) chip.innerHTML = '<span>☼</span><b>' + (profile.full_name || 'A').charAt(0).toUpperCase() + '</b>';
     const title = document.querySelector('.welcome .muted');
-    if (title) title.textContent = 'Bienvenue, ' + (profile.full_name || profile.username || 'Super administrateur') + ' — Super administrateur.';
+    if (title) title.textContent = 'Bienvenue, ' + (profile.full_name || profile.username || 'membre') + ' — ' + (profile.role || 'membre').replaceAll('_',' ') + '.';
   }
 
   form.addEventListener('submit', async event => {
@@ -197,6 +263,7 @@
   recoveryForm.querySelector('#madina-recovery-cancel').addEventListener('click', async () => {
     await client.auth.signOut();
     hideRecovery();
+    onboardingForm.hidden = true;
     showLogin('Tu peux maintenant te connecter.');
   });
 
