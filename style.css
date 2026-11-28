@@ -242,3 +242,26 @@ h1,h2,h3,.section-title,.card h3{font-family:'DM Sans',Arial,sans-serif!importan
   .prayer-dashboard.general-prayer #general-prayer-grid>div{min-height:82px!important;padding:14px 8px!important}
   .prayer-dashboard.general-prayer #general-prayer-grid>div:last-child{grid-column:1/-1}
 }
+
+
+/* Lecteur virtuel du Coran */
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap');
+.quran-reader-page{display:flex;flex-direction:column;gap:18px}
+.quran-reader-toolbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:16px;border:1px solid var(--border,#29453d);border-radius:16px;background:var(--card,#102b23)}
+.quran-reader-toolbar label{display:flex;flex-direction:column;gap:7px;font-size:13px;font-weight:650}
+.quran-reader-toolbar .field{width:100%;min-width:0}
+.quran-size-control input{width:100%;accent-color:#d3b56c}
+.quran-translation-toggle{flex-direction:row!important;align-items:center;gap:9px!important;align-self:end;padding:12px 0}
+.quran-translation-toggle input{accent-color:#d3b56c}
+.quran-reader-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 20px;border:1px solid #315347;border-radius:16px;background:linear-gradient(120deg,#153a30,#10271f)}
+.quran-reader-heading h3{margin:5px 0;font-size:24px}.quran-reader-heading p{margin:0}
+.quran-verses{display:flex;flex-direction:column;gap:12px;--quran-font-size:36px;--quran-font:serif}
+.quran-ayah{padding:18px 20px;border:1px solid rgba(211,181,108,.2);border-radius:15px;background:rgba(16,43,35,.72)}
+.quran-ayah-label{display:inline-flex;align-items:center;justify-content:center;min-width:36px;height:28px;padding:0 8px;border-radius:99px;background:#d3b56c;color:#102b23;font-size:12px;font-weight:800;font-variant-numeric:tabular-nums}
+.quran-arabic-verse{margin:14px 0 10px;text-align:right;font-family:var(--quran-font),serif;font-size:var(--quran-font-size);line-height:2.05;color:#f7f1df;white-space:normal;overflow-wrap:anywhere}
+.quran-french-verse{margin:0;padding-top:12px;border-top:1px solid rgba(211,181,108,.18);font-size:15px;line-height:1.8;color:#d4ded7}
+.quran-reader-page.translation-hidden .quran-french-verse{display:none}
+.quran-reader-pagination{display:flex;justify-content:space-between;gap:10px}
+.quran-source{font-size:12px;line-height:1.6;color:#9eb3a7}
+.quran-source a{color:#d3b56c}
+@media(max-width:700px){.quran-reader-toolbar{grid-template-columns:1fr}.quran-reader-heading{align-items:flex-start}.quran-arabic-verse{font-size:calc(var(--quran-font-size)*.9)}.quran-reader-pagination{flex-direction:column}.quran-reader-pagination button{width:100%}}
