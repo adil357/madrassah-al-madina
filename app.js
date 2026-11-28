@@ -1,6 +1,6 @@
 const pages={
 dashboard:{title:"Tableau de bord",html:`<h2 class="section-title">Bienvenue à la Madrassah</h2><p class="section-sub">Retrouvez ici les informations principales de votre espace.</p><section class="general-prayer prayer-dashboard card" aria-label="Horaires généraux de prière">
-<div class="general-prayer-toolbar"><button class="action" id="general-prayer-settings" type="button">⚙ Réglages</button><input id="general-prayer-date" type="hidden"></div>
+<div class="general-prayer-toolbar"><div class="prayer-mosque-select"><label for="prayer-mosque-choice">Afficher les horaires</label><select id="prayer-mosque-choice" class="field"><option value="">Horaires généraux · Saint-Denis</option></select></div><button class="action" id="general-prayer-settings" type="button">⚙ Réglages</button><input id="general-prayer-date" type="hidden"></div>
 <div id="general-prayer-settings-panel" class="general-prayer-settings" hidden>
 <label for="general-prayer-method">Méthode de calcul</label><select id="general-prayer-method" class="field"><option value="3">Ligue islamique mondiale</option><option value="2">ISNA</option><option value="4">Umm al-Qura (La Mecque)</option><option value="5">Autorité générale égyptienne</option><option value="1">Université des sciences islamiques de Karachi</option></select>
 <label for="general-prayer-school">Calcul de l’Assr</label><select id="general-prayer-school" class="field"><option value="0">Standard (Chaféite, Malikite, Hanbalite)</option><option value="1">Hanafite</option></select><button class="primary" id="general-prayer-apply" type="button">Appliquer les réglages</button>
@@ -8,7 +8,7 @@ dashboard:{title:"Tableau de bord",html:`<h2 class="section-title">Bienvenue à 
 <div class="general-prayer-heading"><div><span class="prayer-eyebrow">HEURE ACTUELLE · LA RÉUNION</span><div id="general-prayer-clock" class="prayer-clock">--:--:--</div><div id="general-prayer-date-label" class="prayer-date">Chargement…</div></div>
 <div class="general-prayer-next"><span>PROCHAINE PRIÈRE</span><b id="general-prayer-next-name">Calcul en cours…</b><strong id="general-prayer-next-time">--:--:--</strong><small id="general-prayer-countdown" class="general-prayer-countdown">Temps restant : --:--:--</small></div></div>
 <div id="general-prayer-status" class="general-prayer-status" role="status">Récupération des horaires du jour…</div>
-<div class="general-prayer-grid" id="general-prayer-grid"><div data-prayer="Fajr"><b>Fadjr</b><strong>--:--:--</strong></div><div data-prayer="Dhuhr"><b>Zohr</b><strong>--:--:--</strong></div><div data-prayer="Asr"><b>Assr</b><strong>--:--:--</strong></div><div data-prayer="Maghrib"><b>Maghrib</b><strong>--:--:--</strong></div><div data-prayer="Isha"><b>Icha</b><strong>--:--:--</strong></div></div>
+<div class="general-prayer-grid prayer-times-grid" id="general-prayer-grid"><div data-prayer="Fajr"><b>Fadjr</b><strong>--:--:--</strong></div><div data-prayer="Dhuhr"><b>Zohr</b><strong>--:--:--</strong></div><div data-prayer="Asr"><b>Assr</b><strong>--:--:--</strong></div><div data-prayer="Maghrib"><b>Maghrib</b><strong>--:--:--</strong></div><div data-prayer="Isha"><b>Icha</b><strong>--:--:--</strong></div></div>
 <p class="general-prayer-footnote">Horaires généraux calculés pour Saint-Denis, La Réunion. Ils sont indépendants des horaires de jama’a de chaque mosquée.</p></section><div class="grid"><article class="card"><h3>Mes cours</h3><div class="stat">—</div><p>Les cours et devoirs apparaîtront ici après connexion à la base de données.</p></article><article class="card"><h3>Présences</h3><div class="stat">—</div><p>Suivi des présences et retards.</p></article><article class="card"><h3>Progression Coran</h3><div class="stat">—</div><p>Suivi de la mémorisation et des révisions.</p></article><article class="card wide"><h3>Informations</h3><p class="section-sub">Garde tes coordonnées à jour et retrouve ici l’aide pour ton compte.</p><div id="parent-contact-dashboard" hidden><form id="parent-contact-form" class="grid"><label>Prénom<input class="field" name="first_name" required autocomplete="given-name"></label><label>Nom<input class="field" name="last_name" required autocomplete="family-name"></label><label>Téléphone<input class="field" name="phone" type="tel" required autocomplete="tel"></label><label>Adresse e-mail<input class="field" name="email" type="email" required autocomplete="email"></label><div class="wide"><button class="primary" type="submit">Enregistrer mes coordonnées</button><p id="parent-contact-status" class="notice" role="status">Ces coordonnées seront visibles uniquement par les professeurs des classes de tes enfants et les membres autorisés de l’administration.</p></div></form></div><div class="notice"><b>Mot de passe oublié ?</b><p>Si tu n’arrives plus à te connecter, consulte la procédure d’aide pour retrouver l’accès à ton compte.</p><button class="action" type="button" data-open-password-help>Voir la procédure</button></div></article><article class="card"><h3>Accès rapides</h3><div class="list"><div class="list-row">Coran <span class="pill">Ouvrir</span></div><div class="list-row">Documents <span class="pill">Ouvrir</span></div><div class="list-row">Messagerie <span class="pill">Ouvrir</span></div></div></article></div>`},
 quran:{title:"Coran",html:`<h2 class="section-title">Le Saint Coran</h2><p class="section-sub">Lecture, écoute et mémorisation · القرآن الكريم</p><div class="quran-layout"><article class="card"><h3>Choisir une sourate</h3><div class="list" id="surah-list"><div class="list-row surah selected" data-surah="Al-Fatiha">1. Al-Fatiha <span class="pill">7 versets</span></div><div class="list-row surah" data-surah="Al-Baqara">2. Al-Baqara <span class="pill">286 versets</span></div><div class="list-row surah" data-surah="Al-Imran">3. Al-Imran <span class="pill">200 versets</span></div><div class="list-row surah" data-surah="An-Nisa">4. An-Nisa <span class="pill">176 versets</span></div></div><p>La liste complète des 114 sourates et les textes vérifiés seront intégrés avec une source autorisée.</p></article><article class="card"><div class="reader"><small id="reader-label">SOURATE 001 · AL-FATIHA</small><div class="arabic-text" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><p>Au nom d'Allah, le Tout Miséricordieux, le Très Miséricordieux.</p><div class="toolbar" style="justify-content:center"><button class="action" id="prev">‹</button><button class="primary" id="play">▶</button><button class="action" id="next">›</button></div><p>Récitateur : à configurer</p></div><p>Le lecteur audio et les téléchargements seront activés après intégration de fichiers de récitation autorisés.</p></article></div>`},
 duas:{title:"Douas & Kalimas",html:`<h2 class="section-title">Douas &amp; les six Kalimas</h2><p class="section-sub">Apprendre, écouter et mémoriser.</p><div class="grid"><article class="card"><h3>Douas du quotidien</h3><p>Matin et soir, repas, sommeil, protection et prières.</p></article><article class="card"><h3>Les six Kalimas</h3><p>Tayyibah, Shahadah, Tamjeed, Tawheed, Astaghfar et Radde Kufr.</p></article><article class="card"><h3>Mode apprentissage</h3><p>Écoute, répétition, mémorisation et quiz.</p></article></div><div class="empty">Les textes, traductions, translittérations et audios seront ajoutés à partir de sources vérifiées.</div>`},
@@ -81,6 +81,41 @@ function initGeneralPrayerTimes(){
  if(generalPrayerTimer)clearInterval(generalPrayerTimer);
  const dateInput=document.getElementById('general-prayer-date'),methodInput=document.getElementById('general-prayer-method'),schoolInput=document.getElementById('general-prayer-school');
  const status=document.getElementById('general-prayer-status'),settings=document.getElementById('general-prayer-settings-panel');
+ const mosqueSelect=document.getElementById('prayer-mosque-choice');
+ const mosqueData=Array.isArray(window.madinaMosquePrayerData)?window.madinaMosquePrayerData:[];
+ const orderedMosques=mosqueData.slice().sort((a,b)=>(a.town+a.name).localeCompare(b.town+b.name,'fr'));
+ mosqueSelect.innerHTML='<option value="">Horaires généraux · Saint-Denis</option>'+orderedMosques.map((p,i)=>'<option value="'+i+'">'+p.name+' — '+p.town+'</option>').join('');
+ let activeMosque=null,activeGeneralTimings=null,mosqueCountdownHandler=null;
+ const prayerCards=[...host.querySelectorAll('.general-prayer-grid>div')];
+ const setModeLabel=(text)=>{status.textContent=text;};
+ function showGeneralMode(){
+  activeMosque=null;mosqueCountdownHandler=null;
+  prayerCards.forEach((card,i)=>{card.querySelector('b').textContent=['Fadjr','Zohr','Assr','Maghrib','Icha'][i];});
+  host.querySelector('.general-prayer-footnote').textContent='Horaires généraux calculés pour Saint-Denis, La Réunion. Ils sont indépendants des horaires de jama’a de chaque mosquée.';
+  if(activeGeneralTimings)renderGeneralNext(activeGeneralTimings);
+ }
+ function showMosqueMode(mosque){
+  activeMosque=mosque;mosqueCountdownHandler=null;
+  const times=mosque.times||[];
+  const labels=['Fadjr','Zohr','Djoummah','Assr','Icha'];
+  const indices=[0,1,2,3,4];
+  prayerCards.forEach((card,i)=>{card.querySelector('b').textContent=labels[i];card.querySelector('strong').textContent=times[i]||'--:--';card.classList.remove('next-prayer');});
+  host.querySelector('.general-prayer-footnote').textContent='Horaires de jama’a de '+mosque.name+' · '+mosque.town+'. Salle pour les femmes : '+(mosque.salle||'Non renseigné')+'.';
+  const tz='Indian/Reunion',todayParts=new Intl.DateTimeFormat('en-GB',{timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).reduce((o,x)=>(o[x.type]=x.value,o),{});
+  const now=new Date(+todayParts.year,+todayParts.month-1,+todayParts.day,+todayParts.hour,+todayParts.minute,+todayParts.second),friday=now.getDay()===5;
+  const eventList=times.map((time,i)=>({time,i,name:labels[i]})).filter(x=>x.time&&x.time!=='--'&&(x.i!==2||friday)&&(x.i!==1||!friday||times[2]==='--'));
+  let upcoming=eventList.map(x=>{const [h,m]=x.time.split(':').map(Number),d=new Date(now);d.setHours(h,m,0,0);return {...x,date:d};}).find(x=>x.date>now);
+  if(!upcoming){const tomorrow=new Date(now);tomorrow.setDate(tomorrow.getDate()+1);const nextFriday=tomorrow.getDay()===5;upcoming=times.map((time,i)=>({time,i,name:labels[i]})).filter(x=>x.time&&x.time!=='--'&&(x.i!==2||nextFriday)&&(x.i!==1||!nextFriday||times[2]==='--')).map(x=>{const [h,m]=x.time.split(':').map(Number),d=new Date(tomorrow);d.setHours(h,m,0,0);return {...x,date:d};})[0];}
+  const name=document.getElementById('general-prayer-next-name'),at=document.getElementById('general-prayer-next-time'),counter=document.getElementById('general-prayer-countdown');
+  if(!upcoming){name.textContent='Horaires indisponibles';at.textContent='—';counter.textContent='Temps restant : —';return;}
+  name.textContent=upcoming.name;at.textContent=upcoming.time;
+  const two=n=>String(n).padStart(2,'0');
+  mosqueCountdownHandler=()=>{const parts=new Intl.DateTimeFormat('en-GB',{timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).reduce((o,x)=>(o[x.type]=x.value,o),{});const current=new Date(+parts.year,+parts.month-1,+parts.day,+parts.hour,+parts.minute,+parts.second);const seconds=Math.max(0,Math.floor((upcoming.date-current)/1000));counter.textContent='Temps restant : '+two(Math.floor(seconds/3600))+':'+two(Math.floor(seconds%3600/60))+':'+two(seconds%60);};
+  prayerCards[upcoming.i]?.classList.add('next-prayer');mosqueCountdownHandler();
+  setModeLabel('Horaires de jama’a · '+mosque.name+' ('+mosque.town+').');
+ }
+ mosqueSelect.addEventListener('change',()=>{if(mosqueSelect.value===''){localStorage.removeItem('madinaSelectedMosque');showGeneralMode();if(activeGeneralTimings)renderGeneralNext(activeGeneralTimings);}else{activeMosque=orderedMosques[Number(mosqueSelect.value)]||null;if(activeMosque){localStorage.setItem('madinaSelectedMosque',activeMosque.town+'|'+activeMosque.name);showMosqueMode(activeMosque);}}});
+
  const tz='Indian/Reunion',savedMethod=localStorage.getItem('madinaPrayerMethod')||'3',savedSchool=localStorage.getItem('madinaPrayerSchool')||'0';
  methodInput.value=savedMethod;schoolInput.value=savedSchool;
  const dateParts=new Intl.DateTimeFormat('en-CA',{timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).reduce((o,p)=>(o[p.type]=p.value,o),{});
@@ -102,34 +137,34 @@ function initGeneralPrayerTimes(){
    Object.entries(keys).forEach(([key,apiKey])=>{const el=host.querySelector('[data-prayer="'+key+'"] strong')||host.querySelector('[data-sun="'+key+'"] strong');if(el){const match=String(t[apiKey]||'').match(/(\d{1,2}):(\d{2})/);el.textContent=match?two(match[1])+':'+match[2]+':00':'--:--:--';}});
    const selected=new Date(dateInput.value+'T12:00:00');
    document.getElementById('general-prayer-date-label').textContent=new Intl.DateTimeFormat('fr-FR',{timeZone:tz,weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(selected);
+
+ function renderGeneralNext(t){
+  const todayNow=new Intl.DateTimeFormat('en-CA',{timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+  const labels={Fajr:'Fadjr',Dhuhr:'Zohr',Asr:'Assr',Maghrib:'Maghrib',Isha:'Icha'};
+  const events=['Fajr','Dhuhr','Asr','Maghrib','Isha'].map(k=>{const match=String(t[k]||'').match(/(\\d{1,2}):(\\d{2})/);return match?{key:k,time:two(match[1])+':'+match[2]+':00',seconds:Number(match[1])*3600+Number(match[2])*60}:null;}).filter(Boolean);
+  const isToday=dateInput.value===todayNow,now=currentLocal(),nowSeconds=now.h*3600+now.m*60+now.s;
+  let next=isToday?events.find(x=>x.seconds>nowSeconds):null,offset=0;
+  if(isToday&&!next){next=events[0]||null;offset=1;}
+  const name=document.getElementById('general-prayer-next-name'),at=document.getElementById('general-prayer-next-time'),counter=document.getElementById('general-prayer-countdown');
+  host.querySelectorAll('.general-prayer-grid>div').forEach(x=>x.classList.remove('next-prayer'));
+  name.textContent=next?labels[next.key]:'Horaires consultés';at.textContent=next?next.time:'—';
+  if(next&&isToday){host.querySelector('[data-prayer="'+next.key+'"]')?.classList.add('next-prayer');}
+  const update=()=>{if(!isToday||!next){counter.textContent='Temps restant : —';return;}const n=currentLocal(),left=Math.max(0,next.seconds+offset*86400-(n.h*3600+n.m*60+n.s));counter.textContent='Temps restant : '+two(Math.floor(left/3600))+':'+two(Math.floor(left%3600/60))+':'+two(left%60);};
+  window.madinaGeneralPrayerCountdown=()=>{update();return counter.textContent;};update();
+ }
+
    const todayNow=new Intl.DateTimeFormat('en-CA',{timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
-   const labels={Fajr:'Fadjr',Dhuhr:'Zohr',Asr:'Assr',Maghrib:'Maghrib',Isha:'Icha'};
-   const prayerEvents=['Fajr','Dhuhr','Asr','Maghrib','Isha'].map(k=>{const match=String(t[k]||'').match(/(\d{1,2}):(\d{2})/);return match?{key:k,time:two(match[1])+':'+match[2]+':00',seconds:Number(match[1])*3600+Number(match[2])*60}:null;}).filter(Boolean);
-   const todayIsSelected=dateInput.value===todayNow;
-   const now=currentLocal(),nowSeconds=now.h*3600+now.m*60+now.s;
-   let next=todayIsSelected?prayerEvents.find(x=>x.seconds>nowSeconds):null;
-   let nextDateOffset=0;
-   if(todayIsSelected&&!next){next=prayerEvents[0]||null;nextDateOffset=1;}
-   const nextName=document.getElementById('general-prayer-next-name'),nextTime=document.getElementById('general-prayer-next-time'),countdown=document.getElementById('general-prayer-countdown');
-   function formatRemaining(total){const sec=Math.max(0,Math.floor(total));return two(Math.floor(sec/3600))+':'+two(Math.floor(sec%3600/60))+':'+two(sec%60);}
-   function updateCountdown(){
-    if(!todayIsSelected||!next){countdown.textContent='Temps restant : —';return;}
-    const nowParts=currentLocal(),currentSeconds=nowParts.h*3600+nowParts.m*60+nowParts.s;
-    const remaining=next.seconds+nextDateOffset*86400-currentSeconds;
-    countdown.textContent='Temps restant : '+formatRemaining(remaining);
-   }
-   window.madinaGeneralPrayerCountdown=()=>{updateCountdown();return countdown.textContent;};
-   nextName.textContent=next?labels[next.key]:'Horaires consultés';
-   nextTime.textContent=next?next.time:'—';
-   if(next&&todayIsSelected)host.querySelector('[data-prayer="'+next.key+'"]')?.classList.add('next-prayer');
-   updateCountdown();
+   activeGeneralTimings=t;
+   if(activeMosque){showMosqueMode(activeMosque);}else{showGeneralMode();}
    status.textContent='Horaires du '+dateInput.value.split('-').reverse().join('/')+' · Calculés pour Saint-Denis, La Réunion.';
   }catch(error){status.textContent='Impossible de récupérer les horaires. Vérifie ta connexion puis réessaie.';status.classList.add('error');document.getElementById('general-prayer-next-name').textContent='Indisponible';document.getElementById('general-prayer-next-time').textContent='--:--:--';}
  }
  document.getElementById('general-prayer-settings').onclick=()=>{settings.hidden=!settings.hidden;};
  document.getElementById('general-prayer-apply').onclick=()=>{localStorage.setItem('madinaPrayerMethod',methodInput.value);localStorage.setItem('madinaPrayerSchool',schoolInput.value);settings.hidden=true;load();};
  dateInput.addEventListener('change',load);
- load();renderClock();generalPrayerTimer=setInterval(()=>{renderClock();if(window.madinaGeneralPrayerCountdown)window.madinaGeneralPrayerCountdown();},1000);
+ const remembered=localStorage.getItem('madinaSelectedMosque')||'';
+ if(remembered){const index=orderedMosques.findIndex(p=>p.town+'|'+p.name===remembered);if(index>=0){mosqueSelect.value=String(index);activeMosque=orderedMosques[index];}}
+ load();renderClock();generalPrayerTimer=setInterval(()=>{renderClock();if(activeMosque&&mosqueCountdownHandler)mosqueCountdownHandler();else if(window.madinaGeneralPrayerCountdown)window.madinaGeneralPrayerCountdown();},1000);
 }
 function initQiblaPage(){
  const locate=document.getElementById('qibla-locate');if(!locate)return;
