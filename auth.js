@@ -113,11 +113,21 @@
   const errorBox = screen.querySelector('#madina-error');
   remember.checked = rememberDevice;
 
-  const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
-    auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storage }
-  });
-
   function showError(message) { errorBox.textContent = message || ''; }
+
+  let client;
+  try {
+    if (!window.supabase || typeof window.supabase.createClient !== 'function') {
+      throw new Error('Supabase library unavailable');
+    }
+    client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+      auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storage }
+    });
+  } catch (error) {
+    console.error('[Madrassah] Supabase initialization failed:', error);
+    showLogin("Le service de connexion ne se charge pas. Vérifie ta connexion Internet puis actualise la page.");
+    return;
+  }
   function showLogin(message) {
     setAuthState('login');
     showError(message);
@@ -291,13 +301,28 @@
     });
   }
 
+  let sessionCheckFinished = false;
+  const sessionCheckTimeout = setTimeout(() => {
+    if (!sessionCheckFinished && !recoveryMode) {
+      console.warn('[Madrassah] Supabase session check timed out.');
+      showLogin("La vérification de la session prend trop de temps. Tu peux réessayer de te connecter.");
+    }
+  }, 6000);
+
   client.auth.getSession().then(({ data, error }) => {
+    sessionCheckFinished = true;
+    clearTimeout(sessionCheckTimeout);
     if (recoveryMode) {
       showRecovery();
       return;
     }
     if (error || !data.session) showLogin('');
     else showAuthenticated(data.session.user);
+  }).catch(error => {
+    sessionCheckFinished = true;
+    clearTimeout(sessionCheckTimeout);
+    console.error('[Madrassah] Session check failed:', error);
+    if (!recoveryMode) showLogin("Impossible de vérifier la session. Vérifie ta connexion puis réessaie.");
   });
   client.auth.onAuthStateChange((event, session) => {
     if (event === 'PASSWORD_RECOVERY' && session) {
