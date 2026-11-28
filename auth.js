@@ -77,7 +77,9 @@
   `;
   card.appendChild(recoveryForm);
   const loginExtras = [form, screen.querySelector('.auth-actions'), screen.querySelector('.auth-user')];
+  let recoveryMode = /type=recovery/.test(window.location.hash) || /type=recovery/.test(window.location.search);
   function showRecovery() {
+    recoveryMode = true;
     shell.hidden = true;
     screen.hidden = false;
     loginExtras.forEach(element => { if (element) element.hidden = true; });
@@ -111,11 +113,13 @@
     showError(message);
   }
   async function showAuthenticated(user) {
+    if (recoveryMode) return;
     const { data: profile, error } = await client.from('profiles')
       .select('username, full_name, role')
       .eq('id', user.id)
       .single();
 
+    if (recoveryMode) return;
     if (error || !profile) {
       await client.auth.signOut();
       showLogin("Impossible de vérifier ton profil. Contacte l'administration.");
@@ -212,6 +216,10 @@
   }
 
   client.auth.getSession().then(({ data, error }) => {
+    if (recoveryMode) {
+      showRecovery();
+      return;
+    }
     if (error || !data.session) showLogin('');
     else showAuthenticated(data.session.user);
   });
@@ -220,7 +228,8 @@
       showRecovery();
       return;
     }
-    if (event === 'SIGNED_OUT' || !session) {
+    if (event === 'SIGNED_OUT') {
+      recoveryMode = false;
       hideRecovery();
       showLogin('');
     }
