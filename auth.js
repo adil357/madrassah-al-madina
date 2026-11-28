@@ -4,6 +4,7 @@
 
   const shell = document.querySelector('.app-shell');
   if (!shell) return;
+  document.documentElement.dataset.auth = 'loading';
   document.body.classList.remove('authenticated');
   shell.hidden = true;
 
@@ -18,9 +19,9 @@
   };
 
   const style = document.createElement('style');
-  style.textContent = `
-    .app-shell[hidden]{display:none!important}
-    .auth-screen[hidden]{display:none!important}
+  style.textContent = \`
+    html:not([data-auth="app"]) .app-shell{display:none!important}
+    html:not([data-auth="login"]) .auth-screen{display:none!important}
     .auth-screen{min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 20% 10%,#1b5948 0,#0b211c 42%,#071410 100%);font-family:inherit;color:#f7f5ed}
     .auth-card{width:min(100%,440px);padding:34px;background:#102b23;border:1px solid rgba(210,178,92,.35);border-radius:22px;box-shadow:0 24px 80px #0008}
     .auth-brand{display:flex;align-items:center;gap:14px;margin-bottom:26px}
@@ -38,12 +39,12 @@
     .auth-error{min-height:20px;margin-top:14px;color:#ffb4a9;font-size:14px}
     .auth-user{color:#d3b56c;font-size:13px;margin-top:14px}
     .auth-secondary{width:100%;margin-top:10px;padding:12px;border:1px solid #49675b;border-radius:10px;background:transparent;color:#f7f5ed;font:inherit;cursor:pointer}
-  `;
+  \`;
   document.head.appendChild(style);
 
   const screen = document.createElement('main');
   screen.className = 'auth-screen';
-  screen.innerHTML = `
+  screen.innerHTML = \`
     <section class="auth-card" aria-label="Connexion Madrassah Al Madina">
       <div class="auth-brand"><span class="auth-mark">م</span><span><b>Madrassah</b><small>AL MADINA</small></span></div>
       <p style="font-size:24px;margin:0 0 4px">السلام عليكم</p>
@@ -60,14 +61,23 @@
       <div class="auth-actions"><button class="auth-link" id="madina-forgot" type="button">Mot de passe oublié ?</button></div>
       <p class="auth-error" id="madina-error" role="status"></p>
       <p class="auth-user">Espace réservé aux membres autorisés de la madrassah.</p>
-    </section>`;
+    </section>\`;
   document.body.prepend(screen);
+
+  // Source unique de vérité : loading | login | app
+  function setAuthState(state) {
+    document.documentElement.dataset.auth = state;
+    document.body.classList.toggle('authenticated', state === 'app');
+    shell.hidden = state !== 'app';
+    screen.hidden = state !== 'login';
+    if (state === 'app') window.scrollTo(0, 0);
+  }
   const form = screen.querySelector('#madina-login');
   const card = screen.querySelector('.auth-card');
   const recoveryForm = document.createElement('form');
   recoveryForm.id = 'madina-recovery';
   recoveryForm.hidden = true;
-  recoveryForm.innerHTML = `
+  recoveryForm.innerHTML = \`
     <h1>Choisir un nouveau mot de passe</h1>
     <p class="auth-muted">Crée un mot de passe sécurisé pour ton compte.</p>
     <label for="madina-new-password">Nouveau mot de passe</label>
@@ -76,14 +86,13 @@
     <input id="madina-confirm-password" type="password" autocomplete="new-password" minlength="8" required>
     <button class="auth-submit" id="madina-recovery-submit" type="submit">Enregistrer le nouveau mot de passe</button>
     <button class="auth-secondary" id="madina-recovery-cancel" type="button">Retour à la connexion</button>
-  `;
+  \`;
   card.appendChild(recoveryForm);
   const loginExtras = [form, screen.querySelector('.auth-actions'), screen.querySelector('.auth-user')];
   let recoveryMode = /type=recovery/.test(window.location.hash) || /type=recovery/.test(window.location.search);
   function showRecovery() {
     recoveryMode = true;
-    shell.hidden = true;
-    screen.hidden = false;
+    setAuthState('login');
     loginExtras.forEach(element => { if (element) element.hidden = true; });
     recoveryForm.hidden = false;
     screen.querySelector('h1').hidden = true;
@@ -110,9 +119,7 @@
 
   function showError(message) { errorBox.textContent = message || ''; }
   function showLogin(message) {
-    document.body.classList.remove('authenticated');
-    shell.hidden = true;
-    screen.hidden = false;
+    setAuthState('login');
     showError(message);
   }
   async function showAuthenticated(user) {
@@ -134,9 +141,7 @@
       return;
     }
 
-    screen.hidden = true;
-    shell.hidden = false;
-    document.body.classList.add('authenticated');
+    setAuthState('app');
     const chip = document.querySelector('.user-chip');
     if (chip) chip.innerHTML = '<span>☼</span><b>' + (profile.full_name || 'A').charAt(0).toUpperCase() + '</b>';
     const title = document.querySelector('.welcome .muted');
