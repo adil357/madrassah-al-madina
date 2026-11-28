@@ -19,10 +19,10 @@ Plateforme numérique de la Madrassah Al Madina. Les fonctionnalités restent in
 Les tables scolaires sont protégées par Row Level Security (RLS). Les enseignants ne peuvent agir que sur les classes qui leur sont affectées ; les élèves et parents ne voient que les données autorisées pour leur compte et leurs liens familiaux. Les notes sont limitées à 0–20 et les sanctions disposent d'un espace séparé pour les justifications parentales.
 
 Pour utiliser l'espace enseignant :
-1. créer le compte du professeur dans l'administration des comptes ;
-2. lui attribuer le rôle Enseignant ;
-3. l'affecter à une ou plusieurs classes dans **Super administrateur → Enseignants** ;
-4. créer les comptes élèves et les affecter à leurs classes dans **Super administrateur → Élèves**.
+1. créer les comptes des professeurs et élèves dans le système de gestion des comptes Supabase (l'interface de création de comptes du site reste à finaliser) ;
+2. attribuer le rôle `enseignant` au professeur et `eleve` à l'élève ;
+3. affecter les professeurs à leurs classes dans **Super administrateur → Enseignants** ;
+4. affecter les élèves à leurs classes dans **Super administrateur → Élèves**.
 
 Les classes existent déjà dans Supabase. Les profils d'élèves et d'enseignants doivent être créés et affectés avant que les listes apparaissent dans les formulaires.
 
