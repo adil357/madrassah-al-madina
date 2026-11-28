@@ -92,7 +92,11 @@ function initGeneralPrayerTimes(){
   activeMosque=null;mosqueCountdownHandler=null;
   prayerCards.forEach((card,i)=>{card.querySelector('b').textContent=['Fadjr','Zohr','Assr','Maghrib','Icha'][i];});
   host.querySelector('.general-prayer-footnote').textContent='Horaires généraux calculés pour Saint-Denis, La Réunion. Ils sont indépendants des horaires de jama’a de chaque mosquée.';
-  if(activeGeneralTimings)renderGeneralNext(activeGeneralTimings);
+  if(activeGeneralTimings){
+   const keys=['Fajr','Dhuhr','Asr','Maghrib','Isha'];
+   prayerCards.forEach((card,i)=>{const match=String(activeGeneralTimings[keys[i]]||'').match(/(\d{1,2}):(\d{2})/);card.querySelector('strong').textContent=match?String(match[1]).padStart(2,'0')+':'+match[2]+':00':'--:--:--';});
+   renderGeneralNext(activeGeneralTimings);
+  }
  }
  function showMosqueMode(mosque){
   activeMosque=mosque;mosqueCountdownHandler=null;
