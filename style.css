@@ -168,3 +168,10 @@ h1,h2,h3,.section-title,.card h3{font-family:'DM Sans',Arial,sans-serif!importan
 .qibla-center{position:absolute;z-index:4;left:50%;top:50%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;background:#103f34;color:white;display:grid;place-items:center;font-size:23px;border:4px solid white;box-shadow:0 2px 9px #0002}
 .qibla-info{text-align:center}.qibla-kicker{display:block;color:#a17b2f;font-size:11px;letter-spacing:1.6px;font-weight:700}.qibla-info>strong{display:block;font-size:48px;color:var(--green);margin:8px 0}.qibla-info>p{font-size:13px;line-height:1.6;color:var(--muted)}.qibla-help{margin-top:22px;padding:14px;background:#f3f7f4;border-radius:12px}
 @media(max-width:700px){.qibla-card{grid-template-columns:1fr;padding:20px;gap:12px}.qibla-compass{width:min(70vw,280px)}}
+
+/* Sélection des horaires de jama'a par mosquée */
+.prayer-mosque-select{max-width:560px;margin:0 0 22px}
+.prayer-mosque-select label{display:block;color:#9eb8b3;font-size:12px;font-weight:700;margin-bottom:7px}
+.prayer-mosque-select .field{background:#1b2929!important;color:#f1fbf9!important;border-color:#405655!important;margin:0}
+.prayer-source{line-height:1.6}
+.mosque-unknown-entry{text-align:center;margin:10px 0 16px}
