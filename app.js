@@ -50,11 +50,11 @@ function initPrayerDashboard(){
   const name=document.getElementById('prayer-next-name'),at=document.getElementById('prayer-next-at');
   if(!chosen){name.textContent='Choisis une mosquée';countdown.textContent='--:--';at.textContent='';return;}
   const today=localNow(),day=today.getDay();
-  const events=chosen.times.map((time,i)=>({name:names[i],time,i})).filter(x=>x.time&&x.time!=='--'&&(x.i!==2||day===5)).map(x=>{const [h,m]=x.time.split(':').map(Number),d=new Date(today);d.setHours(h,m,0,0);return {...x,date:d};});
+  const events=chosen.times.map((time,i)=>({name:names[i],time,i})).filter(x=>x.time&&x.time!=='--'&&(x.i!==2||day===5)&&(x.i!==1||day!==5||chosen.times[2]==='--')).map(x=>{const [h,m]=x.time.split(':').map(Number),d=new Date(today);d.setHours(h,m,0,0);return {...x,date:d};});
   let next=events.find(x=>x.date>today);
   if(!next){
    const tomorrow=new Date(today);tomorrow.setDate(tomorrow.getDate()+1);
-   const tomorrowEvents=chosen.times.map((time,i)=>({name:names[i],time,i})).filter(x=>x.time&&x.time!=='--'&&(x.i!==2||tomorrow.getDay()===5)).map(x=>{const [h,m]=x.time.split(':').map(Number),d=new Date(tomorrow);d.setHours(h,m,0,0);return {...x,date:d};});
+   const tomorrowEvents=chosen.times.map((time,i)=>({name:names[i],time,i})).filter(x=>x.time&&x.time!=='--'&&(x.i!==2||tomorrow.getDay()===5)&&(x.i!==1||tomorrow.getDay()!==5||chosen.times[2]==='--')).map(x=>{const [h,m]=x.time.split(':').map(Number),d=new Date(tomorrow);d.setHours(h,m,0,0);return {...x,date:d};});
    next=tomorrowEvents[0];
   }
   if(!next){name.textContent='Horaires indisponibles';countdown.textContent='--:--';at.textContent='';return;}
