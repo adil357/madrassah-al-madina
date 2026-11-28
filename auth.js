@@ -289,6 +289,32 @@
     showLogin('Tu peux maintenant te connecter.');
   });
 
+  document.addEventListener('submit', async event => {
+    if (event.target?.id !== 'madina-menu-recovery') return;
+    event.preventDefault();
+    const address = event.target.querySelector('#madina-menu-recovery-email').value.trim();
+    const status = event.target.querySelector('#madina-menu-recovery-status');
+    const button = event.target.querySelector('button[type="submit"]');
+    if (!address) return;
+    button.disabled = true;
+    button.textContent = 'Envoi…';
+    status.textContent = '';
+    try {
+      const { error } = await client.auth.resetPasswordForEmail(address, {
+        redirectTo: 'https://adil357.github.io/madrassah-al-madina/'
+      });
+      status.textContent = error
+        ? "Impossible d'envoyer le lien. Vérifie la configuration e-mail Supabase."
+        : "Si cette adresse possède un compte, un e-mail de réinitialisation va être envoyé.";
+    } catch (error) {
+      console.error('[Madrassah] Password reset request failed:', error);
+      status.textContent = "Le service ne répond pas. Réessaie dans un instant.";
+    } finally {
+      button.disabled = false;
+      button.textContent = 'Recevoir le lien de réinitialisation';
+    }
+  });
+
   screen.querySelector('#madina-forgot').addEventListener('click', async () => {
     const address = email.value.trim();
     if (!address) {
