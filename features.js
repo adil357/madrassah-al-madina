@@ -86,7 +86,8 @@ const known=[
 {name:"Ibadat Khana Mounir",town:"Bras-Panon",quartier:"Centre-Ville",address:"Centre-Ville, Bras-Panon, La Réunion",mapQuery:"Ibadat Khana Mounir, Centre-Ville, Bras-Panon, La Réunion",addressNote:"Quartier indiqué dans l’annuaire fourni ; adresse exacte non renseignée."},
 {name:"Mosquee Habibyah",town:"Saint-Benoît",quartier:"Centre-Ville",address:"Centre-Ville, Saint-Benoît, La Réunion",mapQuery:"Mosquee Habibyah, Centre-Ville, Saint-Benoît, La Réunion",addressNote:"Quartier indiqué dans l’annuaire fourni ; adresse exacte non renseignée."},
 {name:"ibadat khana havre de la paix",town:"Saint-Benoît",quartier:"",address:"Saint-Benoît, La Réunion",mapQuery:"ibadat khana havre de la paix, Saint-Benoît, La Réunion",addressNote:"Aucun quartier ni numéro d’adresse indiqué dans l’annuaire fourni."},
-{name:"Mosquee Al It-Tihad",town:"Saint-Benoît",quartier:"ZI Bras Fuzil",address:"ZI Bras Fuzil, Saint-Benoît, La Réunion",mapQuery:"Mosquee Al It-Tihad, ZI Bras Fuzil, Saint-Benoît, La Réunion",addressNote:"Quartier indiqué dans l’annuaire fourni ; adresse exacte non renseignée."}
+{name:"Mosquee Al It-Tihad",town:"Saint-Benoît",quartier:"ZI Bras Fuzil",address:"ZI Bras Fuzil, Saint-Benoît, La Réunion",mapQuery:"Mosquee Al It-Tihad, ZI Bras Fuzil, Saint-Benoît, La Réunion",addressNote:"Quartier indiqué dans l’annuaire fourni ; adresse exacte non renseignée."},
+{name:"Ibadat Khana Daarous Salam",town:"La Plaine-des-Palmistes",quartier:"",address:"La Plaine-des-Palmistes, La Réunion",mapQuery:"Ibadat Khana Daarous Salam, La Plaine-des-Palmistes, La Réunion",addressNote:"Commune indiquée ; quartier et adresse exacte non renseignés."}
 ];
 root.innerHTML='<div class="mosque-directory">'+
 '<div class="mosque-intro"><h2 class="section-title">Mosquées de La Réunion</h2><p class="section-sub">Choisis un secteur, puis une commune pour découvrir les lieux de prière.</p></div>'+
