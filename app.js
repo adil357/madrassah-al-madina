@@ -123,6 +123,20 @@ function initGeneralPrayerTimes(){
  const two=n=>String(n).padStart(2,'0');
  function currentLocal(){const p=new Intl.DateTimeFormat('en-GB',{timeZone:tz,hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).reduce((o,x)=>(o[x.type]=x.value,o),{});return {h:+p.hour,m:+p.minute,s:+p.second};}
  function renderClock(){const n=currentLocal();document.getElementById('general-prayer-clock').textContent=two(n.h)+':'+two(n.m)+':'+two(n.s);}
+ function renderGeneralNext(t){
+  const todayNow=new Intl.DateTimeFormat('en-CA',{timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+  const labels={Fajr:'Fadjr',Dhuhr:'Zohr',Asr:'Assr',Maghrib:'Maghrib',Isha:'Icha'};
+  const events=['Fajr','Dhuhr','Asr','Maghrib','Isha'].map(k=>{const match=String(t[k]||'').match(/(\d{1,2}):(\d{2})/);return match?{key:k,time:two(match[1])+':'+match[2]+':00',seconds:Number(match[1])*3600+Number(match[2])*60}:null;}).filter(Boolean);
+  const isToday=dateInput.value===todayNow,now=currentLocal(),nowSeconds=now.h*3600+now.m*60+now.s;
+  let next=isToday?events.find(x=>x.seconds>nowSeconds):null,offset=0;
+  if(isToday&&!next){next=events[0]||null;offset=1;}
+  const name=document.getElementById('general-prayer-next-name'),at=document.getElementById('general-prayer-next-time'),counter=document.getElementById('general-prayer-countdown');
+  host.querySelectorAll('.general-prayer-grid>div').forEach(x=>x.classList.remove('next-prayer'));
+  name.textContent=next?labels[next.key]:'Horaires consultés';at.textContent=next?next.time:'—';
+  if(next&&isToday){host.querySelector('[data-prayer="'+next.key+'"]')?.classList.add('next-prayer');}
+  const update=()=>{if(!isToday||!next){counter.textContent='Temps restant : —';return;}const n=currentLocal(),left=Math.max(0,next.seconds+offset*86400-(n.h*3600+n.m*60+n.s));counter.textContent='Temps restant : '+two(Math.floor(left/3600))+':'+two(Math.floor(left%3600/60))+':'+two(left%60);};
+  window.madinaGeneralPrayerCountdown=()=>{update();return counter.textContent;};update();
+ }
  async function load(){
   status.textContent='Récupération des horaires calculés…';status.classList.remove('error');
   host.querySelectorAll('.general-prayer-grid>div,.general-sun-grid>div').forEach(x=>x.classList.remove('next-prayer'));
@@ -138,20 +152,7 @@ function initGeneralPrayerTimes(){
    const selected=new Date(dateInput.value+'T12:00:00');
    document.getElementById('general-prayer-date-label').textContent=new Intl.DateTimeFormat('fr-FR',{timeZone:tz,weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(selected);
 
- function renderGeneralNext(t){
-  const todayNow=new Intl.DateTimeFormat('en-CA',{timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
-  const labels={Fajr:'Fadjr',Dhuhr:'Zohr',Asr:'Assr',Maghrib:'Maghrib',Isha:'Icha'};
-  const events=['Fajr','Dhuhr','Asr','Maghrib','Isha'].map(k=>{const match=String(t[k]||'').match(/(\\d{1,2}):(\\d{2})/);return match?{key:k,time:two(match[1])+':'+match[2]+':00',seconds:Number(match[1])*3600+Number(match[2])*60}:null;}).filter(Boolean);
-  const isToday=dateInput.value===todayNow,now=currentLocal(),nowSeconds=now.h*3600+now.m*60+now.s;
-  let next=isToday?events.find(x=>x.seconds>nowSeconds):null,offset=0;
-  if(isToday&&!next){next=events[0]||null;offset=1;}
-  const name=document.getElementById('general-prayer-next-name'),at=document.getElementById('general-prayer-next-time'),counter=document.getElementById('general-prayer-countdown');
-  host.querySelectorAll('.general-prayer-grid>div').forEach(x=>x.classList.remove('next-prayer'));
-  name.textContent=next?labels[next.key]:'Horaires consultés';at.textContent=next?next.time:'—';
-  if(next&&isToday){host.querySelector('[data-prayer="'+next.key+'"]')?.classList.add('next-prayer');}
-  const update=()=>{if(!isToday||!next){counter.textContent='Temps restant : —';return;}const n=currentLocal(),left=Math.max(0,next.seconds+offset*86400-(n.h*3600+n.m*60+n.s));counter.textContent='Temps restant : '+two(Math.floor(left/3600))+':'+two(Math.floor(left%3600/60))+':'+two(left%60);};
-  window.madinaGeneralPrayerCountdown=()=>{update();return counter.textContent;};update();
- }
+
 
    const todayNow=new Intl.DateTimeFormat('en-CA',{timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
    activeGeneralTimings=t;
