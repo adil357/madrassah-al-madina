@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#103f34">
+  <meta name="description" content="Espace numérique de la Madrassah Al Madina.">
+  <title>Madrassah Al Madina</title>
+  <link rel="stylesheet" href="style.css?v=20261128-authfix">
+  <style>.app-shell{display:none!important}body.authenticated .app-shell{display:flex!important}.app-shell[hidden]{display:none!important}</style>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" data-page="dashboard"><span class="brand-mark">م</span><span><b>Madrassah</b><small>AL MADINA</small></span></a>
+      <p class="menu-label">MENU PRINCIPAL</p>
+      <nav id="navigation">
+        <button data-page="dashboard" class="nav-item active">⌂ <span>Tableau de bord</span></button>
+        <button data-page="quran" class="nav-item">۞ <span>Coran</span></button>
+        <button data-page="duas" class="nav-item">✧ <span>Douas &amp; Kalimas</span></button>
+        <button data-page="courses" class="nav-item">▤ <span>Cours &amp; devoirs</span></button>
+        <button data-page="timetable" class="nav-item">◷ <span>Emploi du temps</span></button>
+        <button data-page="attendance" class="nav-item">✓ <span>Présences &amp; retards</span></button>
+        <button data-page="messages" class="nav-item">✉ <span>Messagerie</span></button>
+        <button data-page="documents" class="nav-item">▧ <span>Documents</span></button>
+        <button data-page="enrollment" class="nav-item">＋ <span>Inscriptions</span></button>
+        <button data-page="mosques" class="nav-item">⌖ <span>Mosquées de La Réunion</span></button>
+        <button data-school-page="admin" class="nav-item">✦ <span>Super administrateur</span></button>
+        <button data-school-page="spaces" class="nav-item">◉ <span>Espaces</span></button>
+        <button data-school-page="quizzes" class="nav-item">✧ <span>Quiz &amp; apprentissage</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <button class="nav-item" data-page="settings">⚙ <span>Paramètres</span></button>
+        <button class="nav-item" id="logout">↪ <span>Déconnexion</span></button>
+      </div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><div class="crumb">Madrassah Al Madina <span>/</span> <b id="crumb">Tableau de bord</b></div><div class="user-chip"><span>☼</span><b>A</b></div></header>
+      <section class="content">
+        <div class="welcome"><div><p class="arabic">السلام عليكم</p><h1 id="page-title">Tableau de bord</h1><p class="muted">Votre espace Madrassah Al Madina.</p></div><span class="date-pill" id="today"></span></div>
+        <div id="page-content"></div>
+        <footer>Madrassah Al Madina <i>•</i> Espace numérique de la madrassah</footer>
+      </section>
+    </main>
+  </div>
+  <script src="app.js"></script>
+  <script src="features.js"></script>
+  <script src="school.js?v=20261127-2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="auth.js?v=20261128-authfix2"></script>
+</body>
+</html>
