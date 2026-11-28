@@ -19,6 +19,7 @@
   const style = document.createElement('style');
   style.textContent = `
     .app-shell[hidden]{display:none!important}
+    .auth-screen[hidden]{display:none!important}
     .auth-screen{min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 20% 10%,#1b5948 0,#0b211c 42%,#071410 100%);font-family:inherit;color:#f7f5ed}
     .auth-card{width:min(100%,440px);padding:34px;background:#102b23;border:1px solid rgba(210,178,92,.35);border-radius:22px;box-shadow:0 24px 80px #0008}
     .auth-brand{display:flex;align-items:center;gap:14px;margin-bottom:26px}
