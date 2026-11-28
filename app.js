@@ -1,5 +1,5 @@
 const pages={
-dashboard:{title:"Tableau de bord",html:`<h2 class="section-title">Bienvenue à la Madrassah</h2><p class="section-sub">Retrouvez ici les informations principales de votre espace.</p><section class="prayer-dashboard card" aria-label="Horloge et horaires de prière"><div class="prayer-dashboard-top"><div><span class="prayer-eyebrow">HEURE ACTUELLE · LA RÉUNION</span><div id="prayer-clock" class="prayer-clock">--:--:--</div><div id="prayer-date" class="prayer-date">Chargement…</div></div><div class="prayer-next"><span>PROCHAINE PRIÈRE</span><b id="prayer-next-name">Chargement…</b><strong id="prayer-countdown">--:--:--</strong><small id="prayer-next-at"></small></div></div><div class="prayer-times-grid"><div><b>Fajr</b><span id="prayer-fajr">--:--</span></div><div><b>Dohr</b><span id="prayer-dhuhr">--:--</span></div><div><b>Asr</b><span id="prayer-asr">--:--</span></div><div class="prayer-maghrib"><b>Maghrib</b><span id="prayer-maghrib">--:--</span></div><div><b>Icha</b><span id="prayer-isha">--:--</span></div></div><p id="prayer-source" class="prayer-source">Horaires calculés pour Saint-Denis, La Réunion. Ils peuvent différer légèrement de ceux de votre mosquée.</p></section><div class="grid"><article class="card"><h3>Mes cours</h3><div class="stat">—</div><p>Les cours et devoirs apparaîtront ici après connexion à la base de données.</p></article><article class="card"><h3>Présences</h3><div class="stat">—</div><p>Suivi des présences et retards.</p></article><article class="card"><h3>Progression Coran</h3><div class="stat">—</div><p>Suivi de la mémorisation et des révisions.</p></article><article class="card wide"><h3>Informations</h3><p class="section-sub">Garde tes coordonnées à jour et retrouve ici l’aide pour ton compte.</p><div id="parent-contact-dashboard" hidden><form id="parent-contact-form" class="grid"><label>Prénom<input class="field" name="first_name" required autocomplete="given-name"></label><label>Nom<input class="field" name="last_name" required autocomplete="family-name"></label><label>Téléphone<input class="field" name="phone" type="tel" required autocomplete="tel"></label><label>Adresse e-mail<input class="field" name="email" type="email" required autocomplete="email"></label><div class="wide"><button class="primary" type="submit">Enregistrer mes coordonnées</button><p id="parent-contact-status" class="notice" role="status">Ces coordonnées seront visibles uniquement par les professeurs des classes de tes enfants et les membres autorisés de l’administration.</p></div></form></div><div class="notice"><b>Mot de passe oublié ?</b><p>Si tu n’arrives plus à te connecter, consulte la procédure d’aide pour retrouver l’accès à ton compte.</p><button class="action" type="button" data-open-password-help>Voir la procédure</button></div></article><article class="card"><h3>Accès rapides</h3><div class="list"><div class="list-row">Coran <span class="pill">Ouvrir</span></div><div class="list-row">Documents <span class="pill">Ouvrir</span></div><div class="list-row">Messagerie <span class="pill">Ouvrir</span></div></div></article></div>`},
+dashboard:{title:"Tableau de bord",html:`<h2 class="section-title">Bienvenue à la Madrassah</h2><p class="section-sub">Retrouvez ici les informations principales de votre espace.</p><section class="prayer-dashboard card" aria-label="Horloge et horaires de prière"><div class="prayer-mosque-select"><label for="prayer-mosque-choice">Horaires de la mosquée</label><select id="prayer-mosque-choice" class="field"><option value="">Choisir une mosquée pour afficher ses horaires</option></select></div><div class="prayer-dashboard-top"><div><span class="prayer-eyebrow">HEURE ACTUELLE · LA RÉUNION</span><div id="prayer-clock" class="prayer-clock">--:--:--</div><div id="prayer-date" class="prayer-date">Chargement…</div></div><div class="prayer-next"><span>PROCHAINE PRIÈRE</span><b id="prayer-next-name">Chargement…</b><strong id="prayer-countdown">--:--:--</strong><small id="prayer-next-at"></small></div></div><div class="prayer-times-grid"><div><b>Fadjr</b><span id="prayer-fajr">--:--</span></div><div><b>Zohr</b><span id="prayer-dhuhr">--:--</span></div><div><b>Djoummah</b><span id="prayer-jumuah">--:--</span></div><div><b>Assr</b><span id="prayer-asr">--:--</span></div><div><b>Icha</b><span id="prayer-isha">--:--</span></div></div><p id="prayer-source" class="prayer-source">Sélectionne une mosquée pour afficher ses horaires de prière en groupe (jama’a).</p></section><div class="grid"><article class="card"><h3>Mes cours</h3><div class="stat">—</div><p>Les cours et devoirs apparaîtront ici après connexion à la base de données.</p></article><article class="card"><h3>Présences</h3><div class="stat">—</div><p>Suivi des présences et retards.</p></article><article class="card"><h3>Progression Coran</h3><div class="stat">—</div><p>Suivi de la mémorisation et des révisions.</p></article><article class="card wide"><h3>Informations</h3><p class="section-sub">Garde tes coordonnées à jour et retrouve ici l’aide pour ton compte.</p><div id="parent-contact-dashboard" hidden><form id="parent-contact-form" class="grid"><label>Prénom<input class="field" name="first_name" required autocomplete="given-name"></label><label>Nom<input class="field" name="last_name" required autocomplete="family-name"></label><label>Téléphone<input class="field" name="phone" type="tel" required autocomplete="tel"></label><label>Adresse e-mail<input class="field" name="email" type="email" required autocomplete="email"></label><div class="wide"><button class="primary" type="submit">Enregistrer mes coordonnées</button><p id="parent-contact-status" class="notice" role="status">Ces coordonnées seront visibles uniquement par les professeurs des classes de tes enfants et les membres autorisés de l’administration.</p></div></form></div><div class="notice"><b>Mot de passe oublié ?</b><p>Si tu n’arrives plus à te connecter, consulte la procédure d’aide pour retrouver l’accès à ton compte.</p><button class="action" type="button" data-open-password-help>Voir la procédure</button></div></article><article class="card"><h3>Accès rapides</h3><div class="list"><div class="list-row">Coran <span class="pill">Ouvrir</span></div><div class="list-row">Documents <span class="pill">Ouvrir</span></div><div class="list-row">Messagerie <span class="pill">Ouvrir</span></div></div></article></div>`},
 quran:{title:"Coran",html:`<h2 class="section-title">Le Saint Coran</h2><p class="section-sub">Lecture, écoute et mémorisation · القرآن الكريم</p><div class="quran-layout"><article class="card"><h3>Choisir une sourate</h3><div class="list" id="surah-list"><div class="list-row surah selected" data-surah="Al-Fatiha">1. Al-Fatiha <span class="pill">7 versets</span></div><div class="list-row surah" data-surah="Al-Baqara">2. Al-Baqara <span class="pill">286 versets</span></div><div class="list-row surah" data-surah="Al-Imran">3. Al-Imran <span class="pill">200 versets</span></div><div class="list-row surah" data-surah="An-Nisa">4. An-Nisa <span class="pill">176 versets</span></div></div><p>La liste complète des 114 sourates et les textes vérifiés seront intégrés avec une source autorisée.</p></article><article class="card"><div class="reader"><small id="reader-label">SOURATE 001 · AL-FATIHA</small><div class="arabic-text" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><p>Au nom d'Allah, le Tout Miséricordieux, le Très Miséricordieux.</p><div class="toolbar" style="justify-content:center"><button class="action" id="prev">‹</button><button class="primary" id="play">▶</button><button class="action" id="next">›</button></div><p>Récitateur : à configurer</p></div><p>Le lecteur audio et les téléchargements seront activés après intégration de fichiers de récitation autorisés.</p></article></div>`},
 duas:{title:"Douas & Kalimas",html:`<h2 class="section-title">Douas &amp; les six Kalimas</h2><p class="section-sub">Apprendre, écouter et mémoriser.</p><div class="grid"><article class="card"><h3>Douas du quotidien</h3><p>Matin et soir, repas, sommeil, protection et prières.</p></article><article class="card"><h3>Les six Kalimas</h3><p>Tayyibah, Shahadah, Tamjeed, Tawheed, Astaghfar et Radde Kufr.</p></article><article class="card"><h3>Mode apprentissage</h3><p>Écoute, répétition, mémorisation et quiz.</p></article></div><div class="empty">Les textes, traductions, translittérations et audios seront ajoutés à partir de sources vérifiées.</div>`},
 courses:{title:"Cours & devoirs",html:`<h2 class="section-title">Cours &amp; devoirs</h2><p class="section-sub">Leçons, exercices et travail à faire.</p><div class="empty">Aucun cours n'est encore connecté. Les enseignants pourront publier les leçons et devoirs dans la version avec base de données.</div>`},
@@ -20,48 +20,49 @@ document.getElementById('logout').addEventListener('click',()=>alert('La déconn
 document.getElementById('today').textContent=new Intl.DateTimeFormat('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date());
 
 
-let prayerClockTimer=null,prayerTimesCache=null,prayerDateKey='';
+let prayerClockTimer=null;
 function initPrayerDashboard(){
  if(prayerClockTimer)clearInterval(prayerClockTimer);
  const clock=document.getElementById('prayer-clock');if(!clock)return;
- const tz='Indian/Reunion';
- const nowParts=()=>new Intl.DateTimeFormat('en-CA',{timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
- const dateLabel=document.getElementById('prayer-date');
- const timeLabel=document.getElementById('prayer-countdown');
- const prayerKeys=[['Fajr','prayer-fajr'],['Dhuhr','prayer-dhuhr'],['Asr','prayer-asr'],['Maghrib','prayer-maghrib'],['Isha','prayer-isha']];
- function reunionNow(){return new Date(new Date().toLocaleString('en-US',{timeZone:tz}));}
+ const tz='Indian/Reunion',select=document.getElementById('prayer-mosque-choice');
+ const dateLabel=document.getElementById('prayer-date'),countdown=document.getElementById('prayer-countdown');
+ const names=['Fadjr','Zohr','Djoummah','Assr','Icha'];
+ const ids=['prayer-fajr','prayer-dhuhr','prayer-jumuah','prayer-asr','prayer-isha'];
+ const data=Array.isArray(window.madinaMosquePrayerData)?window.madinaMosquePrayerData:[];
+ const saved=localStorage.getItem('madinaSelectedMosque')||'';
+ select.innerHTML='<option value="">Choisir une mosquée pour afficher ses horaires</option>'+data.slice().sort((a,b)=>(a.town+a.name).localeCompare(b.town+b.name,'fr')).map((p,i)=>'<option value="'+i+'">'+p.name+' — '+p.town+'</option>').join('');
+ let chosen=null;
+ if(saved){const index=data.findIndex(p=>p.town+'|'+p.name===saved);if(index>=0)select.value=String(index);}
+ function setMosque(){
+  chosen=select.value===''?null:data[Number(select.value)]||null;
+  if(chosen)localStorage.setItem('madinaSelectedMosque',chosen.town+'|'+chosen.name);else localStorage.removeItem('madinaSelectedMosque');
+  ids.forEach((id,i)=>{const el=document.getElementById(id);if(el)el.textContent=chosen?(chosen.times[i]||'--'):'--:--';});
+  document.getElementById('prayer-source').textContent=chosen?'Horaires de jama’a communiqués par '+chosen.name+' ('+chosen.town+'). Dernière mise à jour : '+chosen.updated+'. Salle pour les femmes : '+chosen.salle+'.':'Sélectionne une mosquée pour afficher ses horaires de prière en groupe (jama’a).';
+  tick();
+ }
+ select.addEventListener('change',setMosque);
+ function localNow(){const p=new Intl.DateTimeFormat('en-GB',{timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).reduce((o,x)=>(o[x.type]=x.value,o),{});return new Date(Number(p.year),Number(p.month)-1,Number(p.day),Number(p.hour),Number(p.minute),Number(p.second));}
  function tick(){
   const now=new Date();
   clock.textContent=new Intl.DateTimeFormat('fr-FR',{timeZone:tz,hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(now);
   dateLabel.textContent=new Intl.DateTimeFormat('fr-FR',{timeZone:tz,weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(now);
-  if(prayerDateKey!==nowParts())loadPrayerTimes();
-  if(!prayerTimesCache)return;
-  const localNow=reunionNow();
-  const today=nowParts();
-  const upcoming=prayerKeys.map(([name])=>({name,time:prayerTimesCache[name]})).filter(x=>x.time).map(x=>{const [h,m]=x.time.split(':').map(Number);const d=new Date(localNow);d.setHours(h,m,0,0);return {...x,date:d};}).find(x=>x.date>localNow);
-  let next=upcoming;
-  if(!next){const [name]=prayerKeys[0];const [h,m]=prayerTimesCache[name].split(':').map(Number);const d=new Date(localNow);d.setDate(d.getDate()+1);d.setHours(h,m,0,0);next={name,date:d,time:prayerTimesCache[name]};}
-  const diff=Math.max(0,Math.floor((next.date-localNow)/1000));
-  const hh=String(Math.floor(diff/3600)).padStart(2,'0'),mm=String(Math.floor((diff%3600)/60)).padStart(2,'0'),ss=String(diff%60).padStart(2,'0');
-  document.getElementById('prayer-next-name').textContent=next.name==='Dhuhr'?'Dohr':next.name;
-  timeLabel.textContent=diff===0?'C’est l’heure !':(diff>=3600?Math.floor(diff/3600)+' h '+Math.floor((diff%3600)/60)+' min':diff>=60?Math.floor(diff/60)+' min '+ss+' s':ss+' s');
-  document.getElementById('prayer-next-at').textContent='Prévue à '+next.time;
+  const name=document.getElementById('prayer-next-name'),at=document.getElementById('prayer-next-at');
+  if(!chosen){name.textContent='Choisis une mosquée';countdown.textContent='--:--';at.textContent='';return;}
+  const today=localNow(),day=today.getDay();
+  const events=chosen.times.map((time,i)=>({name:names[i],time,i})).filter(x=>x.time&&x.time!=='--'&&(x.i!==2||day===5)).map(x=>{const [h,m]=x.time.split(':').map(Number),d=new Date(today);d.setHours(h,m,0,0);return {...x,date:d};});
+  let next=events.find(x=>x.date>today);
+  if(!next){
+   const tomorrow=new Date(today);tomorrow.setDate(tomorrow.getDate()+1);
+   const tomorrowEvents=chosen.times.map((time,i)=>({name:names[i],time,i})).filter(x=>x.time&&x.time!=='--'&&(x.i!==2||tomorrow.getDay()===5)).map(x=>{const [h,m]=x.time.split(':').map(Number),d=new Date(tomorrow);d.setHours(h,m,0,0);return {...x,date:d};});
+   next=tomorrowEvents[0];
+  }
+  if(!next){name.textContent='Horaires indisponibles';countdown.textContent='--:--';at.textContent='';return;}
+  const diff=Math.max(0,Math.floor((next.date-today)/1000));
+  name.textContent=next.name;countdown.textContent=diff===0?'C’est l’heure !':diff>=3600?Math.floor(diff/3600)+' h '+Math.floor((diff%3600)/60)+' min':diff>=60?Math.floor(diff/60)+' min '+String(diff%60).padStart(2,'0')+' s':diff+' s';
+  at.textContent='Prévue à '+next.time;
  }
- async function loadPrayerTimes(){
-  const key=nowParts();if(prayerDateKey===key&&prayerTimesCache)return;
-  prayerDateKey=key;
-  try{
-   const url='https://api.aladhan.com/v1/timings/'+key+'?latitude=-20.8823&longitude=55.4504&method=3&timezonestring=Indian%2FReunion';
-   const response=await fetch(url);if(!response.ok)throw Error('Horaires indisponibles');
-   const json=await response.json();if(json.code!==200)throw Error('Réponse horaires invalide');
-   prayerTimesCache=json.data.timings;
-   prayerKeys.forEach(([name,id])=>{const el=document.getElementById(id);if(el)el.textContent=(prayerTimesCache[name]||'--:--').split(' ')[0];});
-   document.getElementById('prayer-source').textContent='Horaires calculés pour Saint-Denis, La Réunion (méthode MWL). Ils peuvent différer légèrement de ceux de votre mosquée.';
-  }catch(error){document.getElementById('prayer-source').textContent='Impossible de charger les horaires. Vérifie ta connexion.';console.error(error);}
- }
- loadPrayerTimes().then(tick);tick();prayerClockTimer=setInterval(tick,1000);
+ setMosque();tick();prayerClockTimer=setInterval(tick,1000);
 }
-
 function initQiblaPage(){
  const locate=document.getElementById('qibla-locate');if(!locate)return;
  const bearingLabel=document.getElementById('qibla-bearing'),status=document.getElementById('qibla-direction-status'),needle=document.getElementById('qibla-needle'),calibrate=document.getElementById('qibla-calibrate');
