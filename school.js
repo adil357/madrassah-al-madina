@@ -5,10 +5,54 @@ if(!nav||!content)return;
 const roles=['Élève','Parent','Enseignant','Administration','Directeur','Super administrateur'];
 const classes=['Classe 1','Classe 2','Classe 3','Classe 4','Classe 5','Classe 6','Classe 7','Classe 8','Classe 9','Classe Hafez'];
 const quizData=[
-{title:'Les bases de l’islam',questions:[['Combien y a-t-il de piliers de l’islam ?', ['3','5','6'],1,'Il y a cinq piliers de l’islam.'],['Combien de sourates compte le Coran ?', ['99','110','114'],2,'Le Coran compte 114 sourates.'],['Quelle est la première sourate du Coran ?', ['Al-Fatiha','Al-Baqara','An-Nas'],0,'Al-Fatiha est la première sourate.']]},
-{title:'Le Coran',questions:[['Dans quelle langue le Coran a-t-il été révélé ?', ['Arabe','Français','Anglais'],0,'Le Coran a été révélé en arabe.'],['Quelle sourate est appelée « la Mère du Livre » ?', ['Al-Ikhlas','Al-Fatiha','Al-Kawthar'],1,'Al-Fatiha est connue sous ce nom.']]},
-{title:'Les six Kalimas',questions:[['Combien de Kalimas sont étudiées ?', ['4','5','6'],2,'Le parcours présente les six Kalimas.'],['Quel est le nom de la première Kalima ?', ['Tayyibah','Tawheed','Astaghfar'],0,'La première est Kalima Tayyibah.']]},
-{title:'Révision Hafez',questions:[['Combien de sourates contient le Coran ?', ['114','100','99'],0,'Le Coran contient 114 sourates.'],['Quelle sourate ouvre le Coran ?', ['Al-Falaq','Al-Fatiha','An-Nas'],1,'Al-Fatiha ouvre le Coran.']]}
+{title:'Les piliers de l’islam',level:'Débutant',questions:[
+['Combien y a-t-il de piliers de l’islam ?',['3','5','6'],1,'Les cinq piliers sont la profession de foi, la prière, la zakat, le jeûne de Ramadan et le pèlerinage pour qui en a la capacité.'],
+['Quel mois est consacré au jeûne obligatoire ?',['Muharram','Ramadan','Chawwal'],1,'Le jeûne obligatoire a lieu pendant le mois de Ramadan.'],
+['Combien de prières quotidiennes obligatoires y a-t-il ?',['3','4','5'],2,'Il y a cinq prières quotidiennes obligatoires.'],
+['Comment s’appelle le pèlerinage à La Mecque ?',['Hajj','Hijra','Adhan'],0,'Le grand pèlerinage à La Mecque est le Hajj.'],
+['Quelle aumône obligatoire fait partie des piliers ?',['Sadaqa','Zakat','Fidya'],1,'La zakat est l’aumône obligatoire sous certaines conditions.']]},
+{title:'Découvrir le Coran',level:'Débutant',questions:[
+['Combien de sourates compte le Coran ?',['99','110','114'],2,'Le Coran compte 114 sourates.'],
+['Quelle est la première sourate du Coran ?',['Al-Fatiha','Al-Baqara','An-Nas'],0,'Al-Fatiha ouvre le Coran.'],
+['Quelle est la dernière sourate du Coran ?',['Al-Falaq','An-Nas','Al-Ikhlas'],1,'An-Nas est la 114e et dernière sourate.'],
+['Dans quelle langue le Coran a-t-il été révélé ?',['Arabe','Français','Hébreu'],0,'Le Coran a été révélé en langue arabe.'],
+['Quelle sourate est la plus longue ?',['Al-Kawthar','Ya-Sin','Al-Baqara'],2,'Al-Baqara est la sourate la plus longue.']]},
+{title:'Les prophètes',level:'Intermédiaire',questions:[
+['Quel prophète a construit l’arche ?',['Moussa','Nouh','Youssouf'],1,'Le prophète Nouh (Noé) a construit l’arche sur ordre d’Allah.'],
+['Quel prophète a reçu la Torah ?',['Moussa','Issa','Ibrahim'],0,'La Torah a été révélée au prophète Moussa.'],
+['Quel prophète est connu pour avoir interprété les rêves ?',['Younous','Youssouf','Ayoub'],1,'Le prophète Youssouf est connu pour l’interprétation des rêves.'],
+['Quel prophète a été avalé par un grand poisson ?',['Younous','Soulayman','Haroun'],0,'Le prophète Younous a été avalé par un grand poisson.'],
+['Quel prophète a reçu l’Évangile (Injil) ?',['Dawoud','Issa','Moussa'],1,'L’Injil a été révélé au prophète Issa.']]},
+{title:'La vie du Prophète ﷺ',level:'Intermédiaire',questions:[
+['Dans quelle ville le Prophète Muhammad ﷺ est-il né ?',['Médine','La Mecque','Taïf'],1,'Le Prophète Muhammad ﷺ est né à La Mecque.'],
+['Comment s’appelle l’émigration vers Médine ?',['Hijra','Hajj','Isra'],0,'La Hijra désigne l’émigration du Prophète et des musulmans vers Médine.'],
+['Quel était le nom de la mère du Prophète ﷺ ?',['Khadija','Amina','Aïcha'],1,'Sa mère était Amina bint Wahb.'],
+['Dans quelle grotte eut lieu la première révélation ?',['Thawr','Hira','Uhud'],1,'La première révélation eut lieu dans la grotte de Hira.'],
+['Quel ange transmit la révélation ?',['Mikail','Israfil','Jibril'],2,'L’ange Jibril (Gabriel) transmit la révélation.']]},
+{title:'La prière et la purification',level:'Débutant',questions:[
+['Comment s’appelle l’appel à la prière ?',['Iqama','Adhan','Khutba'],1,'L’Adhan annonce l’entrée de l’heure de prière.'],
+['Quelle purification précède généralement la prière ?',['Woudou','Tawaf','Saï'],0,'Le woudou est l’ablution rituelle.'],
+['Vers quelle direction les musulmans prient-ils ?',['Jérusalem','La Kaaba','Le mont Arafat'],1,'Les musulmans se tournent vers la Kaaba à La Mecque.'],
+['Quelle prière vient après le coucher du soleil ?',['Fajr','Asr','Maghrib'],2,'Maghrib est la prière du coucher du soleil.'],
+['Combien de rak‘at obligatoires comporte la prière du Fajr ?',['2','3','4'],0,'La prière obligatoire du Fajr comporte deux rak‘at.']]},
+{title:'Comportement et bonnes actions',level:'Débutant',questions:[
+['Quelle attitude est recommandée envers les parents ?',['Le respect et la bonté','L’indifférence','La moquerie'],0,'L’islam enseigne la bonté et le respect envers les parents.'],
+['Que faire lorsqu’on fait une erreur ?',['La cacher toujours','Reconnaître son erreur et demander pardon','Accuser quelqu’un'],1,'Reconnaître ses erreurs et demander pardon aide à progresser.'],
+['Quelle qualité consiste à dire la vérité ?',['Sabr','Sidq','Shukr'],1,'Sidq signifie la véracité.'],
+['Comment traiter ses voisins ?',['Avec bienveillance','Avec mépris','Sans jamais les saluer'],0,'La bienveillance envers les voisins fait partie du bon comportement.'],
+['Que signifie Sabr ?',['Gratitude','Patience','Pardon'],1,'Sabr signifie la patience et la persévérance.']]},
+{title:'Histoire et lieux importants',level:'Avancé',questions:[
+['Dans quelle ville se trouve la Kaaba ?',['Médine','La Mecque','Jérusalem'],1,'La Kaaba se trouve dans la Mosquée sacrée à La Mecque.'],
+['Quel est le nom de la mosquée de Médine ?',['Al-Masjid an-Nabawi','Al-Aqsa','Al-Haram'],0,'Al-Masjid an-Nabawi est la mosquée du Prophète à Médine.'],
+['Quelle mosquée est associée au voyage nocturne ?',['Al-Aqsa','Quba','Al-Haram'],0,'Al-Masjid al-Aqsa est mentionnée dans le récit du voyage nocturne.'],
+['Comment s’appelle la première communauté musulmane de Médine qui accueillit les émigrés ?',['Ansar','Quraysh','Tabi‘un'],0,'Les Ansar sont les habitants de Médine qui accueillirent les Muhajirun.'],
+['Quelle bataille eut lieu après l’Hégire en l’an 2 ?',['Badr','Uhud','Hunayn'],0,'La bataille de Badr eut lieu en l’an 2 de l’Hégire.']]},
+{title:'Les bases du vocabulaire arabe',level:'Intermédiaire',questions:[
+['Que signifie « Salam » ?',['Paix','Livre','Prière'],0,'Salam signifie paix.'],
+['Que signifie « Shukran » ?',['Bonjour','Merci','Au revoir'],1,'Shukran signifie merci.'],
+['Que signifie « Bismillah » ?',['Au nom d’Allah','Louange à Allah','Allah est grand'],0,'Bismillah signifie au nom d’Allah.'],
+['Que signifie « Alhamdulillah » ?',['Gloire à Allah','Louange à Allah','Pardon'],1,'Alhamdulillah signifie louange à Allah.'],
+['Que signifie « Astaghfirullah » ?',['Je demande pardon à Allah','Je remercie Allah','Allah est le plus grand'],0,'Astaghfirullah est une demande de pardon à Allah.']]}
 ];
 let currentQuiz=0,index=0,score=0,answered=false;
 function page(key,title,html){document.getElementById('page-title').textContent=title;document.getElementById('crumb').textContent=title;content.innerHTML=html;document.querySelectorAll('.nav-item[data-page],.nav-item[data-school-page]').forEach(b=>b.classList.toggle('active',(b.dataset.page||b.dataset.schoolPage)===key));}
@@ -63,4 +107,69 @@ const quizButton=nav.querySelector('[data-school-page="quizzes"]');
 adminButton?.addEventListener('click',()=>adminPage());
 spacesButton?.addEventListener('click',()=>rolePage('Super administrateur'));
 quizButton?.addEventListener('click',quizPage);
+
+function escapeTeacher(value){return String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
+let teacherCurrentClass='',teacherCurrentTab='grades',teacherClassOptions=[];
+async function teacherPage(tab='grades'){
+ const profile=window.madinaProfile,db=window.madinaSupabase;
+ const allowed=['enseignant','teacher','professeur','administration','directeur','super_admin'];
+ if(!profile||!allowed.includes(String(profile.role||'').toLowerCase())){page('teacher','Espace enseignant','<div class="card"><h3>Accès réservé</h3><p>Cette rubrique est réservée aux enseignants et aux membres autorisés de l’administration.</p></div>');return;}
+ if(!db){page('teacher','Espace enseignant','<div class="card"><h3>Connexion à la base indisponible</h3><p>Reconnecte-toi puis réessaie.</p></div>');return;}
+ teacherCurrentTab=tab;
+ page('teacher','Espace enseignant','<div class="card"><p>Chargement de tes classes…</p></div>');
+ const admin=['administration','directeur','super_admin'].includes(String(profile.role).toLowerCase());
+ let classesResult;
+ if(admin) classesResult=await db.from('classes').select('id,name,sort_order').order('sort_order');
+ else {
+  const memberships=await db.from('class_memberships').select('class_id, classes(id,name,sort_order)').eq('profile_id',profile.id).eq('membership_role','teacher');
+  if(memberships.error){page('teacher','Espace enseignant','<div class="card notice">Impossible de charger tes classes : '+escapeTeacher(memberships.error.message)+'</div>');return;}
+  teacherClassOptions=(memberships.data||[]).map(x=>x.classes).filter(Boolean);
+  classesResult={data:teacherClassOptions,error:null};
+ }
+ if(admin)teacherClassOptions=classesResult.data||[];
+ if(classesResult.error){page('teacher','Espace enseignant','<div class="card notice">Erreur : '+escapeTeacher(classesResult.error.message)+'</div>');return;}
+ if(!teacherCurrentClass||!teacherClassOptions.some(c=>c.id===teacherCurrentClass))teacherCurrentClass=teacherClassOptions[0]?.id||'';
+ if(!teacherCurrentClass){page('teacher','Espace enseignant','<div class="card"><h3>Aucune classe affectée</h3><p>Ton compte enseignant doit être associé à une classe dans la gestion des affectations avant de pouvoir saisir des notes ou publier des leçons.</p></div>');return;}
+ const className=teacherClassOptions.find(c=>c.id===teacherCurrentClass)?.name||'Classe';
+ const studentsResult=await db.from('class_memberships').select('profile_id, profiles(id,full_name,first_name,last_name)').eq('class_id',teacherCurrentClass).eq('membership_role','student');
+ if(studentsResult.error){page('teacher','Espace enseignant','<div class="card notice">Impossible de charger les élèves : '+escapeTeacher(studentsResult.error.message)+'</div>');return;}
+ const students=(studentsResult.data||[]).map(x=>({id:x.profile_id,name:x.profiles?.full_name||[x.profiles?.first_name,x.profiles?.last_name].filter(Boolean).join(' ')||'Élève'}));
+ const studentOptions=students.map(s=>'<option value="'+escapeTeacher(s.id)+'">'+escapeTeacher(s.name)+'</option>').join('');
+ const tabs=[['grades','Ajouter une note'],['lessons','Publier une leçon'],['sanctions','Enregistrer une sanction']];
+ const tabButtons=tabs.map(t=>'<button type="button" class="action '+(tab===t[0]?'selected':'')+'" data-teacher-tab="'+t[0]+'">'+t[1]+'</button>').join('');
+ let body='';
+ if(tab==='grades')body='<div class="teacher-form-card"><h3>Nouvelle note</h3><form id="teacher-grade-form" class="teacher-form-grid"><label>Élève<select class="field" name="student_id" required>'+studentOptions+'</select></label><label>Matière<input class="field" name="subject" required maxlength="80" placeholder="Ex. : Coran, arabe…"></label><label>Évaluation<input class="field" name="assessment" required maxlength="120" placeholder="Ex. : Récitation sourate Al-Mulk"></label><label>Note sur 20<input class="field" name="grade" type="number" min="0" max="20" step="0.25" required></label><label>Coefficient<input class="field" name="coefficient" type="number" min="0.25" max="20" step="0.25" value="1" required></label><label>Date<input class="field" name="graded_on" type="date" value="'+new Date().toISOString().slice(0,10)+'" required></label><label class="teacher-full">Appréciation (facultatif)<textarea class="field" name="comment" rows="2" maxlength="1000"></textarea></label><div class="teacher-full"><button class="primary" type="submit">Enregistrer la note</button><span class="teacher-status" id="teacher-grade-status" role="status"></span></div></form></div>';
+ if(tab==='lessons')body='<div class="teacher-form-card"><h3>Nouvelle leçon</h3><form id="teacher-lesson-form" class="teacher-form-grid"><label>Matière<input class="field" name="subject" required maxlength="80" placeholder="Ex. : Tajwid"></label><label>Titre de la leçon<input class="field" name="title" required maxlength="160" placeholder="Titre"></label><label class="teacher-full">Contenu de la leçon<textarea class="field" name="content" rows="6" required maxlength="12000" placeholder="Écris la leçon, les consignes ou les exercices…"></textarea></label><label>Date limite (facultatif)<input class="field" name="due_date" type="date"></label><label class="teacher-checkbox"><input type="checkbox" name="published" checked> Publier immédiatement aux élèves</label><div class="teacher-full"><button class="primary" type="submit">Publier la leçon</button><span class="teacher-status" id="teacher-lesson-status" role="status"></span></div></form></div>';
+ if(tab==='sanctions')body='<div class="teacher-form-card"><h3>Nouvelle sanction / observation</h3><form id="teacher-sanction-form" class="teacher-form-grid"><label>Élève<select class="field" name="student_id" required>'+studentOptions+'</select></label><label>Type<select class="field" name="sanction_type"><option>Observation</option><option>Avertissement</option><option>Retenue</option><option>Exclusion temporaire</option><option>Autre</option></select></label><label class="teacher-full">Motif<input class="field" name="reason" required maxlength="300" placeholder="Motif précis et factuel"></label><label>Date<input class="field" name="sanction_date" type="date" value="'+new Date().toISOString().slice(0,10)+'" required></label><label>Durée (facultatif)<input class="field" name="duration" maxlength="80" placeholder="Ex. : 1 heure"></label><label class="teacher-full">Commentaire / mesure prise<textarea class="field" name="comment" rows="3" maxlength="1500"></textarea></label><div class="teacher-full"><button class="primary" type="submit">Enregistrer la sanction</button><span class="teacher-status" id="teacher-sanction-status" role="status"></span></div></form></div>';
+ page('teacher','Espace enseignant','<div class="teacher-heading"><div><span class="admin-eyebrow">OUTILS PÉDAGOGIQUES</span><h2 class="section-title">Espace enseignant</h2><p class="section-sub">Saisie des notes, publication des leçons et suivi des élèves.</p></div><span class="pill">'+escapeTeacher(className)+'</span></div><div class="teacher-toolbar"><label>Classe<select id="teacher-class-select" class="field">'+teacherClassOptions.map(c=>'<option value="'+escapeTeacher(c.id)+'" '+(c.id===teacherCurrentClass?'selected':'')+'>'+escapeTeacher(c.name)+'</option>').join('')+'</select></label><div class="teacher-tabs">'+tabButtons+'</div></div><div class="teacher-main">'+body+'</div><div class="teacher-records" id="teacher-records"><p class="muted">Chargement des enregistrements…</p></div>');
+ document.getElementById('teacher-class-select')?.addEventListener('change',e=>{teacherCurrentClass=e.target.value;teacherPage(teacherCurrentTab);});
+ content.querySelectorAll('[data-teacher-tab]').forEach(b=>b.addEventListener('click',()=>teacherPage(b.dataset.teacherTab)));
+ const formId=tab==='grades'?'teacher-grade-form':tab==='lessons'?'teacher-lesson-form':'teacher-sanction-form';
+ const form=document.getElementById(formId);
+ form?.addEventListener('submit',async e=>{
+  e.preventDefault();const fd=new FormData(form),button=form.querySelector('button[type=submit]'),status=form.querySelector('.teacher-status');button.disabled=true;button.textContent='Enregistrement…';status.textContent='';
+  const base={class_id:teacherCurrentClass,teacher_id:profile.id};
+  let table,payload;
+  if(tab==='grades'){table='student_grades';payload={...base,student_id:fd.get('student_id'),subject:String(fd.get('subject')).trim(),assessment:String(fd.get('assessment')).trim(),grade:Number(fd.get('grade')),coefficient:Number(fd.get('coefficient')),graded_on:fd.get('graded_on'),comment:String(fd.get('comment')||'').trim()||null};}
+  if(tab==='lessons'){table='school_lessons';payload={...base,subject:String(fd.get('subject')).trim(),title:String(fd.get('title')).trim(),content:String(fd.get('content')).trim(),due_date:fd.get('due_date')||null,published:fd.get('published')==='on'};}
+  if(tab==='sanctions'){table='student_sanctions';payload={...base,student_id:fd.get('student_id'),sanction_type:fd.get('sanction_type'),reason:String(fd.get('reason')).trim(),sanction_date:fd.get('sanction_date'),duration:String(fd.get('duration')||'').trim()||null,comment:String(fd.get('comment')||'').trim()||null};}
+  const result=await db.from(table).insert(payload);
+  button.disabled=false;button.textContent=tab==='grades'?'Enregistrer la note':tab==='lessons'?'Publier la leçon':'Enregistrer la sanction';
+  if(result.error){status.textContent='Erreur : '+result.error.message;return;}
+  status.textContent='Enregistré avec succès.';teacherPage(tab);
+ });
+ const recordBox=document.getElementById('teacher-records');
+ const table=tab==='grades'?'student_grades':tab==='lessons'?'school_lessons':'student_sanctions';
+ let query=db.from(table).select('*').eq('class_id',teacherCurrentClass).order(tab==='grades'?'graded_on':tab==='lessons'?'created_at':'sanction_date',{ascending:false}).limit(12);
+ const records=await query;
+ if(records.error){recordBox.innerHTML='<div class="notice">Chargement impossible : '+escapeTeacher(records.error.message)+'</div>';return;}
+ const rows=records.data||[];
+ if(!rows.length){recordBox.innerHTML='<div class="empty">Aucun enregistrement pour cette classe pour le moment.</div>';return;}
+ if(tab==='grades')recordBox.innerHTML='<div class="card"><h3>Dernières notes</h3><div class="teacher-table-wrap"><table class="teacher-table"><thead><tr><th>Élève</th><th>Matière</th><th>Évaluation</th><th>Note</th><th>Date</th></tr></thead><tbody>'+rows.map(r=>'<tr><td>'+escapeTeacher(students.find(s=>s.id===r.student_id)?.name||'Élève')+'</td><td>'+escapeTeacher(r.subject)+'</td><td>'+escapeTeacher(r.assessment)+'</td><td><b>'+escapeTeacher(r.grade)+'/20</b></td><td>'+escapeTeacher(r.graded_on)+'</td></tr>').join('')+'</tbody></table></div></div>';
+ if(tab==='lessons')recordBox.innerHTML='<div class="card"><h3>Leçons publiées</h3>'+rows.map(r=>'<article class="teacher-record"><b>'+escapeTeacher(r.title)+'</b><span class="pill">'+(r.published?'Publié':'Brouillon')+'</span><p>'+escapeTeacher(r.subject)+' · '+escapeTeacher(r.created_at?.slice(0,10))+'</p><p>'+escapeTeacher(r.content).slice(0,260)+'</p></article>').join('')+'</div>';
+ if(tab==='sanctions')recordBox.innerHTML='<div class="card"><h3>Sanctions et observations</h3>'+rows.map(r=>'<article class="teacher-record"><b>'+escapeTeacher(students.find(s=>s.id===r.student_id)?.name||'Élève')+'</b><span class="pill">'+escapeTeacher(r.sanction_type)+'</span><p>'+escapeTeacher(r.sanction_date)+' · '+escapeTeacher(r.duration||'Durée non précisée')+'</p><p><b>Motif :</b> '+escapeTeacher(r.reason)+'</p><p>'+escapeTeacher(r.comment||'')+'</p></article>').join('')+'</div>';
+}
+
+const teacherButton=nav.querySelector('[data-school-page="teacher"]');
+teacherButton?.addEventListener('click',()=>teacherPage('grades'));
 })();
