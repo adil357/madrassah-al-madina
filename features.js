@@ -24,6 +24,69 @@ box.querySelectorAll('[data-audio]').forEach(b=>b.onclick=()=>{const au=document
 }catch(e){box.innerHTML='<div class="empty">Les versets ne sont pas disponibles actuellement. Réessaie plus tard.</div>';}
 }
 function setAudio(){const id=document.getElementById('q-reciter').value,url='https://cdn.islamic.network/quran/audio-surah/128/'+id+'/'+selected+'.mp3',a=document.getElementById('q-audio');a.src=url;const dl=document.getElementById('q-download');dl.href=url;dl.download='sourate-'+selected+'.mp3';}
+// Horaires de jama'a communiqués depuis les captures du 28/11/2026.
+const prayerRows = `Saint-Denis~Noor-e-Islam~Centre-Ville~111, Rue Marechal Leclerc~05:00,13:15,12:50,17:15,20:30~Oui~Synchronisé avec l'écran de la mosquée
+Saint-Denis~Ibadat Khana Montreuil~Montreuil~2, Rue Montreuil~05:00,13:00,12:45,17:45,20:20~Oui~Synchronisé avec l'écran de la mosquée
+Saint-Denis~Ibadat Khana Yassine~Mazagran~58, Rue Mazagran~05:00,12:45,12:45,17:00,20:20~Non~27/11/2026
+Saint-Denis~Ibadat Khana Bilal~Barachois~18, Rue Jules Auber~04:30,12:45,12:45,18:15,20:15~Oui~Synchronisé avec l'écran de la mosquée
+Saint-Denis~Ibadat Khana La source~La Source~Rue Hubert Delisle~04:50,13:00,13:00,17:00,20:15~Non~26/11/2026
+Saint-Denis~Ibadat Khana Petite ile~Petite-ile (quartier)~Avenue du Chef de Bataillon Lambert~04:45,12:45,12:55,16:15,20:20~Non~27/11/2026
+Saint-Denis~Al Madinah~Lataniers~30, Rue de la Lorraine~05:00,13:00,12:50,17:00,20:30~Oui~Synchronisé avec l'écran de la mosquée
+Saint-Denis~Baitoul-Hamd~Moufia~13 rue du Maine~04:50,12:45,12:35,17:45,20:30~Oui~Synchronisé avec l'écran de la mosquée
+Saint-Denis~Qouwwatoul Islam~Sainte-Clotilde~58, rue Emile Grimaud~05:00,13:00,12:55,17:15,20:20~Oui~Synchronisé avec l'écran de la mosquée
+Saint-Denis~Moussallah zakaria~Cite Ah Soune~20 Cite Ah Soune~04:30,12:30,12:35,17:15,20:15~Non~26/11/2026
+Saint-Denis~Moussallah La Montagne~La Montagne~Chemin du Ruisseau Blanc~04:45,13:00,13:00,17:00,20:10~Oui~18/11/2026
+Saint-Denis~La Chaumiere~La Chaumiere~~05:00,12:45,12:50,16:31,19:40~Non~16/11/2026
+Saint-Denis~ibadat khana Havre de Paix~Sainte-Clotilde~2 rue des fruits à pain~04:30,12:30,--,15:30,20:15~Oui~Synchronisé avec l'écran de la mosquée
+Saint-Denis~Centre Imam Shafi~Bas de la riviere~70 Rue de la République~04:40,13:00,12:40,16:15,20:20~Oui~Synchronisé avec l'écran de la mosquée
+Sainte-Marie~Masdjid Sainte-Marie~Centre-Ville~Rue de la République~04:50,13:15,13:00,17:00,20:20~Oui~26/11/2026
+Sainte-Marie~Salle de priere de l'aeroport~~Ouvert~05:21,13:15,--,17:00,20:30~Oui~31/10/2026
+Sainte-Marie~Bait Al-Beauséjour~Beauséjour~405 Avenue du Beau Pays (temporaire)~05:40,13:00,--,16:30,19:30~Oui~11/08/2026
+Le Port~Kheir ul masadjd~Centre-Ville~22 rue Jeanne d'arc~05:00,13:00,12:55,17:15,20:30~Oui~Synchronisé avec l'écran de la mosquée
+Le Port~Quba~Centre-Ville~15 Rue Saint Paul~05:00,13:30,12:55,17:00,20:30~Non~Synchronisé avec l'écran de la mosquée
+Le Port~Chafeite~Centre-Ville~4 Rue de Nimes~04:30,12:50,12:45,16:30,20:10~Oui~Synchronisé avec l'écran de la mosquée
+Le Port~Masdjid Issa ABDEREMANE~SIDR~3 Rue Beauharnais~04:30,12:20,13:00,16:00,20:10~Non~27/11/2026
+Le Port~Nouroul Houda~Rivière des Galets~13 Rue Jean Moulin~04:30,13:00,13:00,16:00,20:15~Non~27/11/2026
+La Possession~Ar-Rahman~Zone industrielle~17 Rue Hanoi~05:00,12:55,12:55,17:30,20:30~Oui~Synchronisé avec l'écran de la mosquée
+La Possession~Ibaadat Khana Youssouf~Centre-Ville~14 rue Evariste de Parny~04:45,12:45,12:45,16:30,20:10~Non~27/11/2026
+Cilaos~Baitoul khachiine~Centre-Ville~~05:30,13:00,13:00,17:00,19:30~Oui~01/11/2026
+Saint-Leu~Ibadat Khana St Leu~Centre-Ville~~05:00,12:50,13:00,17:15,20:00~Oui~16/11/2026
+Saint-Paul~Anwaroul Massadjd~Centre-Ville~77 Rue Suffren~05:00,13:15,12:50,17:15,20:30~Oui~Synchronisé avec l'écran de la mosquée
+Saint-Paul~Ibadat Khana Fatema~L'Etang~161 Avenue du front de mer~04:45,12:45,12:50,17:30,20:20~Non~23/11/2026
+Saint-Paul~Ibadat Khana Noor-e-Habibia~Plateau caillou~14 Rue Paul Ferand~05:00,13:00,12:50,17:15,20:25~Non~25/11/2026
+Saint-Paul~Moussalah Bois de Nefles~Bois de Nefle~53 bis, Rue Etienne Regnault~04:50,13:05,--,17:15,20:20~Non~16/11/2026
+Saint-Louis~Moubarak~Centre-ville~~05:00,13:15,12:55,17:30,20:30~Oui~Synchronisé avec l'écran de la mosquée
+Saint-Louis~Usmania~Bel air~~04:50,12:45,12:45,17:45,20:20~Oui~23/11/2026
+Saint-Louis~Moussallah Darouss Salam~Palissade~~04:50,12:35,12:35,17:00,20:20~Non~28/11/2026
+Saint-Louis~Moussallah Souleyman~Roche maigre~~04:40,12:25,12:25,17:15,20:20~Non~21/11/2026
+Saint-Louis~Moussalah Chafei~Le Gol~56 Rue Prétoria~04:50,12:50,12:40,16:15,20:20~Non~28/11/2026
+Saint-Pierre~Ibadat Khana Bois d'olives~Bois d'olives~31 Rue des oliviers~04:45,12:45,12:40,16:30,20:15~Non~19/11/2026
+Saint-Pierre~Fatimah~Joli Fond~Chemin Chateau d'Eau~05:00,12:45,12:45,17:15,20:20~Oui~Synchronisé avec l'écran de la mosquée
+Saint-Pierre~Atyaboul Massadjid~Centre-Ville~~05:00,13:00,13:00,17:15,20:30~Oui~Synchronisé avec l'écran de la mosquée
+Saint-Pierre~Ibadat Khana Youssouf~La Ravine Blanche~109 rue du Four a Chaux~04:55,12:45,--,17:30,20:20~Oui~Synchronisé avec l'écran de la mosquée
+Saint-Pierre~Ibadat Khana Hassim~Casabona~Chemin Casabona~04:40,12:40,12:40,17:30,20:20~Non~22/11/2026
+Saint-Pierre~Ibadat Khana Amina~Terre-Sainte~26 rue du Frère Denis~05:00,12:45,12:40,17:00,20:25~Oui~27/11/2026
+Saint-Pierre~Masdjid Baytous Chafi~Auchan~Rue Augustin Archambaud~04:40,12:40,12:45,16:15,20:15~Oui~25/11/2026
+Le Tampon~Moussalah Anas Ibn Malik~SIDR 400~7 impasse Jean Moulin~04:45,13:00,12:40,16:55,20:20~Oui~22/11/2026
+Le Tampon~Noor-ul-islam~Centre-ville~72 rue Hubert Delisle~04:55,13:15,13:00,17:30,20:30~Oui~Synchronisé avec l'écran de la mosquée
+Le Tampon~Bait oul Hamd~Boulevard lycee~Rue Monseigneur Cleret de Langavant~04:45,12:45,12:40,17:30,20:20~Oui~Synchronisé avec l'écran de la mosquée
+Le Tampon~Mousallah Aabida~La Chatoire~30 impasse Édouard Manès~04:50,12:45,12:45,17:00,20:25~Oui~27/11/2026
+Petite-Île~Ibadat Khana Petite Ile~Centre-ville~~05:50,12:45,12:55,16:15,19:30~Non~31/07/2026
+La Plaine-des-Cafres~Daroul Ouloum Achrafiyah~28eme Km~12 chemin des herbes blanches~05:00,12:45,12:45,16:45,20:45~Oui~24/10/2026
+La Plaine-des-Cafres~Moussallah Adam Ibrahim~17eme Km~2 Route des Cafeiers~04:45,12:45,12:45,15:45,20:23~Oui~25/11/2026
+Saint-André~Ahsana-ul-Masdjid~Centre-Ville~Avenue ile de France~05:00,13:15,12:50,17:15,20:20~Oui~Synchronisé avec l'écran de la mosquée
+Saint-André~Ibadat Khana Cambuston~Cambuston~~04:50,12:50,12:45,17:00,20:15~Non~21/11/2026
+Saint-André~Ibadat Khana CCSA~~Ruelle ramachetty / chemin du centre~04:30,13:00,12:45,16:00,20:10~Non~25/11/2026
+Saint-André~Moussallah Ashabe Soufa~La gare~Centre commerciale Avenue de la Republique~04:50,12:45,12:40,16:30,20:10~Non~27/11/2026
+Saint-André~Bani Ibrahim~~232, Rue Andropolis~05:00,13:00,13:00,17:15,20:15~Non~27/11/2026
+Sainte-Suzanne~Moussalah Sainte-Suzanne~Centre-Ville~Rue de la Cayenne~04:20,12:45,13:00,16:35,20:10~Non~25/11/2026
+Bras-Panon~Ibadat Khana Mounir~Centre-Ville~57 route national~05:00,13:00,12:45,17:15,20:15~Non~07/11/2026
+Saint-Benoît~Mosquee Habibyah~Centre-Ville~12, Rue Louis Brunet~04:55,13:15,12:55,17:15,20:30~Oui~26/11/2026
+Saint-Benoît~ibadat khana havre de la paix~~Immeuble Fragrance Rue Conardel~05:30,13:00,12:55,16:45,19:55~Non~28/10/2026
+Saint-Benoît~Mosquee Al It-Tihad~ZI Bras Fuzil~6 rue des Violettes~04:30,12:40,12:50,16:00,20:15~Non~22/11/2026
+La Plaine-des-Palmistes~Ibadat Khana Daarous Salam~~11 rue Arzal Adolphe~04:50,13:00,13:00,17:30,20:25~Oui~28/11/2026
+Commune inconnue~Oumar-Farouq~~Rue du General Lambert~05:00,13:15,13:00,17:15,20:30~Oui~Synchronisé avec l'écran de la mosquée`.split('\n').map(line=>{const [town,name,quartier,address,times,salle,updated]=line.split('~');return {town,name,quartier,address,times:times.split(','),salle,updated};});
+window.madinaMosquePrayerData = prayerRows;
 async function mosques(){
 const root=document.getElementById('page-content');
 const regions={'Nord':['Saint-Denis','Sainte-Marie','Sainte-Suzanne'],'Sud':['Saint-Pierre','Le Tampon','La Plaine-des-Cafres','Saint-Joseph','Petite-Île','Saint-Louis','L’Étang-Salé','Les Avirons','Entre-Deux','Cilaos','Saint-Philippe'],'Est':['Saint-André','Bras-Panon','Saint-Benoît','Sainte-Rose','Salazie','La Plaine-des-Palmistes'],'Ouest':['Saint-Paul','Le Port','La Possession','Trois-Bassins','Saint-Leu']};
@@ -89,6 +152,20 @@ const known=[
 {name:"Mosquee Al It-Tihad",town:"Saint-Benoît",quartier:"ZI Bras Fuzil",address:"ZI Bras Fuzil, Saint-Benoît, La Réunion",mapQuery:"Mosquee Al It-Tihad, ZI Bras Fuzil, Saint-Benoît, La Réunion",addressNote:"Quartier indiqué dans l’annuaire fourni ; adresse exacte non renseignée."},
 {name:"Ibadat Khana Daarous Salam",town:"La Plaine-des-Palmistes",quartier:"",address:"La Plaine-des-Palmistes, La Réunion",mapQuery:"Ibadat Khana Daarous Salam, La Plaine-des-Palmistes, La Réunion",addressNote:"Commune indiquée ; quartier et adresse exacte non renseignés."}
 ];
+known.forEach(place=>{
+ const info=prayerRows.find(row=>row.town===place.town && row.name===place.name);
+ if(info){
+  place.times=[['Fadjr',info.times[0]],['Zohr',info.times[1]],['Djoummah',info.times[2]],['Assr',info.times[3]],['Icha',info.times[4]]];
+  place.salle=info.salle;place.updated=info.updated;
+  if(info.address && info.address!=='Ouvert'){place.address=info.address+', '+place.town+', La Réunion';place.mapQuery=place.name+', '+info.address+', '+place.town+', La Réunion';place.addressNote='Adresse recopiée depuis les informations de la mosquée.';}
+  else if(info.address==='Ouvert'){place.address='Adresse non indiquée (l’application affichait « Ouvert »).';place.addressNote='Adresse non communiquée.';}
+  else if(info.address===''){place.address=info.quartier?info.quartier+', '+place.town+', La Réunion':place.town+', La Réunion';place.addressNote='Aucune adresse précise indiquée dans les informations reçues.';}
+ }
+});
+const unknownMosque=prayerRows.find(row=>row.town==='Commune inconnue');
+if(unknownMosque && !known.some(p=>p.name===unknownMosque.name)){
+ known.push({name:unknownMosque.name,town:unknownMosque.town,quartier:'',address:unknownMosque.address+', La Réunion',mapQuery:unknownMosque.name+', '+unknownMosque.address+', La Réunion',addressNote:'Commune non identifiée ; localisation à confirmer.',times:[['Fadjr',unknownMosque.times[0]],['Zohr',unknownMosque.times[1]],['Djoummah',unknownMosque.times[2]],['Assr',unknownMosque.times[3]],['Icha',unknownMosque.times[4]]],salle:unknownMosque.salle,updated:unknownMosque.updated});
+}
 root.innerHTML='<div class="mosque-directory">'+
 '<div class="mosque-intro"><h2 class="section-title">Mosquées de La Réunion</h2><p class="section-sub">Choisis un secteur, puis une commune pour découvrir les lieux de prière.</p></div>'+
 '<section class="mosque-island-card"><div class="mosque-island-heading"><b>La Réunion</b><span>Choisis une région</span></div>'+
