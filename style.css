@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
 :root{--green:#103f34;--green2:#185747;--gold:#d8b45d;--ink:#1d302a;--muted:#7c8983;--bg:#f4f8f6;--line:#e2eae5;--white:#fff}
 /* Auth: ne jamais afficher l'espace privé lorsqu'il est masqué */
@@ -245,7 +246,7 @@ h1,h2,h3,.section-title,.card h3{font-family:'DM Sans',Arial,sans-serif!importan
 
 
 /* Lecteur virtuel du Coran */
-@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap');
+
 .quran-reader-page{display:flex;flex-direction:column;gap:18px}
 .quran-reader-toolbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:16px;border:1px solid var(--border,#29453d);border-radius:16px;background:var(--card,#102b23)}
 .quran-reader-toolbar label{display:flex;flex-direction:column;gap:7px;font-size:13px;font-weight:650}
@@ -265,3 +266,30 @@ h1,h2,h3,.section-title,.card h3{font-family:'DM Sans',Arial,sans-serif!importan
 .quran-source{font-size:12px;line-height:1.6;color:#9eb3a7}
 .quran-source a{color:#d3b56c}
 @media(max-width:700px){.quran-reader-toolbar{grid-template-columns:1fr}.quran-reader-heading{align-items:flex-start}.quran-arabic-verse{font-size:calc(var(--quran-font-size)*.9)}.quran-reader-pagination{flex-direction:column}.quran-reader-pagination button{width:100%}}
+
+
+/* Espace enseignant */
+.teacher-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:16px}
+.teacher-toolbar{display:flex;align-items:end;justify-content:space-between;gap:16px;padding:16px;border:1px solid rgba(211,181,108,.2);border-radius:16px;background:rgba(16,43,35,.75);margin-bottom:18px}
+.teacher-toolbar>label{display:flex;flex-direction:column;gap:7px;min-width:220px;font-size:13px;font-weight:650}
+.teacher-tabs{display:flex;gap:8px;flex-wrap:wrap}
+.teacher-tabs .selected{background:#d3b56c;color:#102b23;border-color:#d3b56c}
+.teacher-main{margin-bottom:18px}
+.teacher-form-card{padding:20px;border:1px solid rgba(211,181,108,.22);border-radius:16px;background:rgba(16,43,35,.78)}
+.teacher-form-card h3{margin-top:0}
+.teacher-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.teacher-form-grid label{display:flex;flex-direction:column;gap:7px;font-size:13px;font-weight:650}
+.teacher-form-grid .teacher-full{grid-column:1/-1}
+.teacher-checkbox{flex-direction:row!important;align-items:center;gap:9px!important;align-self:end;padding:12px 0}
+.teacher-checkbox input{accent-color:#d3b56c}
+.teacher-status{display:inline-block;margin-left:12px;color:#b8d9c8;font-size:13px}
+.teacher-records .card{margin-bottom:16px}
+.teacher-table-wrap{overflow-x:auto}
+.teacher-table{width:100%;border-collapse:collapse;min-width:620px}
+.teacher-table th,.teacher-table td{padding:11px 12px;border-bottom:1px solid rgba(211,181,108,.14);text-align:left;font-size:13px}
+.teacher-table th{color:#d3b56c}
+.teacher-record{padding:14px 0;border-bottom:1px solid rgba(211,181,108,.14)}
+.teacher-record:last-child{border-bottom:0}
+.teacher-record>b{margin-right:10px}
+.teacher-record p{margin:7px 0 0;color:#bdc9c1;font-size:13px;line-height:1.55}
+@media(max-width:700px){.teacher-toolbar{align-items:stretch;flex-direction:column}.teacher-toolbar>label{min-width:0}.teacher-form-grid{grid-template-columns:1fr}.teacher-form-grid .teacher-full{grid-column:auto}.teacher-heading{flex-direction:column}}
