@@ -29,3 +29,22 @@
 .mosque-maps-link{display:inline-flex;padding:11px 15px;border-radius:10px;background:#155b59;color:#8df2e9;text-decoration:none;font-weight:700;font-size:13px}
 .mosque-prayer-bar{position:sticky;bottom:8px;z-index:5;display:grid;grid-template-columns:repeat(5,1fr);gap:8px;background:#0d1722;border:1px solid #314555;border-radius:14px;padding:12px 10px;margin:18px 0 5px;box-shadow:0 8px 25px #0005}.mosque-prayer-title,.mosque-prayer-source{grid-column:1/-1;text-align:center;color:#70e4d9;font-size:12px;font-weight:700}.mosque-prayer-source{font-weight:400;color:#9eafbf;font-size:10px}
 @media(max-width:600px){.mosque-island{min-height:260px;padding:22px 35px}.mosque-city-list{grid-template-columns:1fr}.mosque-list-heading{align-items:flex-start;flex-direction:column}.mosque-search{max-width:none;width:100%}.mosque-prayer-bar{gap:4px;padding:10px 5px}.mosque-prayer-bar b{font-size:10px}.mosque-prayer-bar>div small{font-size:12px}}
+
+
+/* Identité visuelle globale Madrassah Al Madina — inspirée des captures */
+:root{--green:#4dd8d2;--green2:#173b3b;--gold:#d5b5ef;--ink:#edf5f4;--muted:#aebcbb;--bg:#151c1c;--line:#354242;--white:#1d2727}
+html,body{background:#151c1c!important;color:#edf5f4}
+body{color:var(--ink)}
+.sidebar{background:#111919;color:#edf5f4;border-right:1px solid #293737}
+.brand{color:#f4ffff}.brand-mark{border-color:#4dd8d2;color:#4dd8d2}.brand small{color:#d5b5ef}
+.menu-label{color:#8eaaa8}.nav-item{color:#dce9e7}.nav-item:first-letter{color:#4dd8d2}.nav-item:hover,.nav-item.active{background:#263b3a;color:#68e5de}.nav-item.active{box-shadow:inset 3px 0 #4dd8d2}
+.topbar{background:#151c1c;border-bottom:1px solid #354242}.crumb{color:#aebcbb}.crumb b{color:#edf5f4}.crumb span{color:#637372}.user-chip span{background:#263b3a;color:#62e1d9}.user-chip b{background:#4dd8d2;color:#102222}
+.content{color:#edf5f4}.arabic{color:#65e4dc}h1,h2,h3{color:#58ded6}.muted,.section-sub{color:#aebcbb}.date-pill{background:#1d2929;border-color:#354242;color:#d5b5ef}
+.card{background:#1d2929;border-color:#354242;box-shadow:0 8px 30px #0002}.card h3{color:#61e0d8}.card p{color:#b4c2c0}.stat{color:#61e0d8}.notice{background:#203b39;color:#8cebe4}.list-row{border-color:#354242;color:#e8f2f1}.pill{background:#263e3c;color:#73e8df}
+button.primary,.action{background:#4dd8d2;color:#102222}.action{background:#1d2929;color:#70e5dd;border-color:#405452}.field{background:#1d2929;border-color:#40504f;color:#edf5f4}.field::placeholder{color:#879997}.empty{background:#202d2d;color:#b5c3c1}
+.reader{background:#1b4543;color:#f0fbfa}.reader .arabic-text{color:#d5b5ef}.reader p{color:#d0e3e1}.surah{background:#1d2929;color:#edf5f4}.surah.selected{color:#63e2da}.surah small{color:#aebcbb}.ayah-card{background:#1d2929;border-color:#354242}.ayah-top{color:#aebcbb}.ayah-ar{color:#74e5dd}.ayah-fr{color:#c3cecd}
+footer{border-color:#354242;color:#829392}footer i{color:#d5b5ef}
+.admin-menu{background:#111919}.admin-menu button{color:#e6f2f0}.admin-menu button span{color:#d5b5ef}.admin-menu button:hover,.admin-menu button.selected{background:#263b3a;box-shadow:inset 3px 0 #4dd8d2}.admin-crown{border-color:#55476a;background:#292333;color:#dfc5f5}.admin-eyebrow,.admin-kicker{color:#d5b5ef}.admin-stats strong{color:#61e0d8}.admin-role,.admin-class{border-color:#354242;background:#1d2929}.admin-role-icon,.admin-class span{background:#263b3a;color:#68e5de}.admin-role small,.admin-class small{color:#aebcbb}.admin-placeholder{border-color:#526765;color:#69e4dc}.admin-placeholder span{color:#d5b5ef}.admin-setting{border-color:#354242}.admin-setting b{color:#edf5f4}
+.quiz-option.correct{background:#1c4037;border-color:#4eaa80;color:#a6f0c4}.quiz-option.wrong{background:#482b2b;border-color:#c87979;color:#ffc1bd}.quiz-feedback{color:#70e5dd}
+.auth-screen{background:#151c1c!important;color:#edf5f4}.auth-screen .card,.auth-screen form,.auth-screen input,.auth-screen select,.auth-screen textarea{background:#1d2929;color:#edf5f4;border-color:#40504f}.auth-screen h1,.auth-screen h2,.auth-screen h3{color:#58ded6}
+@media(max-width:650px){.sidebar{background:#111919;border-bottom:1px solid #354242}#navigation{scrollbar-color:#4dd8d2 #1d2929}.nav-item.active{box-shadow:inset 0 -3px #4dd8d2}}
