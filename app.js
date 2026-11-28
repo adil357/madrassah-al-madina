@@ -89,12 +89,12 @@ function initGeneralPrayerTimes(){
    const payload=await response.json();if(payload.code!==200||!payload.data?.timings)throw new Error('Données indisponibles');
    const t=payload.data.timings;
    const keys={Fajr:'Fajr',Dhuhr:'Dhuhr',Asr:'Asr',Maghrib:'Maghrib',Isha:'Isha',Sunrise:'Sunrise',SolarNoon:'SolarNoon',Sunset:'Sunset'};
-   Object.entries(keys).forEach(([key,apiKey])=>{const el=host.querySelector('[data-prayer="'+key+'"] strong')||host.querySelector('[data-sun="'+key+'"] strong');if(el){const match=String(t[apiKey]||'').match(/(\\d{1,2}):(\\d{2})/);el.textContent=match?two(match[1])+':'+match[2]+':00':'--:--:--';}});
+   Object.entries(keys).forEach(([key,apiKey])=>{const el=host.querySelector('[data-prayer="'+key+'"] strong')||host.querySelector('[data-sun="'+key+'"] strong');if(el){const match=String(t[apiKey]||'').match(/(\d{1,2}):(\d{2})/);el.textContent=match?two(match[1])+':'+match[2]+':00':'--:--:--';}});
    const selected=new Date(dateInput.value+'T12:00:00');
    document.getElementById('general-prayer-date-label').textContent=new Intl.DateTimeFormat('fr-FR',{timeZone:tz,weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(selected);
    const todayNow=new Intl.DateTimeFormat('en-CA',{timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
    let next=null;
-   if(dateInput.value===todayNow){const now=currentLocal(),nowSeconds=now.h*3600+now.m*60+now.s;next=['Fajr','Dhuhr','Asr','Maghrib','Isha'].map(k=>{const match=String(t[k]||'').match(/(\\d{1,2}):(\\d{2})/);return match?{key:k,time:two(match[1])+':'+match[2]+':00',seconds:+match[1]*3600 + +match[2]*60}:null;}).find(x=>x&&x.seconds>nowSeconds);}
+   if(dateInput.value===todayNow){const now=currentLocal(),nowSeconds=now.h*3600+now.m*60+now.s;next=['Fajr','Dhuhr','Asr','Maghrib','Isha'].map(k=>{const match=String(t[k]||'').match(/(\d{1,2}):(\d{2})/);return match?{key:k,time:two(match[1])+':'+match[2]+':00',seconds:+match[1]*3600 + +match[2]*60}:null;}).find(x=>x&&x.seconds>nowSeconds);}
    const labels={Fajr:'Subh Saadiq (Fadjr)',Dhuhr:'Zohr',Asr:'Assr',Maghrib:'Maghrib',Isha:'Icha'};
    document.getElementById('general-prayer-next-name').textContent=next?labels[next.key]:'Aucune autre prière aujourd’hui';
    document.getElementById('general-prayer-next-time').textContent=next?next.time:'—';
