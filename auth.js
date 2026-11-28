@@ -155,10 +155,11 @@
       const adminNav = document.querySelector('[data-school-page="admin"]');
       if (adminNav) adminNav.hidden = profile.role !== 'super_admin';
       const parentContactsNav = document.getElementById('parent-contacts-nav');
-      if (parentContactsNav) parentContactsNav.hidden = !['teacher','enseignant'].includes((profile.role||'').toLowerCase());
+      if (parentContactsNav) parentContactsNav.hidden = !['teacher','enseignant','professeur'].includes((profile.role||'').toLowerCase());
       const spacesNav = document.querySelector('[data-school-page="spaces"]');
       if (spacesNav) spacesNav.hidden = false;
       const chip = document.querySelector('.user-chip');
+      document.querySelector('[data-page="dashboard"]')?.click();
       if (chip) chip.innerHTML = '<span>☼</span><b>' + (profile.full_name || 'A').charAt(0).toUpperCase() + '</b>';
       const title = document.querySelector('.welcome .muted');
       if (title) title.textContent = 'Bienvenue, ' + (profile.full_name || profile.username || 'membre') + ' — ' + (profile.role || 'membre').replaceAll('_',' ') + '.';
