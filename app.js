@@ -8,13 +8,13 @@ attendance:{title:"Présences & retards",html:`<h2 class="section-title">Présen
 messages:{title:"Messagerie",html:`<h2 class="section-title">Messagerie</h2><p class="section-sub">Échanges et notifications au sein de la madrassah.</p><div id="madina-notifications" class="grid"><div class="empty">Chargement des notifications…</div></div><div class="empty">Les conversations privées seront ajoutées dans une prochaine étape.</div>`},
 documents:{title:"Documents",html:`<h2 class="section-title">Documents</h2><p class="section-sub">Fichiers utiles et ressources pédagogiques.</p><div class="empty">Les documents téléchargeables seront classés par catégorie et accessibles selon les autorisations.</div>`},
 enrollment:{title:"Inscriptions",html:`<h2 class="section-title">Espace inscriptions</h2><p class="section-sub">Préparer la rentrée à la Madrassah Al Madina.</p><div class="card"><h3>Première inscription</h3><p>La première inscription se fait directement sur place à la madrassah.</p><div class="list"><div class="list-row">Date de rentrée <span class="pill">À renseigner</span></div><div class="list-row">Documents à fournir <span class="pill">À ajouter</span></div><div class="list-row">Horaires d'accueil <span class="pill">À renseigner</span></div></div></div>`},
-mosques:{title:"Mosquées de La Réunion",html:`<h2 class="section-title">Mosquées de La Réunion</h2><p class="section-sub">Un annuaire organisé par région, commune et mosquée.</p><div class="card"><div class="empty">La carte interactive et l'annuaire seront ajoutés après vérification des adresses et informations de chaque mosquée. Aucune adresse non vérifiée ne sera publiée.</div></div>`},
+mosques:{title:"Mosquées de La Réunion",html:'<h2 class="section-title">Mosquées de La Réunion</h2><p class="section-sub">Choisis une région, puis une commune pour découvrir les mosquées et leurs informations.</p><div id="mosque-directory"></div>'},
 "password-help":{title:"En cas d’oubli de mot de passe",html:`<h2 class="section-title">En cas d’oubli de mot de passe</h2><p class="section-sub">Tous les membres peuvent demander un lien sécurisé pour choisir un nouveau mot de passe.</p><div class="card"><form id="madina-menu-recovery"><label for="madina-menu-recovery-email">Adresse e-mail du compte</label><input id="madina-menu-recovery-email" class="field" type="email" autocomplete="email" required placeholder="nom@exemple.com"><button class="primary" type="submit">Recevoir le lien de réinitialisation</button><p id="madina-menu-recovery-status" class="notice" role="status">Un lien sera envoyé à l’adresse associée au compte.</p></form></div>`},
 teachers:{title:"Informations sur les professeurs",html:`<h2 class="section-title">Informations sur les professeurs</h2><p class="section-sub">Retrouve ici les coordonnées professionnelles communiquées par l’équipe pédagogique.</p><div class="card"><div class="empty">Les fiches des professeurs (nom, prénom, e-mail et téléphone) seront affichées ici dès qu’elles auront été renseignées et validées par la madrassah.</div><p class="section-sub">Seules les coordonnées autorisées à être diffusées seront publiées.</p></div>`},
 settings:{title:"Paramètres",html:`<h2 class="section-title">Paramètres</h2><p class="section-sub">Préférences de l'interface.</p><div class="card"><h3>Langue</h3><p>Français par défaut. Les interfaces arabe (RTL) et anglais seront ajoutées progressivement.</p><div class="toolbar"><button class="action" data-lang="Français">Français</button><button class="action" data-lang="العربية">العربية</button><button class="action" data-lang="English">English</button></div></div>`}
 };
 const content=document.getElementById('page-content');
-function showPage(key){const page=pages[key]||pages.dashboard;document.getElementById('page-title').textContent=page.title;document.getElementById('crumb').textContent=page.title;content.innerHTML=page.html;document.querySelectorAll('.nav-item[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===key));if(key==='quran')wireQuran();if(key==='dashboard')loadParentContactForm();if(key==='parent-contacts')loadTeacherParentContacts();if(key==='messages')loadContactNotifications();content.querySelector('[data-open-password-help]')?.addEventListener('click',()=>showPage('password-help'));}
+function showPage(key){const page=pages[key]||pages.dashboard;document.getElementById('page-title').textContent=page.title;document.getElementById('crumb').textContent=page.title;content.innerHTML=page.html;document.querySelectorAll('.nav-item[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===key));if(key==='quran')wireQuran();if(key==='mosques')renderMosques();if(key==='dashboard')loadParentContactForm();if(key==='parent-contacts')loadTeacherParentContacts();if(key==='messages')loadContactNotifications();content.querySelector('[data-open-password-help]')?.addEventListener('click',()=>showPage('password-help'));}
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
 document.getElementById('logout').addEventListener('click',()=>alert('La déconnexion réelle sera disponible après la mise en place de l’authentification sécurisée.'));
 document.getElementById('today').textContent=new Intl.DateTimeFormat('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date());
@@ -75,6 +75,59 @@ async function loadContactNotifications(){
 }
 function escapeContact(value){return String(value||'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));}
 pages['parent-contacts']={title:'Coordonnées des parents',html:'<h2 class="section-title">Coordonnées des parents</h2><p class="section-sub">Coordonnées communiquées par les parents des élèves de tes classes.</p><div id="teacher-parent-contacts" class="grid"></div>'};
+
+
+const mosqueData=[
+{city:"Saint-Denis",region:"Nord",items:[["Noor-e-Islam","Centre-Ville"],["Ibadat Khana Montreuil","Montreuil"],["Ibadat Khana Yassine","Mazagran"],["Ibadat Khana Bilal","Barachois"],["Ibadat Khana La source","La Source"],["Ibadat Khana Petite ile","Petite-ile"],["Al Madinah","Lataniers"],["Baitoul-Hamd","Moufia"],["Qouwwatoul Islam","Sainte-Clotilde"],["Moussallah zakaria","Cite Ah Soune"],["Moussallah La Montagne","La Montagne"],["La Chaumiere","La Chaumiere"],["ibadat khana Havre de Paix","Sainte-Clotilde"],["Centre Imam Shafi","Bas de la riviere"]]},
+{city:"Sainte-Marie",region:"Nord",items:[["Masdjid Sainte-Marie","Centre-Ville"],["Salle de priere de l'aeroport",""],["Bait Al-Beauséjour","Beauséjour"]]},
+{city:"Sainte-Suzanne",region:"Nord",items:[["Moussalah Sainte-Suzanne","Centre-Ville"]]},
+{city:"Le Port",region:"Ouest",items:[["Kheir ul masadjd","Centre-Ville"],["Quba","Centre-Ville"],["Chafeite","Centre-Ville"],["Masdjid Issa ABDEREMANE","SIDR"],["Nouroul Houda","Rivière des Galets"]]},
+{city:"La Possession",region:"Ouest",items:[["Ar-Rahman","Zone industrielle"],["Ibaadat Khana Youssouf","Centre-Ville"]]},
+{city:"Saint-Paul",region:"Ouest",items:[["Anwaroul Massadjd","Centre-Ville"],["Ibadat Khana Fatema","L'Etang"],["Ibadat Khana Noor-e-Habibia","Plateau caillou"],["Moussalah Bois de Nefles","Bois de Nefle"]]},
+{city:"Saint-Leu",region:"Ouest",items:[["Ibadat Khana St Leu","Centre-Ville"]]},
+{city:"Saint-André",region:"Est",items:[["Ahsana-ul-Masdjid","Centre-Ville"],["Ibadat Khana Cambuston","Cambuston"],["Ibadat Khana CCSA",""],["Moussallah Ashabe Soufa","La gare"],["Bani Ibrahim",""]]},
+{city:"Bras-Panon",region:"Est",items:[["Ibadat Khana Mounir","Centre-Ville"]]},
+{city:"Saint-Benoit",region:"Est",items:[["Mosquee Habibyah","Centre-Ville"],["ibadat khana havre de la paix",""],["Mosquee Al It-Tihad","ZI Bras Fuzil"]]},
+{city:"Plaine des Palmistes",region:"Est",items:[["Ibadat Khana Daarous Salam",""]]},
+{city:"Cilaos",region:"Sud",items:[["Baitoul khachiine","Centre-Ville"]]},
+{city:"Saint-Louis",region:"Sud",items:[["Moubarak","Centre-ville"],["Usmania","Bel air"],["Moussallah Darouss Salam","Palissade"],["Moussallah Souleyman","Roche maigre"],["Moussalah Chafei","Le Gol"]]},
+{city:"Saint-Pierre",region:"Sud",items:[["Ibadat Khana Bois d'olives","Bois d'olives"],["Fatimah","Joli Fond"],["Atyaboul Massadjid","Centre-Ville"],["Ibadat Khana Youssouf","La Ravine Blanche"],["Ibadat Khana Hassim","Casabona"],["Ibadat Khana Amina","Terre-Sainte"],["Masdjid Baytous Chafi","Auchan"]]},
+{city:"Le Tampon",region:"Sud",items:[["Moussalah Anas Ibn Malik","SIDR 400"],["Noor-ul-islam","Centre-ville"],["Bait oul Hamd","Boulevard lycee"],["Mousallah Aabida","La Chatoire"]]},
+{city:"Petite-Île",region:"Sud",items:[["Ibadat Khana Petite Ile","Centre-ville"]]},
+{city:"Plaine des Cafres",region:"Sud",items:[["Daroul Ouloum Achrafiyah","28eme Km"],["Moussallah Adam Ibrahim","17eme Km"]]}
+];
+const mosqueState={region:"Nord",city:"Saint-Denis"};
+function renderMosques(){
+ const host=document.getElementById("mosque-directory");if(!host)return;
+ const regions=["Nord","Ouest","Est","Sud"];
+ const safe=v=>String(v||"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+ const count=r=>mosqueData.filter(c=>c.region===r).reduce((n,c)=>n+c.items.length,0);
+ const cities=mosqueData.filter(c=>c.region===mosqueState.region);
+ if(!cities.some(c=>c.city===mosqueState.city))mosqueState.city=cities[0]?.city||"";
+ const current=mosqueData.find(c=>c.city===mosqueState.city);
+ host.innerHTML='<div class="mosque-map-card"><div class="mosque-map-heading"><b>La Réunion</b><span>Choisis une zone</span></div><div class="mosque-island" aria-label="Carte schématique de La Réunion divisée en quatre régions">'+
+ '<button class="mosque-zone zone-north '+(mosqueState.region==="Nord"?"active":"")+'" data-region="Nord"><b>Nord</b><small>'+count("Nord")+' lieux</small></button>'+
+ '<button class="mosque-zone zone-west '+(mosqueState.region==="Ouest"?"active":"")+'" data-region="Ouest"><b>Ouest</b><small>'+count("Ouest")+' lieux</small></button>'+
+ '<button class="mosque-zone zone-east '+(mosqueState.region==="Est"?"active":"")+'" data-region="Est"><b>Est</b><small>'+count("Est")+' lieux</small></button>'+
+ '<button class="mosque-zone zone-south '+(mosqueState.region==="Sud"?"active":"")+'" data-region="Sud"><b>Sud</b><small>'+count("Sud")+' lieux</small></button></div><p class="mosque-map-note">Carte schématique — sélectionne une région pour afficher ses communes.</p></div>'+
+ '<div class="mosque-section"><h3>Communes · '+safe(mosqueState.region)+'</h3><div class="mosque-city-list">'+cities.map(c=>'<button class="mosque-city '+(c.city===mosqueState.city?"active":"")+'" data-city="'+safe(c.city)+'"><span>'+safe(c.city)+'</span><small>'+c.items.length+' lieux</small></button>').join("")+'</div></div>'+
+ '<div class="mosque-section"><div class="mosque-list-heading"><div><h3>'+safe(current?.city||"")+'</h3><p>'+(current?.items.length||0)+' lieux répertoriés</p></div><input id="mosque-search" class="field mosque-search" type="search" placeholder="Rechercher une mosquée…" aria-label="Rechercher une mosquée"></div><div id="mosque-results" class="mosque-results">'+(current?.items||[]).map((m,i)=>'<button class="mosque-row" data-mosque="'+i+'"><span><b>'+safe(m[0])+'</b><small>'+(m[1]?safe(m[1]):"Quartier non précisé")+'</small></span><span class="mosque-chevron">›</span></button>').join("")+'</div></div>'+
+ '<div id="mosque-detail" class="mosque-detail" hidden></div>'+
+ '<div class="mosque-prayer-bar"><span class="mosque-prayer-title">Horaires de prière</span>'+["Fadjr","Zohr","Djoum.","Assr","Icha"].map(p=>'<div><b>'+p+'</b><small>—</small></div>').join("")+'<small class="mosque-prayer-source">Horaires Salah à renseigner / actualiser</small></div>';
+ host.querySelectorAll("[data-region]").forEach(b=>b.onclick=()=>{mosqueState.region=b.dataset.region;mosqueState.city="";renderMosques();});
+ host.querySelectorAll("[data-city]").forEach(b=>b.onclick=()=>{mosqueState.city=b.dataset.city;renderMosques();});
+ const search=host.querySelector("#mosque-search");
+ search?.addEventListener("input",()=>{const q=search.value.toLocaleLowerCase("fr");host.querySelectorAll(".mosque-row").forEach(row=>row.hidden=!row.textContent.toLocaleLowerCase("fr").includes(q));});
+ host.querySelectorAll("[data-mosque]").forEach(b=>b.onclick=()=>{
+  const item=current.items[Number(b.dataset.mosque)];if(!item)return;
+  const detail=host.querySelector("#mosque-detail");
+  const query=encodeURIComponent([item[0],item[1],current.city,"La Réunion"].filter(Boolean).join(" "));
+  detail.hidden=false;
+  detail.innerHTML='<div class="mosque-detail-top"><div><span class="mosque-kicker">FICHE MOSQUÉE</span><h3>'+safe(item[0])+'</h3><p>'+safe(item[1]||"Quartier non précisé")+' · '+safe(current.city)+'</p></div><button class="mosque-close" type="button" aria-label="Fermer">×</button></div><div class="mosque-prayer-card"><b>Horaires de prière</b><p>Horaires Salah non renseignés pour ce lieu. Ils seront ajoutés après vérification.</p><div class="mosque-prayer-times">'+["Fadjr","Zohr","Djoum.","Assr","Icha"].map(p=>'<span><b>'+p+'</b><small>—</small></span>').join("")+'</div></div><a class="mosque-maps-link" href="https://www.google.com/maps/search/?api=1&query='+query+'" target="_blank" rel="noopener noreferrer">⌖ Ouvrir dans Google Maps</a>';
+  detail.querySelector(".mosque-close").onclick=()=>detail.hidden=true;
+  detail.scrollIntoView({behavior:"smooth",block:"nearest"});
+ });
+}
 
 function wireQuran(){document.querySelectorAll('[data-surah]').forEach(item=>item.addEventListener('click',()=>{document.querySelectorAll('[data-surah]').forEach(x=>x.classList.remove('selected'));item.classList.add('selected');document.getElementById('reader-label').textContent='SOURATE · '+item.dataset.surah.toUpperCase();}));document.getElementById('play')?.addEventListener('click',()=>alert('Le lecteur audio sera activé lorsque les récitations autorisées seront intégrées.'));document.getElementById('prev')?.addEventListener('click',()=>alert('Navigation des versets à connecter.'));document.getElementById('next')?.addEventListener('click',()=>alert('Navigation des versets à connecter.'));}
 showPage('dashboard');
