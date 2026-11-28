@@ -103,3 +103,17 @@ h1,h2,h3,.section-title,.card h3{font-family:'DM Sans',Arial,sans-serif!importan
 .mosque-prayer-times small{font-size:13px;color:#edf5f4}
 .mosque-prayer-source{color:#aebcbb!important;font-size:10px!important;text-align:right}
 @media(max-width:600px){.mosque-island-card,.mosque-panel{padding:14px}.mosque-city-list{grid-template-columns:1fr}.mosque-panel-heading{align-items:flex-start;flex-direction:column}.mosque-prayer-times{gap:3px}.mosque-prayer-times b{font-size:10px}}
+
+
+/* Correctifs visuels : dessin SVG propre, sans ancien fond polygonal */
+.mosque-island{display:block!important;width:min(100%,560px)!important;height:auto!important;max-width:none!important;min-height:0!important;margin:12px auto 0!important;padding:0!important;transform:none!important;background:transparent!important;clip-path:none!important;overflow:visible!important}
+.mosque-island-base{fill:#4dd8d2}
+.mosque-region-part{fill:transparent;stroke:none;cursor:pointer;pointer-events:all}
+.mosque-region-part:hover,.mosque-region-part.active{fill:#ffffff;fill-opacity:.13}
+.mosque-region-line{fill:none;stroke:#151c1c;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.mosque-island-outline{fill:none;stroke:#4dd8d2;stroke-width:5;stroke-linejoin:round;pointer-events:none}
+.mosque-region-label{cursor:pointer;pointer-events:all}
+.mosque-region-label text{font:500 39px Arial,sans-serif;fill:#152222;text-anchor:middle;dominant-baseline:middle;pointer-events:all}
+.mosque-region-label.active text,.mosque-region-label:hover text{fill:#ffffff}
+.mosque-panel[hidden],.mosque-detail[hidden]{display:none!important}
+.mosque-island-card{background:#1d2929!important;border-color:#354242!important}
