@@ -128,6 +128,7 @@
     showLogin("Le service de connexion ne se charge pas. Vérifie ta connexion Internet puis actualise la page.");
     return;
   }
+  window.madinaSupabase = client;
   function showLogin(message) {
     setAuthState('login');
     showError(message);
@@ -149,9 +150,12 @@
         showLogin("Impossible de vérifier ton profil. Vérifie ta connexion ou contacte l'administration.");
         return;
       }
+      window.madinaProfile = profile;
       setAuthState('app');
       const adminNav = document.querySelector('[data-school-page="admin"]');
       if (adminNav) adminNav.hidden = profile.role !== 'super_admin';
+      const parentContactsNav = document.getElementById('parent-contacts-nav');
+      if (parentContactsNav) parentContactsNav.hidden = !['teacher','enseignant'].includes((profile.role||'').toLowerCase());
       const spacesNav = document.querySelector('[data-school-page="spaces"]');
       if (spacesNav) spacesNav.hidden = false;
       const chip = document.querySelector('.user-chip');
