@@ -35,6 +35,7 @@
     .auth-link{border:0;background:none;color:#e4ca85;text-decoration:underline;cursor:pointer;font:inherit;padding:8px 0}
     .auth-error{min-height:20px;margin-top:14px;color:#ffb4a9;font-size:14px}
     .auth-user{color:#d3b56c;font-size:13px;margin-top:14px}
+    .auth-secondary{width:100%;margin-top:10px;padding:12px;border:1px solid #49675b;border-radius:10px;background:transparent;color:#f7f5ed;font:inherit;cursor:pointer}
   `;
   document.head.appendChild(style);
 
@@ -60,6 +61,38 @@
     </section>`;
   document.body.prepend(screen);
   const form = screen.querySelector('#madina-login');
+  const card = screen.querySelector('.auth-card');
+  const recoveryForm = document.createElement('form');
+  recoveryForm.id = 'madina-recovery';
+  recoveryForm.hidden = true;
+  recoveryForm.innerHTML = `
+    <h1>Choisir un nouveau mot de passe</h1>
+    <p class="auth-muted">Crée un mot de passe sécurisé pour ton compte.</p>
+    <label for="madina-new-password">Nouveau mot de passe</label>
+    <input id="madina-new-password" type="password" autocomplete="new-password" minlength="8" required>
+    <label for="madina-confirm-password">Confirmer le mot de passe</label>
+    <input id="madina-confirm-password" type="password" autocomplete="new-password" minlength="8" required>
+    <button class="auth-submit" id="madina-recovery-submit" type="submit">Enregistrer le nouveau mot de passe</button>
+    <button class="auth-secondary" id="madina-recovery-cancel" type="button">Retour à la connexion</button>
+  `;
+  card.appendChild(recoveryForm);
+  const loginExtras = [form, screen.querySelector('.auth-actions'), screen.querySelector('.auth-user')];
+  function showRecovery() {
+    shell.hidden = true;
+    screen.hidden = false;
+    loginExtras.forEach(element => { if (element) element.hidden = true; });
+    recoveryForm.hidden = false;
+    screen.querySelector('h1').hidden = true;
+    screen.querySelector('.auth-muted').hidden = true;
+    showError('');
+  }
+  function hideRecovery() {
+    recoveryForm.hidden = true;
+    loginExtras.forEach(element => { if (element) element.hidden = false; });
+    screen.querySelector('h1').hidden = false;
+    screen.querySelector('.auth-muted').hidden = false;
+    showError('');
+  }
   const email = screen.querySelector('#madina-email');
   const password = screen.querySelector('#madina-password');
   const remember = screen.querySelector('#madina-remember');
@@ -123,6 +156,37 @@
     await showAuthenticated(data.user);
   });
 
+  recoveryForm.addEventListener('submit', async event => {
+    event.preventDefault();
+    const nextPassword = recoveryForm.querySelector('#madina-new-password').value;
+    const confirmation = recoveryForm.querySelector('#madina-confirm-password').value;
+    const recoverySubmit = recoveryForm.querySelector('#madina-recovery-submit');
+    if (nextPassword.length < 8) {
+      showError('Le mot de passe doit contenir au moins 8 caractères.');
+      return;
+    }
+    if (nextPassword !== confirmation) {
+      showError('Les deux mots de passe ne correspondent pas.');
+      return;
+    }
+    recoverySubmit.disabled = true;
+    recoverySubmit.textContent = 'Enregistrement…';
+    const { data, error } = await client.auth.updateUser({ password: nextPassword });
+    recoverySubmit.disabled = false;
+    recoverySubmit.textContent = 'Enregistrer le nouveau mot de passe';
+    if (error) {
+      showError("Impossible de modifier le mot de passe. Le lien a peut-être expiré : demande-en un nouveau.");
+      return;
+    }
+    recoveryForm.reset();
+    await showAuthenticated(data.user);
+  });
+  recoveryForm.querySelector('#madina-recovery-cancel').addEventListener('click', async () => {
+    await client.auth.signOut();
+    hideRecovery();
+    showLogin('Tu peux maintenant te connecter.');
+  });
+
   screen.querySelector('#madina-forgot').addEventListener('click', async () => {
     const address = email.value.trim();
     if (!address) {
@@ -152,6 +216,13 @@
     else showAuthenticated(data.session.user);
   });
   client.auth.onAuthStateChange((event, session) => {
-    if (event === 'SIGNED_OUT' || !session) showLogin('');
+    if (event === 'PASSWORD_RECOVERY' && session) {
+      showRecovery();
+      return;
+    }
+    if (event === 'SIGNED_OUT' || !session) {
+      hideRecovery();
+      showLogin('');
+    }
   });
 })();
