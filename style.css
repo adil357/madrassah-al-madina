@@ -135,3 +135,22 @@ h1,h2,h3,.section-title,.card h3{font-family:'DM Sans',Arial,sans-serif!importan
 .mosque-address-note{font-size:11px!important;color:#d5b5ef!important;margin-top:-5px}
 .mosque-panel[hidden],.mosque-detail[hidden]{display:none!important}
 @media(max-width:600px){.mosque-map-wrap{height:260px}.mosque-region-label text{font-size:35px!important}}
+
+
+/* Horloge et compte à rebours des prières sur le tableau de bord */
+.prayer-dashboard{margin:0 0 20px;padding:24px;background:linear-gradient(135deg,#142c2b,#1d2929 65%,#26323a);border-color:#3a5955}
+.prayer-dashboard-top{display:flex;justify-content:space-between;align-items:center;gap:20px}
+.prayer-eyebrow,.prayer-next>span{display:block;color:#a8c6c1;font-size:10px;font-weight:700;letter-spacing:1.5px}
+.prayer-clock{font-size:clamp(38px,6vw,58px);line-height:1.2;font-weight:700;letter-spacing:2px;color:#62e5dc;font-variant-numeric:tabular-nums;margin:7px 0}
+.prayer-date{color:#bdccca;font-size:13px;text-transform:capitalize}
+.prayer-next{min-width:220px;padding:16px 19px;border:1px solid #47736d;background:#102321;border-radius:15px;text-align:center}
+.prayer-next>b{display:block;color:#d9c2f4;font-size:20px;margin:7px 0}
+.prayer-next>strong{display:block;color:#65e8de;font-size:25px;font-variant-numeric:tabular-nums}
+.prayer-next>small{display:block;color:#b1c2bf;font-size:11px;margin-top:5px}
+.prayer-times-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin-top:22px}
+.prayer-times-grid>div{padding:13px 7px;text-align:center;background:#263a39;border:1px solid #3b5552;border-radius:12px}
+.prayer-times-grid b{display:block;color:#d6c1f1;font-size:12px;margin-bottom:7px}
+.prayer-times-grid span{color:#f3fbfa;font-size:19px;font-weight:700;font-variant-numeric:tabular-nums}
+.prayer-times-grid .prayer-maghrib{border-color:#58d9d0;background:#17413e}
+.prayer-source{color:#9eafad!important;font-size:10px!important;text-align:center;margin:13px 0 0!important}
+@media(max-width:650px){.prayer-dashboard{padding:17px}.prayer-dashboard-top{align-items:stretch;flex-direction:column}.prayer-next{min-width:0}.prayer-times-grid{gap:5px}.prayer-times-grid>div{padding:10px 3px}.prayer-times-grid b{font-size:10px}.prayer-times-grid span{font-size:15px}}
