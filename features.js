@@ -124,7 +124,7 @@ function renderTown(){
 const term=norm(document.getElementById('madina-search').value);
 const items=townPlaces.filter(p=>norm(p.name+' '+(p.quartier||'')).includes(term));
 document.getElementById('madina-status').textContent=items.length+' lieu(x) enregistré(s) affiché(s) pour '+activeTown+'.';
-document.getElementById('madina-results').innerHTML=items.map((p,index)=>'<button class="mosque-row" data-place="'+index+'"><span><b>'+esc(p.name)+'</b><small>'+esc(p.address||p.town)+'</small></span><span class="mosque-chevron">›</span></button>').join('')||'<div class="empty">Aucun lieu de prière enregistré pour cette commune pour le moment.</div>';
+document.getElementById('madina-results').innerHTML=items.map((p,index)=>'<button class="mosque-row" data-place="'+index+'"><span><b>'+esc(p.name)+(p.quartier?' ('+esc(p.quartier)+')':'')+'</b></span><span class="mosque-chevron">›</span></button>').join('')||'<div class="empty">Aucun lieu de prière enregistré pour cette commune pour le moment.</div>';
 document.querySelectorAll('[data-place]').forEach(btn=>btn.addEventListener('click',()=>showPlace(items[Number(btn.dataset.place)])));
 }
 function showPlace(place){
