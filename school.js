@@ -57,6 +57,7 @@ const quizData=[
 let currentQuiz=0,index=0,score=0,answered=false;
 function page(key,title,html){document.getElementById('page-title').textContent=title;document.getElementById('crumb').textContent=title;content.innerHTML=html;document.querySelectorAll('.nav-item[data-page],.nav-item[data-school-page]').forEach(b=>b.classList.toggle('active',(b.dataset.page||b.dataset.schoolPage)===key));}
 function adminPage(section='overview'){
+if(window.madinaProfile?.role!=='super_admin'){page('admin','Accès réservé','<div class="card"><h3>Accès réservé</h3><p>Cette rubrique est réservée au Super administrateur.</p></div>');return;}
 const sections=[
 ['overview','Vue générale','▦'],['accounts','Comptes & accès','♙'],['students','Élèves & familles','♧'],['teachers','Enseignants','✎'],['classes','Classes & Hafez','▤'],['school','Vie scolaire','✓'],['content','Contenus du site','۞'],['settings','Apparence & langues','⚙'],['security','Sécurité & historique','◇']
 ];
@@ -78,7 +79,7 @@ page('admin','Super administrateur',`<div class="admin-title-row"><div><span cla
 content.querySelectorAll('[data-admin-go]').forEach(b=>b.addEventListener('click',()=>adminPage(b.dataset.adminGo)));
 }
 function rolePage(role='Élève'){
-if(role==='Super administrateur'){adminPage();return;}
+if(role==='Super administrateur'){if(window.madinaProfile?.role!=='super_admin'){page('spaces','Espaces de la madrassah','<div class="card"><h3>Accès réservé</h3><p>Tu ne disposes pas des autorisations Super administrateur.</p></div>');return;}adminPage();return;}
 const data={
 'Élève':'<h3>Mon espace élève</h3><p>Coran, Douas, six Kalimas, leçons, quiz, devoirs, emploi du temps, notes et présences.</p>',
 'Parent':'<h3>Espace parents</h3><p>Suivi des enfants liés au compte : notes, devoirs, emploi du temps, absences, retards et communications.</p>',
