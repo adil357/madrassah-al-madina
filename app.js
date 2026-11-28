@@ -33,7 +33,7 @@ function initPrayerDashboard(){
  const saved=localStorage.getItem('madinaSelectedMosque')||'';
  select.innerHTML='<option value="">Choisir une mosquée pour afficher ses horaires</option>'+sortedData.map((p,i)=>'<option value="'+i+'">'+p.name+' — '+p.town+'</option>').join('');
  let chosen=null;
- if(saved){const index=data.findIndex(p=>p.town+'|'+p.name===saved);if(index>=0)select.value=String(index);}
+ if(saved){const index=sortedData.findIndex(p=>p.town+'|'+p.name===saved);if(index>=0)select.value=String(index);}
  function setMosque(){
   chosen=select.value===''?null:sortedData[Number(select.value)]||null;
   if(chosen)localStorage.setItem('madinaSelectedMosque',chosen.town+'|'+chosen.name);else localStorage.removeItem('madinaSelectedMosque');
