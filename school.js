@@ -67,7 +67,7 @@ if(section==='overview')panel=`
 <div class="admin-stats"><article class="card"><span class="admin-kicker">STRUCTURE</span><strong>10</strong><p>Classes prévues</p></article><article class="card"><span class="admin-kicker">PROFILS</span><strong>6</strong><p>Types de comptes</p></article><article class="card"><span class="admin-kicker">ACCÈS</span><strong>Protégé</strong><p>Connexion Super administrateur</p></article></div>
 <div class="grid admin-grid"><article class="card"><h3>Gestion des comptes</h3><p>Préparer les accès des élèves, parents, enseignants et équipes administratives.</p><button class="primary" data-admin-go="accounts">Ouvrir les comptes</button></article><article class="card"><h3>Organisation des classes</h3><p>Retrouver les neuf classes et la classe Hafez.</p><button class="primary" data-admin-go="classes">Gérer les classes</button></article><article class="card"><h3>Contenus pédagogiques</h3><p>Organiser le Coran, les Douas, les Kalimas, les cours et les quiz.</p><button class="primary" data-admin-go="content">Gérer les contenus</button></article></div>
 <div class="notice admin-note"><b>État du projet :</b> le tableau de bord et ses rubriques sont installés. Les opérations sensibles (création de comptes, modification des dossiers, notes et sanctions) doivent encore être reliées à des fonctions serveur sécurisées avant de pouvoir enregistrer des changements.</div>`;
-if(section==='accounts')panel=`<div class="card"><div class="admin-head"><div><h3>Comptes & autorisations</h3><p>Les six profils prévus pour la plateforme.</p></div><span class="pill">Gestion sécurisée à connecter</span></div><div class="admin-role-grid">${roles.map((r,i)=>`<div class="admin-role"><span class="admin-role-icon">${['♙','♧','✎','▦','◇','✦'][i]}</span><div><b>${r}</b><small>${['Espace personnel et apprentissage','Suivi des enfants liés','Classes, cours et suivi des élèves concernés','Gestion administrative selon mission','Pilotage de la madrassah','Configuration complète de la plateforme'][i]}</small></div></div>`).join('')}</div><div class="empty">Aucun compte ne peut être créé ou modifié depuis cette maquette. La prochaine étape est une fonction serveur sécurisée utilisant les autorisations Super administrateur.</div></div>`;
+if(section==='accounts')panel=`<div class="card"><div class="admin-head"><div><h3>Comptes & autorisations</h3><p>Crée les accès individuels et attribue le bon rôle à chaque membre.</p></div><span class="pill">Super administrateur</span></div><form id="admin-invite-form" class="teacher-form-grid"><label>Nom complet<input class="field" name="full_name" required maxlength="120" placeholder="Nom et prénom"></label><label>Adresse e-mail<input class="field" type="email" name="email" required placeholder="professeur@exemple.fr"></label><label>Identifiant (facultatif)<input class="field" name="username" maxlength="60" placeholder="prenom.nom"></label><label>Rôle<select class="field" name="role"><option value="enseignant">Enseignant</option><option value="eleve">Élève</option><option value="parent">Parent</option><option value="administration">Administration</option><option value="directeur">Directeur</option></select></label><div class="teacher-full"><button class="primary" type="submit">Envoyer l’invitation</button><span id="admin-invite-status" class="teacher-status" role="status">Une invitation individuelle sera envoyée par e-mail. Aucun mot de passe n’est partagé.</span></div></form><hr><h3>Comptes existants et rôles</h3><div id="admin-accounts-list" class="admin-assignment-list"><p class="muted">Chargement des comptes…</p></div></div>`;
 if(section==='students')panel=`<div class="card"><h3>Affecter les élèves à une classe</h3><p>Choisis un compte élève existant et associe-le à sa classe. Les professeurs affectés à cette classe pourront ensuite saisir ses notes et son suivi.</p><div id="admin-student-assignments"><div class="empty">Chargement des élèves et classes…</div></div><div class="notice">Les comptes élèves doivent d’abord être créés par l’administration. Les affectations sont protégées par les droits Super administrateur.</div></div>`;
 if(section==='teachers')panel=`<div class="card"><h3>Affecter les enseignants à leurs classes</h3><p>Associe chaque compte enseignant aux classes dont il est responsable. Il verra uniquement ces classes dans son espace enseignant.</p><div id="admin-teacher-assignments"><div class="empty">Chargement des enseignants et classes…</div></div><div class="notice">Les comptes enseignants doivent d’abord être créés par l’administration. Les affectations sont protégées par les droits Super administrateur.</div></div>`;
 if(section==='classes')panel=`<div class="card"><h3>Organisation des classes</h3><p>Les dix classes prévues dans la structure de la madrassah.</p><div class="admin-class-grid">${classes.map((c,i)=>`<div class="admin-class"><span>${String(i+1).padStart(2,'0')}</span><b>${c}</b><small>${i===9?'Parcours de mémorisation':'Classe de la madrassah'}</small></div>`).join('')}</div><div class="notice">Les classes 1 à 9 et Hafez sont déjà enregistrées dans la base Supabase. L'affectation des élèves et enseignants reste à connecter.</div></div>`;
@@ -79,6 +79,7 @@ if(section==='security')panel=`<div class="card"><h3>Sécurité & historique</h3
 page('admin','Super administrateur',`<div class="admin-title-row"><div><span class="admin-eyebrow">ESPACE PRIVILÉGIÉ</span><h2 class="section-title">Administration de Madrassah Al Madina</h2><p class="section-sub">Pilote la plateforme depuis un espace central.</p></div><span class="admin-crown">✦ SUPER ADMIN</span></div><div class="admin-layout"><aside class="admin-menu">${sections.map(s=>`<button class="${s[0]===active[0]?'selected':''}" data-admin-go="${s[0]}"><span>${s[2]}</span>${s[1]}</button>`).join('')}</aside><section class="admin-panel"><div class="admin-panel-heading"><div><span class="admin-eyebrow">CENTRE DE CONTRÔLE</span><h3>${active[1]}</h3></div><span class="pill">Madrassah Al Madina</span></div>${panel}</section></div>`);
 content.querySelectorAll('[data-admin-go]').forEach(b=>b.addEventListener('click',()=>adminPage(b.dataset.adminGo)));
 if(section==='maintenance')wireAdminMaintenance();
+if(section==='accounts')wireAdminAccounts();
 if(section==='teachers')loadAdminClassAssignments('teachers');
 if(section==='students')loadAdminClassAssignments('students');
 }
@@ -148,6 +149,90 @@ adminButton?.addEventListener('click',()=>adminPage());
 accountButton?.addEventListener('click',()=>accountPage());
 spacesButton?.addEventListener('click',()=>rolePage('Super administrateur'));
 quizButton?.addEventListener('click',quizPage);
+
+
+const adminRoleOptions=[['eleve','Élève'],['parent','Parent'],['enseignant','Enseignant'],['administration','Administration'],['directeur','Directeur'],['super_admin','Super administrateur']];
+async function wireAdminAccounts(){
+ const form=content.querySelector('#admin-invite-form'),list=content.querySelector('#admin-accounts-list'),status=content.querySelector('#admin-invite-status'),db=window.madinaSupabase;
+ if(!form||!list||!db)return;
+ async function render(){
+  list.innerHTML='<p class="muted">Chargement…</p>';
+  const {data,error}=await db.from('profiles').select('id,full_name,username,role,contact_email').order('full_name');
+  if(error){list.textContent='Impossible de charger les comptes : '+error.message;return;}
+  if(!data?.length){list.textContent='Aucun compte.';return;}
+  list.innerHTML=data.map(p=>'<div class="admin-account-row"><div><b>'+escapeTeacher(p.full_name||p.username||'Compte')+'</b><small>'+escapeTeacher(p.contact_email||p.username||'')+'</small></div><select class="field" data-account-role="'+escapeTeacher(p.id)+'" '+(p.role==='super_admin'?'disabled':'')+'>'+adminRoleOptions.map(([v,l])=>'<option value="'+v+'" '+(p.role===v?'selected':'')+'>'+l+'</option>').join('')+'</select><button class="action" data-save-account-role="'+escapeTeacher(p.id)+'" '+(p.role==='super_admin'?'disabled':'')+'>Enregistrer</button></div>').join('');
+  list.querySelectorAll('[data-save-account-role]').forEach(button=>button.addEventListener('click',async()=>{
+   const userId=button.dataset.saveAccountRole,role=list.querySelector('[data-account-role="'+userId+'"]').value;
+   button.disabled=true;const {data:result,error:invokeError}=await db.functions.invoke('admin-invite-user',{body:{action:'set_role',user_id:userId,role}});
+   button.disabled=false;if(invokeError||result?.error){status.textContent='Erreur : '+(result?.error||invokeError.message);return;}
+   status.textContent='Rôle mis à jour.';await render();
+  }));
+ }
+ form.addEventListener('submit',async e=>{
+  e.preventDefault();const button=form.querySelector('button[type="submit"]');button.disabled=true;button.textContent='Envoi…';status.textContent='Création du compte et envoi de l’invitation…';
+  const fd=new FormData(form),body={full_name:fd.get('full_name'),email:fd.get('email'),username:fd.get('username'),role:fd.get('role')};
+  const {data,error}=await db.functions.invoke('admin-invite-user',{body});
+  button.disabled=false;button.textContent='Envoyer l’invitation';
+  if(error||data?.error){status.textContent='Invitation non envoyée : '+(data?.error||error.message);return;}
+  status.textContent=data.message||'Invitation envoyée.';form.reset();await render();
+ });
+ await render();
+}
+
+async function wireMessaging(){
+ const root=document.getElementById('madina-messaging');if(!root||root.dataset.ready==='1')return;root.dataset.ready='1';
+ const db=window.madinaSupabase,profile=window.madinaProfile;
+ if(!db||!profile){root.textContent='Connecte-toi pour utiliser la messagerie.';return;}
+ const contacts=root.querySelector('#message-recipient'),conversationList=root.querySelector('#message-conversation-list'),thread=root.querySelector('#message-thread'),form=root.querySelector('#message-send-form'),input=root.querySelector('#message-body'),status=root.querySelector('#message-status'),newForm=root.querySelector('#message-new-form');
+ let activeConversation=null,channel=null;
+ const clean=v=>escapeTeacher(v);
+ async function loadContacts(){
+  const {data,error}=await db.from('profiles').select('id,full_name,username,role').neq('id',profile.id).order('full_name');
+  if(error){contacts.innerHTML='<option value="">Contacts indisponibles</option>';status.textContent='Impossible de charger les contacts autorisés : '+error.message;return;}
+  contacts.innerHTML='<option value="">Choisir un destinataire…</option>'+(data||[]).map(p=>'<option value="'+clean(p.id)+'">'+clean(p.full_name||p.username||'Compte')+' · '+clean(p.role)+'</option>').join('');
+ }
+ async function loadConversations(){
+  const {data,error}=await db.from('conversation_members').select('conversation_id,conversations(id,title,created_at,created_by)').eq('user_id',profile.id).order('joined_at',{ascending:false});
+  if(error){conversationList.textContent='Impossible de charger les conversations : '+error.message;return;}
+  const rows=(data||[]).map(x=>x.conversations).filter(Boolean);
+  conversationList.innerHTML=rows.length?rows.map(c=>'<button type="button" class="message-conversation '+(c.id===activeConversation?'selected':'')+'" data-open-conversation="'+clean(c.id)+'"><b>'+clean(c.title||'Conversation privée')+'</b><small>'+new Date(c.created_at).toLocaleDateString('fr-FR')+'</small></button>').join(''):'<p class="muted">Aucune conversation pour le moment.</p>';
+  conversationList.querySelectorAll('[data-open-conversation]').forEach(b=>b.addEventListener('click',()=>openConversation(b.dataset.openConversation)));
+ }
+ async function loadThread(id){
+  const {data,error}=await db.from('messages').select('id,body,sender_id,created_at,profiles(full_name,username)').eq('conversation_id',id).order('created_at',{ascending:true});
+  if(error){thread.textContent='Impossible de charger les messages : '+error.message;return;}
+  thread.innerHTML='';
+  (data||[]).forEach(m=>{const article=document.createElement('article');article.className='message-bubble '+(m.sender_id===profile.id?'mine':'theirs');const who=document.createElement('b');who.textContent=m.sender_id===profile.id?'Moi':(m.profiles?.full_name||m.profiles?.username||'Membre');const body=document.createElement('p');body.textContent=m.body;const date=document.createElement('small');date.textContent=new Date(m.created_at).toLocaleString('fr-FR');article.append(who,body,date);thread.appendChild(article);});
+  if(!data?.length)thread.innerHTML='<p class="muted">Écris le premier message de cette conversation.</p>';
+  await db.from('conversation_members').update({last_read_at:new Date().toISOString()}).eq('conversation_id',id).eq('user_id',profile.id);
+  thread.scrollTop=thread.scrollHeight;
+ }
+ async function openConversation(id){
+  activeConversation=id;await loadConversations();form.hidden=false;form.dataset.conversationId=id;status.textContent='Conversation ouverte.';
+  if(channel){await db.removeChannel(channel);channel=null;}
+  await loadThread(id);
+  channel=db.channel('madina-messages-'+id).on('postgres_changes',{event:'INSERT',schema:'public',table:'messages',filter:'conversation_id=eq.'+id},()=>loadThread(id)).subscribe();
+ }
+ newForm.addEventListener('submit',async e=>{
+  e.preventDefault();const recipient=contacts.value;if(!recipient){status.textContent='Choisis un destinataire.';return;}
+  const option=contacts.selectedOptions[0],title=option.textContent.split(' · ')[0];
+  const {data:conv,error}=await db.from('conversations').insert({created_by:profile.id,title,kind:'direct'}).select('id').single();
+  if(error||!conv){status.textContent='Impossible de créer la conversation : '+(error?.message||'erreur inconnue');return;}
+  const {error:membersError}=await db.from('conversation_members').insert([{conversation_id:conv.id,user_id:profile.id},{conversation_id:conv.id,user_id:recipient}]);
+  if(membersError){status.textContent='Destinataire non autorisé : '+membersError.message;await db.from('conversations').delete().eq('id',conv.id);return;}
+  await openConversation(conv.id);input.focus();
+ });
+ form.addEventListener('submit',async e=>{
+  e.preventDefault();const body=input.value.trim(),id=form.dataset.conversationId;if(!body||!id)return;
+  const button=form.querySelector('button');button.disabled=true;
+  const {error}=await db.from('messages').insert({conversation_id:id,sender_id:profile.id,body});
+  button.disabled=false;if(error){status.textContent='Message non envoyé : '+error.message;return;}
+  input.value='';status.textContent='Message envoyé.';await loadThread(id);await loadConversations();
+ });
+ root.querySelector('#message-refresh').addEventListener('click',async()=>{await loadConversations();if(activeConversation)await loadThread(activeConversation);});
+ await loadContacts();await loadConversations();
+}
+window.madinaWireMessaging=wireMessaging;
 
 async function loadAdminClassAssignments(type){
  const box=document.getElementById(type==='teachers'?'admin-teacher-assignments':'admin-student-assignments');if(!box)return;
