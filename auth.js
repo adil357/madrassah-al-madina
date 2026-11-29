@@ -292,8 +292,23 @@
     }
   });
 
-  screen.querySelector('#madina-forgot').addEventListener('click', () => {
-    showError("Pour le moment, la vérification du compte se fait depuis la rubrique dédiée. La réinitialisation du mot de passe n'est pas encore activée.");
+  screen.querySelector('#madina-forgot').addEventListener('click', async () => {
+    const address = window.prompt("Adresse e-mail de ton compte Super Admin :", "rojoaadil@gmail.com");
+    if (!address || !address.trim()) return;
+    showError("Envoi du lien de réinitialisation…");
+    try {
+      const redirectTo = `${window.location.origin}${window.location.pathname.endsWith('/') ? window.location.pathname : `${window.location.pathname}/`}`;
+      const { error } = await client.auth.resetPasswordForEmail(address.trim(), { redirectTo });
+      if (error) {
+        console.error('[Madrassah] Password reset request failed:', error);
+        showError("Impossible d'envoyer le lien. Vérifie la configuration e-mail Supabase ou réessaie plus tard.");
+      } else {
+        showError("Demande envoyée. Vérifie la boîte de réception et les courriers indésirables de " + address.trim() + ".");
+      }
+    } catch (error) {
+      console.error('[Madrassah] Password reset request failed:', error);
+      showError("Le service de récupération ne répond pas. Réessaie dans un instant.");
+    }
   });
 
   const logout = document.getElementById('logout');
