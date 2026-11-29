@@ -118,6 +118,7 @@ function addAdminPreviewBar(role){
  bar.querySelector('[data-return-admin]').addEventListener('click',()=>{window.madinaAdminPreviewActive=false;adminPage();});
  content.prepend(bar);
 }
+window.madinaAddAdminPreviewBar=()=>addAdminPreviewBar('Espace sélectionné');
 function rolePage(role='Élève'){
 if(role==='Super administrateur'){if(window.madinaProfile?.role!=='super_admin'){page('spaces','Espaces de la madrassah','<div class="card"><h3>Accès réservé</h3><p>Tu ne disposes pas des autorisations Super administrateur.</p></div>');return;}adminPage();return;}
 const data={
@@ -127,11 +128,23 @@ const data={
 'Administration':'<h3>Espace administration</h3><p>Inscriptions, élèves, familles, documents, absences, retards et annonces selon les permissions.</p>',
 'Directeur':'<h3>Espace directeur</h3><p>Vue d’ensemble de la madrassah, des équipes, des classes et du suivi scolaire.</p>'
 };
-page('spaces','Espaces de la madrassah',`<div class="card"><label for="role-select">Aperçu des espaces</label><select id="role-select" class="field">${roles.map(r=>'<option '+(r===role?'selected':'')+'>'+r+'</option>').join('')}</select>${data[role]||''}</div>`);
+const shortcuts={
+'Élève':[['📖 Coran virtuel','quran'],['Douas & Kalimas','duas'],['Apprendre l’arabe · Classe 1','class1'],['Quiz & apprentissage','quizzes'],['Cours & devoirs','courses'],['Présences & suivi','attendance'],['Messagerie','messages']],
+'Parent':[['Tableau de bord','dashboard'],['Suivi scolaire','attendance'],['Messagerie avec les professeurs','messages'],['Cours & devoirs','courses']],
+'Administration':[['Tableau de bord','dashboard'],['Messagerie','messages'],['Suivi scolaire','attendance']],
+'Directeur':[['Tableau de bord','dashboard'],['Messagerie','messages'],['Espace enseignant · toutes les classes','__teacher']]
+};
+const links=shortcuts[role]||[];
+page('spaces','Espaces de la madrassah',`<div class="card"><label for="role-select">Choisir un espace à prévisualiser</label><select id="role-select" class="field">${roles.filter(r=>r!=='Super administrateur').map(r=>'<option '+(r===role?'selected':'')+'>'+r+'</option>').join('')}</select><div class="role-preview-description">${data[role]||''}</div><h3>Accès rapides de cet espace</h3><div class="role-preview-links">${links.map(([label,key])=>'<button type="button" class="action" data-preview-page="'+key+'">'+label+'</button>').join('')}</div><p class="notice">Aperçu uniquement : ton compte conserve les droits Super administrateur. Pour vérifier les vraies restrictions Supabase d’un élève ou d’un parent, il faut ouvrir une session avec un compte de test de ce rôle.</p></div>`);
 document.getElementById('role-select').onchange=e=>rolePage(e.target.value);
+content.querySelectorAll('[data-preview-page]').forEach(button=>button.addEventListener('click',()=>{
+ const key=button.dataset.previewPage;
+ if(key==='__teacher'){teacherPage('grades');return;}
+ window.madinaShowPage?.(key);
+ if(window.madinaAdminPreviewActive)addAdminPreviewBar(role);
+}));
 if(window.madinaAdminPreviewActive)addAdminPreviewBar(role);
-}
-function quizPage(){
+}function quizPage(){
 let p={};try{p=JSON.parse(localStorage.getItem('madinaQuizProgress')||'{}')}catch(e){}
 page('quizzes','Quiz & apprentissage',`<h2 class="section-title">Quiz & apprentissage</h2><p class="section-sub">Révise et teste tes connaissances.</p><div class="grid">${quizData.map((q,i)=>'<article class="card"><h3>'+q.title+'</h3><p>'+q.questions.length+' questions · correction immédiate</p><p>Meilleur résultat : '+(p[i]?.best??'—')+'</p><button class="primary" data-quiz="'+i+'">Commencer</button></article>').join('')}</div><div class="card" id="quiz-stage" style="margin-top:18px"><h3>Mon parcours</h3><p>Choisis un quiz pour commencer.</p></div>`);
 content.querySelectorAll('[data-quiz]').forEach(b=>b.onclick=()=>startQuiz(Number(b.dataset.quiz)));
