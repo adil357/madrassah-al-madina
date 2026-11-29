@@ -446,8 +446,8 @@ function wireIslamicAssistant(){
   messages.appendChild(article);messages.scrollTop=messages.scrollHeight;
  }
  function answerIslamic(question){
-  const q=String(question||'').toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').trim();
-  if(/\\b(salam|assalamu|alaykoum|bonjour|bonsoir)\\b/.test(q))return {text:'Wa alaykoum salam wa rahmatoullahi wa barakatouh ! Je peux t’aider à apprendre les bases de l’islam.'};
+  const q=String(question||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
+  if(/\b(salam|assalamu|alaykoum|bonjour|bonsoir)\b/.test(q))return {text:'Wa alaykoum salam wa rahmatoullahi wa barakatouh ! Je peux t’aider à apprendre les bases de l’islam.'};
   if(/(cinq piliers|5 piliers|piliers de l islam|piliers islam)/.test(q))return {text:'Les cinq piliers de l’islam sont : 1. La shahada (attester qu’il n’y a de divinité digne d’adoration qu’Allah et que Muhammad est Son Messager). 2. La prière (salat). 3. La zakat (aumône obligatoire, selon ses conditions). 4. Le jeûne du mois de Ramadan. 5. Le pèlerinage à La Mecque pour celui qui en a la capacité. Référence : Sahih al-Bukhari 8 et Sahih Muslim 16.'};
   if(/(ablution|woudou|wudu|faire les ablutions)/.test(q))return {text:'Les grandes étapes des ablutions (woudou) sont : avoir l’intention, laver le visage, laver les bras jusqu’aux coudes, passer les mains mouillées sur la tête, laver les pieds jusqu’aux chevilles, en respectant l’ordre enseigné. Le verset de référence est le Coran, sourate Al-Ma’ida (5), verset 6. Pour les détails et les différences entre écoles, demande à ton professeur.'};
   if(/(fatiha|al fatihah|sourate 1)/.test(q))return {text:'Al-Fatiha est la première sourate du Coran. Elle comporte sept versets et est récitée dans chaque unité de prière. Elle commence par « Bismi-Llahi r-Rahmani r-Rahim » et loue Allah, le Seigneur des mondes, avant de demander à être guidé sur le droit chemin. Référence : Coran, sourate 1.'};
