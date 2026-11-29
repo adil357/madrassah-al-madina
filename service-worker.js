@@ -1,4 +1,4 @@
-const CACHE_NAME = 'madina-shell-v6';
+const CACHE_NAME = 'madina-shell-v7';
 const APP_SHELL = [
   './',
   './index.html',
