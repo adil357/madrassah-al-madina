@@ -432,3 +432,10 @@ h1,h2,h3,.section-title,.card h3{font-family:'DM Sans',Arial,sans-serif!importan
 .maintenance-role-picker label{display:flex;align-items:center;gap:8px;margin:0!important}
 .maintenance-role-picker input{accent-color:var(--green,#103f34)}
 .maintenance-role-picker small{grid-column:1/-1;color:var(--muted,#66756d)}
+
+.class1-audio-settings{border:2px solid var(--green);border-radius:16px;margin:12px 0 18px;box-shadow:0 3px 12px rgba(16,63,52,.08)}
+.class1-audio-settings h3{grid-column:1/-1;margin:0;color:var(--green)}
+.class1-audio-help{grid-column:1/-1;margin:0;color:var(--muted);font-size:13px;line-height:1.6}
+.class1-audio-settings label{min-width:0}
+.class1-audio-settings select,.class1-audio-settings input[type=range]{width:100%;min-height:40px}
+.class1-audio-actions button{min-height:42px}
