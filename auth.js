@@ -66,7 +66,7 @@
   const maintenanceScreen = document.createElement('main');
   maintenanceScreen.id = 'madina-maintenance-screen';
   maintenanceScreen.hidden = true;
-  maintenanceScreen.style.cssText = 'min-height:100vh;display:grid;place-items:center;padding:24px;box-sizing:border-box;background:radial-gradient(circle at 20% 10%,#1b5948 0,#0b211c 42%,#071410 100%);color:#f7f5ed;text-align:center;font-family:inherit';
+  maintenanceScreen.style.cssText = 'min-height:100vh;display:none;place-items:center;padding:24px;box-sizing:border-box;background:radial-gradient(circle at 20% 10%,#1b5948 0,#0b211c 42%,#071410 100%);color:#f7f5ed;text-align:center;font-family:inherit';
   maintenanceScreen.innerHTML = '<section style="width:min(100%,560px);padding:36px 28px;border:1px solid rgba(210,178,92,.35);border-radius:22px;background:#102b23;box-shadow:0 24px 80px #0008"><div style="width:64px;height:64px;margin:0 auto 18px;border-radius:18px;background:#d3b56c;color:#103f34;display:grid;place-items:center;font-size:38px">م</div><p style="color:#d3b56c;letter-spacing:2px;font-size:11px;font-weight:700">MADRASSAH AL MADINA</p><h1 style="font-size:28px;margin:12px 0">Site en travaux</h1><p id="madina-maintenance-message" style="color:#bdc9c1;line-height:1.7">Notre site est temporairement en maintenance. Nous revenons très bientôt.</p><p style="color:#9aafa3;font-size:12px;margin-top:24px">Merci pour ta patience.</p></section>';
   document.body.appendChild(maintenanceScreen);
 
@@ -143,7 +143,7 @@
   }
   async function getMaintenanceSettings() {
     try {
-      const { data, error } = await client.from('site_settings').select('maintenance_enabled,maintenance_message').eq('id', true).maybeSingle();
+      const { data, error } = await client.from('site_settings').select('maintenance_enabled,maintenance_message,maintenance_allowed_roles').eq('id', true).maybeSingle();
       if (error) { console.warn('[Madrassah] Maintenance status unavailable:', error.message); return null; }
       return data || null;
     } catch (error) { console.warn('[Madrassah] Maintenance check failed:', error); return null; }
@@ -173,7 +173,11 @@
       window.madinaProfile = profile;
       window.madinaSupabase = client;
       const maintenance = await getMaintenanceSettings();
-      if (maintenance?.maintenance_enabled && profile.role !== 'super_admin') {
+      const role = String(profile.role || '').toLowerCase();
+      const allowedRoles = Array.isArray(maintenance?.maintenance_allowed_roles) ? maintenance.maintenance_allowed_roles : ['super_admin'];
+      const roleAliases = { enseignant:['enseignant','teacher','professeur'], teacher:['enseignant','teacher','professeur'], professeur:['enseignant','teacher','professeur'], eleve:['eleve','student'], student:['eleve','student'], parent:['parent'], administration:['administration'], directeur:['directeur'] };
+      const canEnterDuringMaintenance = role === 'super_admin' || allowedRoles.includes(role) || (roleAliases[role] || []).some(alias => allowedRoles.includes(alias));
+      if (maintenance?.maintenance_enabled && !canEnterDuringMaintenance) {
         showMaintenance(maintenance.maintenance_message);
         return;
       }
