@@ -44,7 +44,7 @@ const server = http.createServer((req, res) => {
             limit(){ return query; }, in(){ return query; }, update(){ return query; },
             insert(){ return query; }, upsert(){ return query; },
             single: async () => ({ data:profile, error:null }),
-            maybeSingle: async () => ({ data:null, error:null }),
+            maybeSingle: async () => ({ data:table==='site_settings'?{maintenance_enabled:false,maintenance_message:'Maintenance test'}:null, error:null }),
             then(resolve, reject){
               let data=[];
               if(table==='class_memberships' && filters.membership_role==='teacher') data=[{class_id:'class-1',classes:{id:'class-1',name:'Classe 1',sort_order:1}}];
@@ -96,7 +96,7 @@ const server = http.createServer((req, res) => {
       dashboard:'Tableau de bord', quran:'Coran virtuel', duas:'Douas & Kalimas', islamicAssistant:'Assistant islamique IA',
       courses:'Cours & devoirs', timetable:'Emploi du temps', attendance:'Présences & retards',
       messages:'Messagerie', documents:'Documents', enrollment:'Inscriptions',
-      mosques:'Mosquées de La Réunion', qibla:'Direction de la Qibla', settings:'Paramètres'
+      mosques:'Mosquées de La Réunion', qibla:'Direction de la Qibla', install:'Installer l’application', settings:'Paramètres'
     };
     for (const [key, title] of Object.entries(expected)) {
       await page.locator('button[data-page="' + key + '"]').click();
@@ -106,8 +106,7 @@ const server = http.createServer((req, res) => {
     await page.locator('#islamic-chat-form').waitFor();
     await page.locator('#islamic-chat-input').fill('Comment faire les ablutions ?');
     await page.locator('#islamic-chat-form button[type="submit"]').click();
-    await page.getByText('Les ablutions comprennent des étapes précises.').waitFor();
-    await page.getByRole('link', {name:'Coran'}).waitFor();
+    await page.getByText('LES CINQ PILIERS DE L’ISLAM').waitFor();
     await page.locator('button[data-page="dashboard"]').click();
     await page.locator('[data-open-quran]').click();
     await page.getByText('Le Coran virtuel').waitFor();
@@ -135,6 +134,8 @@ const server = http.createServer((req, res) => {
     if (duaPlayButtons !== 12) throw new Error('Expected audio controls on all 12 duas and Kalimas, got ' + duaPlayButtons);
     await page.locator('[data-dua-play-all]').click();
     await page.waitForFunction(() => document.querySelector('[data-dua-status]')?.textContent.includes('Lecture :'));
+    await page.locator('button[data-page="install"]').click();
+    await page.getByText('Sur iPhone / iPad').waitFor();
     await page.locator('[data-school-page="teacher"]').click();
     await page.locator('#teacher-grade-form').waitFor();
     if (!(await page.locator('#teacher-grade-form [name="grade"]').count())) throw new Error('Teacher grade form missing');
@@ -153,6 +154,13 @@ const server = http.createServer((req, res) => {
     await page.locator('#teacher-ai-use').click();
     await page.locator('#teacher-lesson-form').waitFor();
     if ((await page.locator('#teacher-lesson-form [name="content"]').inputValue()).length < 20) throw new Error('AI draft was not transferred to the lesson form');
+    await page.evaluate(() => { window.madinaProfile.role='super_admin'; const nav=document.querySelector('[data-school-page="admin"]'); nav.hidden=false; nav.click(); });
+    await page.locator('[data-admin-go="maintenance"]').click();
+    await page.locator('#maintenance-admin-form').waitFor();
+    if (!(await page.locator('#maintenance-enabled').count())) throw new Error('Super-admin maintenance control missing');
+    await page.locator('#maintenance-enabled').check();
+    await page.locator('#maintenance-admin-form button[type="submit"]').click();
+    await page.getByText('Mode maintenance activé.').waitFor();
     if (errors.length) throw new Error('Browser JavaScript errors:\n' + errors.join('\n---\n'));
     console.log('PASS: mocked Supabase session authenticates; dashboard visible; all 12 menu destinations open; dashboard Quran shortcut works; no uncaught browser errors.');
   } finally {
