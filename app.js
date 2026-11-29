@@ -82,7 +82,7 @@ async function loadStudentRecords(){
   status.textContent='Justification envoyée.';loadStudentRecords();
  }));
 }
-document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));\ndocument.getElementById('header-open-quran')?.addEventListener('click',()=>showPage('quran'));
 document.getElementById('logout').addEventListener('click',()=>alert('La déconnexion réelle sera disponible après la mise en place de l’authentification sécurisée.'));
 document.getElementById('today').textContent=new Intl.DateTimeFormat('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date());
 
