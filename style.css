@@ -445,3 +445,56 @@ h1,h2,h3,.section-title,.card h3{font-family:'DM Sans',Arial,sans-serif!importan
 .class1-pronunciation-test p{margin:0 0 12px;font-size:13px;color:var(--muted)}
 .class1-pronunciation-buttons{display:flex;gap:8px;flex-wrap:wrap}
 .class1-pronunciation-buttons button{min-width:88px;min-height:42px}
+
+
+/* Lisibilité renforcée sur tous les écrans, surtout les téléphones */
+body{font-size:16px}
+p,li,.muted,.section-sub,.notice,.list-row,.empty{font-size:calc(1em + 1px)}
+.nav-item{font-size:15px}
+.menu-label{font-size:11px}
+.crumb{font-size:14px}
+.card p,.pill,.date-pill{font-size:13px}
+.field,select,textarea,input,button{font-size:16px}
+.admin-menu button{font-size:14px}
+.admin-role small,.admin-class small{font-size:12px}
+.teacher-form-grid label,.teacher-toolbar>label{font-size:14px}
+.teacher-table th,.teacher-table td{font-size:14px}
+.teacher-record p{font-size:14px}
+.islamic-chat-message{font-size:16px}
+.islamic-chat-message b{font-size:13px}
+.class1-intro,.class1-tip{font-size:16px}
+.class1-letter-card .action{font-size:14px}
+.class1-progress{font-size:14px}
+@media(max-width:700px){
+  body{font-size:17px}
+  .content{padding:22px 15px 28px}
+  h1{font-size:34px;line-height:1.2}
+  .section-title{font-size:25px}
+  h2{font-size:25px}
+  h3,.card h3{font-size:20px}
+  p,.muted,.section-sub,.notice,.list-row,.empty{font-size:16px;line-height:1.65}
+  .nav-item{font-size:16px;padding:14px 15px;min-height:48px}
+  .crumb{font-size:14px}
+  .user-chip b,.user-chip span{font-size:15px}
+  .card{padding:19px}
+  .card p{font-size:15px}
+  .field,select,textarea,input{font-size:16px!important;min-height:46px;padding:12px 14px}
+  button.primary,.action,.admin-menu button,.teacher-tabs button{font-size:15px;min-height:44px;padding:12px 15px}
+  .admin-menu button{font-size:15px}
+  .admin-panel-heading h3{font-size:22px}
+  .admin-role small,.admin-class small,.admin-setting p{font-size:13px;line-height:1.55}
+  .teacher-form-grid label,.teacher-toolbar>label{font-size:15px}
+  .teacher-table th,.teacher-table td{font-size:14px;padding:13px 10px}
+  .teacher-record p{font-size:15px;line-height:1.65}
+  .islamic-chat-message{font-size:16px;line-height:1.7}
+  .islamic-chat-message b{font-size:14px}
+  .islamic-chat-status,.islamic-chat-privacy{font-size:13px}
+  .class1-intro,.class1-tip{font-size:16px;line-height:1.75}
+  .class1-arabic{font-size:46px}
+  .class1-letter-card .action{font-size:14px}
+  .class1-audio-settings label{font-size:15px}
+  .quran-french-verse,.quran-page-translations .quran-french-verse{font-size:16px}
+  .mosque-map-heading b,.mosque-section h3{font-size:19px}
+  .mosque-city,.mosque-row{font-size:15px}
+  .mosque-city small,.mosque-row small{font-size:13px}
+}
