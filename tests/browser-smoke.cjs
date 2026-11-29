@@ -35,7 +35,17 @@ const server = http.createServer((req, res) => {
           onAuthStateChange: () => ({ data:{ subscription:{ unsubscribe(){} } } }),
           signOut: async () => ({ error:null })
         },
-        from: () => ({ select(){ return this; }, eq(){ return this; }, single: async () => ({ data:profile, error:null }) })
+        from: () => {
+          const query = {
+            select(){ return query; }, eq(){ return query; }, order(){ return query; },
+            limit(){ return query; }, in(){ return query; }, update(){ return query; },
+            insert(){ return query; }, upsert(){ return query; },
+            single: async () => ({ data:profile, error:null }),
+            maybeSingle: async () => ({ data:null, error:null }),
+            then(resolve, reject){ return Promise.resolve({ data:[], error:null }).then(resolve, reject); }
+          };
+          return query;
+        }
       };
     } };`
   }));
