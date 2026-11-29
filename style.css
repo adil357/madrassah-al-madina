@@ -403,3 +403,19 @@ h1,h2,h3,.section-title,.card h3{font-family:'DM Sans',Arial,sans-serif!importan
 @media(max-width:600px){.islamic-chat-form{grid-template-columns:1fr}.islamic-chat-form button{width:100%}.islamic-chat-message{max-width:96%}.islamic-assistant-intro{align-items:flex-start}}
 
 .install-card{max-width:760px}.install-brand{display:flex;align-items:center;gap:15px;margin-bottom:20px}.install-brand h3{margin:0 0 5px}.install-brand p{margin:0;color:var(--muted)}.install-logo{width:64px;height:64px;border-radius:17px;background:#103f34;color:#e5cc8d;display:grid;place-items:center;font-size:34px}.install-instructions{margin-top:22px;line-height:1.8}.install-instructions h3{margin:20px 0 7px}.admin-maintenance-toggle{display:flex;gap:12px;align-items:flex-start;padding:15px;border:1px solid var(--line);border-radius:12px;margin:18px 0}.admin-maintenance-toggle input{width:20px;height:20px;accent-color:#103f34}.admin-maintenance-toggle small{display:block;color:var(--muted);margin-top:5px;line-height:1.5}
+
+/* Classe 1 : apprentissage progressif de l'alphabet et des voyelles arabes */
+.class1-learning{display:grid;gap:18px}
+.class1-progress{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--green);font-weight:700;font-size:13px}
+.class1-page-tabs{display:flex;gap:8px;overflow-x:auto;padding:3px 2px 12px}
+.class1-page-tabs button{white-space:nowrap;flex-shrink:0}
+.class1-page-tabs button.selected{background:var(--green);color:white;border-color:var(--green)}
+.class1-lesson{border:1px solid var(--line);border-radius:16px;padding:20px;background:#fbfdfb}
+.class1-lesson h3{margin:0 0 8px}
+.class1-intro,.class1-tip{color:var(--muted);font-size:14px;line-height:1.7}
+.class1-letter-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:12px;margin:18px 0}
+.class1-letter-card{background:white;border:1px solid var(--line);border-radius:14px;padding:13px;display:grid;justify-items:center;gap:8px;text-align:center}
+.class1-arabic{font-family:'Noto Naskh Arabic','Amiri',serif;font-size:42px;line-height:1.5;color:var(--green);min-height:62px}
+.class1-letter-card .action{font-size:12px;padding:8px 11px}
+.class1-navigation{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:600px){.class1-lesson{padding:14px}.class1-letter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
