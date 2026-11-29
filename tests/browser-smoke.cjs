@@ -36,20 +36,21 @@ const server = http.createServer((req, res) => {
           onAuthStateChange: () => ({ data:{ subscription:{ unsubscribe(){} } } }),
           signOut: async () => ({ error:null })
         },
-        functions: { invoke: async (name) => name==='islamic-assistant' ? ({ data:{ output:'Les ablutions comprennent des étapes précises. Pour le détail, consulte les sources ci-dessous.', sources:[{title:'Coran',url:'https://quran.com/'}] }, error:null }) : ({ data:{ output:'Titre : Le Tajwid\\nObjectif : lire correctement.\\nActivité : écouter et répéter.' }, error:null }) },
+        functions: { invoke: async (name) => name==='admin-invite-user' ? ({ data:{message:'Invitation envoyée au professeur.'}, error:null }) : name==='islamic-assistant' ? ({ data:{ output:'Les ablutions comprennent des étapes précises. Pour le détail, consulte les sources ci-dessous.', sources:[{title:'Coran',url:'https://quran.com/'}] }, error:null }) : ({ data:{ output:'Titre : Le Tajwid\\nObjectif : lire correctement.\\nActivité : écouter et répéter.' }, error:null }) },
         from: (table) => {
           const filters = {};
           const query = {
-            select(){ return query; }, eq(key,value){ filters[key]=value; return query; }, order(){ return query; },
+            select(){ return query; }, eq(key,value){ filters[key]=value; return query; }, neq(key,value){ filters['neq_'+key]=value; return query; }, order(){ return query; },
             limit(){ return query; }, in(){ return query; }, update(){ return query; },
-            insert(){ return query; }, upsert(){ return query; },
-            single: async () => ({ data:profile, error:null }),
+            insert(values){ filters._insert=values; return query; }, upsert(){ return query; },
+            single: async () => ({ data:table==='conversations'?{id:'conversation-test'}:profile, error:null }),
             maybeSingle: async () => ({ data:table==='site_settings'?{maintenance_enabled:false,maintenance_message:'Maintenance test',maintenance_allowed_roles:['super_admin']}:null, error:null }),
             then(resolve, reject){
               let data=[];
               if(table==='class_memberships' && filters.membership_role==='teacher') data=[{class_id:'class-1',classes:{id:'class-1',name:'Classe 1',sort_order:1}}];
               if(table==='class_memberships' && filters.membership_role==='student') data=[{profile_id:'student-1',profiles:{id:'student-1',full_name:'Élève test'}}];
               if(table==='classes') data=[{id:'class-1',name:'Classe 1',sort_order:1}];
+              if(table==='profiles') data=[{id:'test-user',full_name:'Test Professeur',username:'test-prof',role:'super_admin',contact_email:'admin@test.fr'},{id:'teacher-2',full_name:'Professeur test',username:'prof-test',role:'enseignant',contact_email:'prof@test.fr'}];
               if(table==='class_memberships' && !filters.membership_role) data=[{id:'m1',class_id:'class-1',membership_role:'student',profiles:{full_name:'Élève test'}},{id:'m2',class_id:'class-1',membership_role:'teacher',profiles:{full_name:'Professeur test'}}];
               return Promise.resolve({ data, error:null }).then(resolve, reject);
             }
@@ -204,6 +205,19 @@ const server = http.createServer((req, res) => {
     await page.locator('input[data-maintenance-role][value="enseignant"]').check();
     await page.locator('#maintenance-admin-form button[type="submit"]').click();
     await page.getByText(/Accès autorisé/).waitFor();
+    await page.locator('[data-admin-go="accounts"]').click();
+    await page.locator('#admin-invite-form').waitFor();
+    await page.locator('#admin-invite-form [name="full_name"]').fill('Professeur Test');
+    await page.locator('#admin-invite-form [name="email"]').fill('prof@test.fr');
+    await page.locator('#admin-invite-form [name="role"]').selectOption('enseignant');
+    await page.locator('#admin-invite-form button[type="submit"]').click();
+    await page.getByText('Invitation envoyée au professeur.').waitFor();
+    await page.locator('[data-admin-go="teachers"]').click();
+    await page.locator('#admin-teacher-assignments').waitFor();
+    await page.locator('[data-page="messages"]').click();
+    await page.locator('#madina-messaging').waitFor();
+    await page.locator('#message-recipient').waitFor();
+    if (!(await page.locator('#message-recipient option').count())) throw new Error('Messaging contacts were not loaded');
     await page.evaluate(() => { const nav=document.querySelector('[data-school-page="account"]'); nav.hidden=false; nav.click(); });
     await page.locator('#account-class-roster').waitFor();
     if (!(await page.locator('#account-class-roster').textContent()).includes('Professeur test') || !(await page.locator('#account-class-roster').textContent()).includes('Élève test')) throw new Error('Account class roster does not show students and teachers');
