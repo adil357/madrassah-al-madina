@@ -106,7 +106,9 @@ const server = http.createServer((req, res) => {
     await page.locator('#islamic-chat-form').waitFor();
     await page.locator('#islamic-chat-input').fill('Comment faire les ablutions ?');
     await page.locator('#islamic-chat-form button[type="submit"]').click();
-    await page.getByText('LES CINQ PILIERS DE L’ISLAM').waitFor();
+    await page.waitForFunction(() => !!document.querySelector('.islamic-chat-message.assistant p')?.textContent.trim());
+    const islamicAnswer = await page.locator('.islamic-chat-message.assistant p').last().textContent();
+    if (!islamicAnswer.includes('SHAHADA')) throw new Error('Free Islamic assistant did not return the five-pillar lesson: ' + islamicAnswer.slice(0,240));
     await page.locator('button[data-page="dashboard"]').click();
     await page.locator('[data-open-quran]').click();
     await page.getByText('Le Coran virtuel').waitFor();
