@@ -21,11 +21,27 @@ Deno.serve(async(req:Request)=>{
   if(error)return json({error:"Impossible de modifier ce rôle : "+error.message},400);
   return json({ok:true,message:"Rôle mis à jour."});
  }
- const email=String(body.email||"").trim().toLowerCase(),fullName=String(body.full_name||"").trim(),username=String(body.username||"").trim(),role=String(body.role||"");
- if(!/^\S+@\S+\.\S+$/.test(email)||!fullName||fullName.length>120||!allowed.includes(role))return json({error:"Renseigne un nom, une adresse e-mail valide et un rôle autorisé."},400);
+ const fullName=String(body.full_name||"").trim(),username=String(body.username||"").trim().toLowerCase(),role=String(body.role||"");
+ if(!fullName||fullName.length>120||!/^[-a-z0-9._]{3,60}$/.test(username)||!allowed.includes(role))return json({error:"Renseigne un nom, un identifiant valide (3 à 60 caractères) et un rôle autorisé."},400);
+ const {data:existing,error:lookupError}=await admin.from("profiles").select("id").ilike("username",username).maybeSingle();
+ if(lookupError)return json({error:"Impossible de vérifier cet identifiant."},500);
+ if(existing)return json({error:"Cet identifiant est déjà utilisé. Choisis-en un autre."},409);
+ if(role==="eleve"||role==="parent"){
+  const password=String(body.password||"");
+  if(password.length<8||password.length>200)return json({error:"Le mot de passe doit contenir au moins 8 caractères."},400);
+  // Alias technique réservé : aucun e-mail n'est envoyé ni demandé à l'utilisateur.
+  const email=username+"@accounts.madrassah-almadina.invalid";
+  const {data:created,error:createError}=await admin.auth.admin.createUser({email,password,email_confirm:true,user_metadata:{full_name:fullName,username}});
+  if(createError||!created.user)return json({error:createError?.message||"Création du compte impossible."},400);
+  const {error:profileError}=await admin.from("profiles").update({full_name:fullName,username,contact_email:null,role,updated_at:new Date().toISOString()}).eq("id",created.user.id);
+  if(profileError){await admin.auth.admin.deleteUser(created.user.id);return json({error:"Compte annulé car le profil n'a pas pu être configuré : "+profileError.message},500);}
+  return json({ok:true,user_id:created.user.id,username,role,message:"Compte créé sans adresse e-mail. Identifiant : "+username+". Note le mot de passe et remets-le directement à la personne."});
+ }
+ const email=String(body.email||"").trim().toLowerCase();
+ if(!/^\S+@\S+\.\S+$/.test(email))return json({error:"Une adresse e-mail valide est nécessaire pour ce rôle."},400);
  const {data:invited,error:inviteError}=await admin.auth.admin.inviteUserByEmail(email,{data:{full_name:fullName,username},redirectTo:"https://adil357.github.io/madrassah-al-madina/"});
  if(inviteError||!invited.user)return json({error:inviteError?.message||"Invitation impossible. Vérifie la configuration e-mail Supabase."},400);
- const {error:profileError}=await admin.from("profiles").update({full_name:fullName,username:username||null,contact_email:email,role,updated_at:new Date().toISOString()}).eq("id",invited.user.id);
+ const {error:profileError}=await admin.from("profiles").update({full_name:fullName,username,contact_email:email,role,updated_at:new Date().toISOString()}).eq("id",invited.user.id);
  if(profileError){await admin.auth.admin.deleteUser(invited.user.id);return json({error:"Invitation annulée car le profil n'a pas pu être configuré : "+profileError.message},500);}
  return json({ok:true,user_id:invited.user.id,message:"Invitation envoyée à "+email+". Le compte sera activé après acceptation."});
 });
