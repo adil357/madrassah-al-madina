@@ -303,3 +303,13 @@ h1,h2,h3,.section-title,.card h3{font-family:'DM Sans',Arial,sans-serif!importan
 .quran-mode-panel .field{margin:8px 0 0}
 .quran-mode-panel button{align-self:end}
 @media(max-width:650px){.quran-mode-tabs{display:grid;grid-template-columns:1fr}.quran-mode-button{width:100%}.quran-mode-panel{grid-template-columns:1fr}}
+
+
+/* Mushaf: texte arabe continu, comme sur une page de Coran imprimé */
+.quran-mushaf-page{padding:clamp(20px,4vw,42px);border:5px double #b99a55;border-radius:8px;background:#f7f0df;box-shadow:0 12px 30px rgba(0,0,0,.2);color:#18382d}
+.quran-mushaf-arabic{margin:0;text-align:justify;text-align-last:center;direction:rtl;font-family:var(--quran-font),serif;font-size:var(--quran-font-size);line-height:2.45;color:#182f27;overflow-wrap:normal;word-break:normal}
+.quran-ayah-text{display:inline}
+.quran-ayah-marker{display:inline-block;white-space:nowrap;margin:0 .12em;color:#9a762e;font-size:.62em;font-weight:700;vertical-align:middle}
+.quran-page-translations{margin-top:28px;padding-top:18px;border-top:1px solid rgba(154,118,46,.35)}
+.quran-page-translations .quran-french-verse{padding:5px 0;border:0;color:#344b40;font-size:15px;line-height:1.75}
+@media(max-width:700px){.quran-mushaf-page{padding:16px 13px;border-width:3px}.quran-mushaf-arabic{font-size:calc(var(--quran-font-size)*.9);line-height:2.25}}
