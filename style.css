@@ -665,3 +665,7 @@ p,li,.muted,.section-sub,.notice,.list-row,.empty{font-size:calc(1em + 1px)}
 .admin-preview-bar p{margin:4px 0 0;font-size:13px;color:#526258}
 .admin-preview-bar button{flex-shrink:0}
 @media(max-width:600px){.admin-preview-bar{align-items:stretch}.admin-preview-bar button{width:100%}.admin-mode-buttons button{flex:1 1 145px}}
+
+.role-preview-description{margin:18px 0}
+.role-preview-links{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0 18px}
+.role-preview-links button{min-height:44px}
