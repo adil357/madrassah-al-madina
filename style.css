@@ -499,27 +499,44 @@ p,li,.muted,.section-sub,.notice,.list-row,.empty{font-size:calc(1em + 1px)}
   .mosque-city small,.mosque-row small{font-size:13px}
 }
 
-.messaging-layout{display:grid;grid-template-columns:minmax(230px,320px) minmax(0,1fr);gap:16px;margin-top:16px;align-items:stretch}
-.messaging-sidebar,.messaging-main{min-width:0;padding:16px}
-.message-conversation-list{display:grid;gap:8px;margin:12px 0}
-.message-conversation{display:flex;flex-direction:column;gap:4px;text-align:left;padding:11px;border:1px solid var(--border,#d8e2dc);border-radius:10px;background:var(--surface,#fff);color:inherit;cursor:pointer}
-.message-conversation.selected{border-color:var(--green,#1d6650);background:rgba(29,102,80,.08)}
-.message-conversation small,.admin-account-row small{color:var(--muted);font-size:12px}
-.messaging-main{display:flex;flex-direction:column;min-height:520px}
-.message-thread{display:flex;flex-direction:column;gap:10px;overflow:auto;min-height:340px;max-height:60vh;padding:14px 0;flex:1}
-.message-bubble{max-width:min(82%,560px);padding:11px 14px;border-radius:14px;background:var(--surface-2,#f1f5f2);overflow-wrap:anywhere}
-.message-bubble.mine{align-self:flex-end;background:rgba(29,102,80,.12)}
-.message-bubble.theirs{align-self:flex-start}
-.message-bubble p{margin:6px 0;white-space:pre-wrap}
-.message-bubble small{display:block;color:var(--muted);font-size:11px;text-align:right}
-.message-send-form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end;border-top:1px solid var(--border);padding-top:12px}
-.message-send-form textarea{resize:vertical;min-height:52px}
+/* Messagerie — palette officielle vert Madina et doré */
+.messaging-layout{display:grid;grid-template-columns:220px minmax(230px,300px) minmax(0,1fr);gap:0;margin-top:18px;align-items:stretch;background:#fff;border:1px solid #dfe9e2;border-radius:17px;overflow:hidden;box-shadow:0 8px 28px rgba(16,63,52,.07)}
+.messaging-layout>.card{border:0;border-radius:0;box-shadow:none;padding:17px;min-width:0}
+.messaging-folders{background:#f8faf8;border-right:1px solid #e2eae5}
+.messaging-folders h3,.messaging-list-panel h3{font:600 16px 'DM Sans',Arial,sans-serif;color:#103f34;margin:18px 0 12px}
+.messaging-new-button{width:100%;margin-bottom:16px;background:#103f34!important;color:#fff!important;border:1px solid #103f34!important}
+.messaging-folder{padding:13px 12px;border-bottom:1px solid #e7eee9;color:#30463d;font-size:14px}
+.messaging-folder.active{background:#e8f0eb;color:#103f34;border-left:3px solid #d8b45d;font-weight:700;border-radius:8px}
+.messaging-folders hr{border:0;border-top:1px solid #e2eae5;margin:18px 0}
+.messaging-list-panel{border-right:1px solid #e2eae5!important}
+.messaging-list-heading{display:flex;align-items:center;justify-content:space-between}
+.messaging-list-heading h3{margin:0}
+.message-conversation-list{display:grid;gap:7px;margin:14px 0}
+.message-conversation{display:flex;flex-direction:column;gap:5px;text-align:left;padding:13px 11px;border:1px solid #e2eae5;border-radius:10px;background:#fff;color:#1d302a;cursor:pointer}
+.message-conversation b{font-size:13px;color:#103f34}
+.message-conversation small,.admin-account-row small{color:#7c8983;font-size:11px}
+.message-conversation.selected{border-color:#d8b45d;background:#f5f8f5;box-shadow:inset 3px 0 #d8b45d}
+.messaging-main{display:flex;flex-direction:column;min-height:570px;background:#fff}
+.messaging-thread-toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:1px solid #e2eae5;padding-bottom:13px}
+.messaging-secure-label{font-size:11px;color:#185747;background:#edf5f0;padding:7px 10px;border-radius:20px}
+.message-thread{display:flex;flex-direction:column;gap:12px;overflow:auto;min-height:380px;max-height:62vh;padding:18px 4px;flex:1;background:linear-gradient(#fff,#fbfcfb)}
+.message-bubble{max-width:min(82%,560px);padding:12px 15px;border-radius:14px;background:#f0f4f1;border:1px solid #e2eae5;overflow-wrap:anywhere;color:#1d302a}
+.message-bubble.mine{align-self:flex-end;background:#e8f0eb;border-color:#cdded3}
+.message-bubble.theirs{align-self:flex-start;background:#fafbf9}
+.message-bubble b{color:#103f34;font-size:13px}
+.message-bubble p{margin:7px 0;white-space:pre-wrap;line-height:1.6}
+.message-bubble small{display:block;color:#7c8983;font-size:11px;text-align:right}
+.message-send-form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end;border-top:1px solid #e2eae5;padding-top:14px}
+.message-send-form textarea{resize:vertical;min-height:54px}
 #message-new-form{display:grid;gap:8px}
+#message-new-form label{font-size:13px;color:#30463d}
+#message-new-form .primary{background:#103f34}
+@media(max-width:1050px){.messaging-layout{grid-template-columns:190px minmax(220px,270px) minmax(0,1fr)}.messaging-layout>.card{padding:13px}}
+@media(max-width:760px){.messaging-layout{grid-template-columns:1fr;overflow:visible}.messaging-folders{border-right:0;border-bottom:1px solid #e2eae5}.messaging-list-panel{border-right:0!important;border-bottom:1px solid #e2eae5!important}.messaging-main{min-height:420px}.message-thread{max-height:50vh}.message-send-form{grid-template-columns:1fr}.message-send-form button{justify-self:end}.messaging-folder{display:inline-block;margin:4px;border:1px solid #e2eae5;border-radius:8px}.messaging-folders{display:block}.messaging-folders h3{margin-top:12px}}
 .admin-account-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,220px) auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--border)}
 .admin-account-row>div{display:grid;gap:3px;min-width:0}
 .admin-account-row select{min-width:0}
-@media(max-width:760px){.messaging-layout{grid-template-columns:1fr}.messaging-main{min-height:420px}.message-thread{max-height:50vh}.admin-account-row{grid-template-columns:1fr 1fr}.admin-account-row>div{grid-column:1/-1}.message-send-form{grid-template-columns:1fr}.message-send-form button{justify-self:end}}
-
+@media(max-width:760px){.admin-account-row{grid-template-columns:1fr 1fr}.admin-account-row>div{grid-column:1/-1}}
 
 /* Correctifs de débordement : cartes et caractères arabes avec harakat */
 .class1-learning,.class1-lesson,.class1-letter-grid,.class1-letter-card{min-width:0;max-width:100%}
