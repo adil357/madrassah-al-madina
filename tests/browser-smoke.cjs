@@ -93,7 +93,7 @@ const server = http.createServer((req, res) => {
     await page.locator('.app-shell').waitFor({ state: 'visible', timeout: 10000 });
     await page.getByText('Bienvenue à la Madrassah').waitFor();
     const expected = {
-      dashboard:'Tableau de bord', quran:'Coran virtuel', duas:'Douas & Kalimas', islamicAssistant:'Assistant islamique IA',
+      dashboard:'Tableau de bord', class1:'Classe 1 · Apprendre l’arabe', quran:'Coran virtuel', duas:'Douas & Kalimas', islamicAssistant:'Assistant islamique IA',
       courses:'Cours & devoirs', timetable:'Emploi du temps', attendance:'Présences & retards',
       messages:'Messagerie', documents:'Documents', enrollment:'Inscriptions',
       mosques:'Mosquées de La Réunion', qibla:'Direction de la Qibla', install:"Installer l'application", settings:'Paramètres'
@@ -102,6 +102,14 @@ const server = http.createServer((req, res) => {
       await page.locator('button[data-page="' + key + '"]').click();
       await page.waitForFunction(expectedTitle => document.getElementById('page-title')?.textContent === expectedTitle, title);
     }
+    await page.locator('button[data-page="class1"]').click();
+    await page.locator('#class1-lesson').waitFor();
+    if (!(await page.locator('.class1-letter-card').count()) || !(await page.locator('.class1-arabic').first().textContent()).includes('ا')) throw new Error('Class 1 Arabic alphabet page did not render');
+    await page.locator('#class1-page-tabs button').nth(1).click();
+    if (!(await page.locator('#class1-lesson').textContent()).includes('zabar')) throw new Error('Class 1 fatha/zabar lesson missing');
+    await page.locator('[data-class1-speak="0"]').click();
+    await page.locator('#class1-next').click();
+    if (!(await page.locator('#class1-lesson').textContent()).includes('zer')) throw new Error('Class 1 kasra/zer lesson missing');
     await page.locator('button[data-page="islamicAssistant"]').click();
     await page.locator('#islamic-chat-form').waitFor();
     await page.locator('#islamic-chat-input').fill('les cinq piliers de islam');
