@@ -94,8 +94,8 @@ const server = http.createServer((req, res) => {
     await page.locator('button[data-page="dashboard"]').click();
     await page.locator('[data-open-quran]').click();
     await page.getByText('Le Coran virtuel').waitFor();
-    await page.locator('.quran-ayah').first().waitFor({timeout:5000});
-    if (!(await page.locator('.quran-arabic-verse').first().textContent()).includes('بِسْمِ اللَّهِ')) {
+    await page.locator('.quran-mushaf-page').waitFor({timeout:5000});
+    if (!(await page.locator('.quran-mushaf-arabic').textContent()).includes('بِسْمِ اللَّهِ')) {
       throw new Error('Quran page did not render the Arabic verse');
     }
     if (errors.length) throw new Error('Browser JavaScript errors:\n' + errors.join('\n---\n'));
