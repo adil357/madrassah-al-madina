@@ -124,10 +124,28 @@ stage.innerHTML='<div class="quiz-head"><span class="pill">'+quizData[currentQui
 stage.querySelectorAll('[data-answer]').forEach(b=>b.onclick=()=>{if(answered)return;answered=true;const ok=Number(b.dataset.answer)===item[2];if(ok)score++;stage.querySelectorAll('[data-answer]').forEach(x=>{x.disabled=true;if(Number(x.dataset.answer)===item[2])x.classList.add('correct');else if(x===b)x.classList.add('wrong');});document.getElementById('quiz-feedback').textContent=(ok?'Bonne réponse ! ':'Pas tout à fait. ')+item[3];document.getElementById('quiz-next').disabled=false;});
 document.getElementById('quiz-next').onclick=()=>{if(index<quizData[currentQuiz].questions.length-1){index++;answered=false;renderQuestion();}else{const p=JSON.parse(localStorage.getItem('madinaQuizProgress')||'{}');p[currentQuiz]={best:Math.max(p[currentQuiz]?.best||0,score),last:score};localStorage.setItem('madinaQuizProgress',JSON.stringify(p));stage.innerHTML='<h3>Quiz terminé !</h3><div class="stat">'+score+' / '+quizData[currentQuiz].questions.length+'</div><button class="primary" id="again">Recommencer</button>';document.getElementById('again').onclick=()=>startQuiz(currentQuiz);}};
 }
+async function accountPage(){
+ if(window.madinaProfile?.role!=='super_admin'){page('account','Mon compte','<div class="card"><h3>Accès réservé</h3></div>');return;}
+ const profile=window.madinaProfile||{},db=window.madinaSupabase;
+ page('account','Mon compte',`<div class="card"><div class="admin-head"><div><h3>${escapeTeacher(profile.full_name||profile.username||'Administrateur')}</h3><p>Compte Super administrateur · Vue de l’organisation des classes</p></div><span class="pill">Mon compte</span></div><div class="admin-module-grid"><article class="card"><h3>Élèves et classes</h3><p>Consulte les élèves affectés à chaque classe et ajoute ou retire leurs affectations.</p><button class="primary" id="account-manage-students">Gérer les élèves</button></article><article class="card"><h3>Enseignants</h3><p>Vérifie quels professeurs sont responsables de chaque classe.</p><button class="primary" id="account-manage-teachers">Gérer les professeurs</button></article></div><section class="card"><h3>Qui est dans chaque classe ?</h3><label for="account-class-select">Choisir une classe</label><select class="field" id="account-class-select"><option value="">Chargement des classes…</option></select><div id="account-class-roster" class="admin-assignment-list"><p class="muted">Chargement des élèves et des professeurs…</p></div></section></div>`);
+ document.getElementById('account-manage-students')?.addEventListener('click',()=>adminPage('students'));
+ document.getElementById('account-manage-teachers')?.addEventListener('click',()=>adminPage('teachers'));
+ const select=document.getElementById('account-class-select'),box=document.getElementById('account-class-roster');
+ if(!db){box.textContent='Base de données indisponible.';return;}
+ const [classesResult,membersResult]=await Promise.all([db.from('classes').select('id,name,sort_order').order('sort_order'),db.from('class_memberships').select('id,class_id,membership_role,profiles(full_name,username)').order('membership_role')]);
+ if(classesResult.error||membersResult.error){box.textContent='Impossible de charger les listes. Vérifie les droits de la base de données.';return;}
+ const classes=classesResult.data||[],members=membersResult.data||[];
+ select.innerHTML=classes.map(c=>'<option value="'+escapeTeacher(c.id)+'">'+escapeTeacher(c.name)+'</option>').join('');
+ const renderRoster=()=>{const chosen=select.value,rows=members.filter(m=>m.class_id===chosen),students=rows.filter(m=>['student','eleve'].includes(m.membership_role)),teachers=rows.filter(m=>['teacher','enseignant','professeur'].includes(m.membership_role)),name=m=>escapeTeacher(m.profiles?.full_name||m.profiles?.username||'Compte sans nom');
+ box.innerHTML='<div class="admin-setting"><div><b>Professeurs ('+teachers.length+')</b><p>'+(teachers.length?teachers.map(name).join(' · '):'Aucun professeur affecté pour le moment.')+'</p></div></div><div class="admin-setting"><div><b>Élèves ('+students.length+')</b><p>'+(students.length?students.map(name).join(' · '):'Aucun élève affecté pour le moment.')+'</p></div></div>';};
+ select.addEventListener('change',renderRoster);if(classes.length)renderRoster();else box.textContent='Aucune classe enregistrée.';
+}
 const adminButton=nav.querySelector('[data-school-page="admin"]');
+const accountButton=nav.querySelector('[data-school-page="account"]');
 const spacesButton=nav.querySelector('[data-school-page="spaces"]');
 const quizButton=nav.querySelector('[data-school-page="quizzes"]');
 adminButton?.addEventListener('click',()=>adminPage());
+accountButton?.addEventListener('click',()=>accountPage());
 spacesButton?.addEventListener('click',()=>rolePage('Super administrateur'));
 quizButton?.addEventListener('click',quizPage);
 
