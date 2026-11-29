@@ -98,6 +98,18 @@ const server = http.createServer((req, res) => {
     if (!(await page.locator('.quran-mushaf-arabic').textContent()).includes('بِسْمِ اللَّهِ')) {
       throw new Error('Quran page did not render the Arabic verse');
     }
+    const sizeSlider = page.locator('#quran-font-size');
+    await sizeSlider.fill('48');
+    let mushafSize = await page.locator('.quran-mushaf-arabic').evaluate(el => getComputedStyle(el).fontSize);
+    if (mushafSize !== '48px') throw new Error('Arabic font size slider did not resize the full Mushaf text: ' + mushafSize);
+    await page.locator('[data-quran-mode="surah"]').click();
+    await page.locator('.quran-mushaf-arabic').waitFor();
+    mushafSize = await page.locator('.quran-mushaf-arabic').evaluate(el => getComputedStyle(el).fontSize);
+    if (mushafSize !== '48px') throw new Error('Arabic font size slider did not resize Surah mode: ' + mushafSize);
+    await page.locator('[data-quran-mode="verse"]').click();
+    await page.locator('.quran-arabic-verse').waitFor();
+    const verseSize = await page.locator('.quran-arabic-verse').evaluate(el => getComputedStyle(el).fontSize);
+    if (verseSize !== '48px') throw new Error('Arabic font size slider did not resize Verse mode: ' + verseSize);
     if (errors.length) throw new Error('Browser JavaScript errors:\n' + errors.join('\n---\n'));
     console.log('PASS: mocked Supabase session authenticates; dashboard visible; all 12 menu destinations open; dashboard Quran shortcut works; no uncaught browser errors.');
   } finally {
