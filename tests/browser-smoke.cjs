@@ -216,6 +216,10 @@ const server = http.createServer((req, res) => {
     await page.getByText('Invitation envoyée au professeur.').waitFor();
     await page.locator('[data-admin-go="teachers"]').click();
     await page.locator('#admin-teacher-assignments').waitFor();
+    await page.locator('#admin-assignment-form').waitFor();
+    await page.locator('[data-admin-go="students"]').click();
+    await page.locator('#admin-student-assignments').waitFor();
+    await page.locator('#admin-parent-link-form').waitFor();
     await page.locator('[data-page="messages"]').click();
     await page.locator('#madina-messaging').waitFor();
     await page.locator('#message-recipient').waitFor();
