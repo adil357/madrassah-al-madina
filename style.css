@@ -439,3 +439,9 @@ h1,h2,h3,.section-title,.card h3{font-family:'DM Sans',Arial,sans-serif!importan
 .class1-audio-settings label{min-width:0}
 .class1-audio-settings select,.class1-audio-settings input[type=range]{width:100%;min-height:40px}
 .class1-audio-actions button{min-height:42px}
+
+.class1-pronunciation-test{grid-column:1/-1;border:2px solid var(--green);background:#f0f7f2;border-radius:14px;padding:14px;margin:12px 0}
+.class1-pronunciation-test h4{margin:0 0 6px;color:var(--green)}
+.class1-pronunciation-test p{margin:0 0 12px;font-size:13px;color:var(--muted)}
+.class1-pronunciation-buttons{display:flex;gap:8px;flex-wrap:wrap}
+.class1-pronunciation-buttons button{min-width:88px;min-height:42px}
