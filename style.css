@@ -598,3 +598,59 @@ p,li,.muted,.section-sub,.notice,.list-row,.empty{font-size:calc(1em + 1px)}
 .class1-loop-label input{
   accent-color:#70d7a5!important;
 }
+
+
+/* Correctif final Classe 1 : réserver une vraie zone aux lettres et aux harakat */
+.class1-letter-card{
+  min-width:0!important;
+  overflow:hidden!important;
+  display:grid!important;
+  grid-template-rows:minmax(104px,auto) auto auto;
+  justify-items:center;
+  align-items:center;
+  gap:7px;
+  padding:10px 8px 13px!important;
+}
+.class1-letter-card .class1-arabic,
+.class1-arabic{
+  width:100%!important;
+  min-width:0!important;
+  min-height:104px!important;
+  height:104px!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  box-sizing:border-box!important;
+  padding:18px 5px 25px!important;
+  margin:0!important;
+  font-size:clamp(36px,4.2vw,44px)!important;
+  line-height:1.9!important;
+  text-align:center!important;
+  direction:rtl!important;
+  unicode-bidi:isolate!important;
+  white-space:normal!important;
+  overflow:visible!important;
+  overflow-wrap:normal!important;
+  word-break:normal!important;
+}
+.class1-letter-card .action{
+  justify-self:stretch;
+  width:100%;
+  min-width:0;
+  white-space:normal;
+}
+@media(max-width:600px){
+  .class1-letter-card{grid-template-rows:100px auto auto;padding:9px 7px 11px!important}
+  .class1-letter-card .class1-arabic,.class1-arabic{
+    min-height:100px!important;height:100px!important;
+    padding:17px 4px 24px!important;
+    font-size:40px!important;line-height:1.9!important;
+  }
+}
+@media(max-width:380px){
+  .class1-letter-card{grid-template-rows:94px auto auto}
+  .class1-letter-card .class1-arabic,.class1-arabic{
+    min-height:94px!important;height:94px!important;
+    font-size:37px!important;padding:16px 3px 22px!important;
+  }
+}
