@@ -498,3 +498,24 @@ p,li,.muted,.section-sub,.notice,.list-row,.empty{font-size:calc(1em + 1px)}
   .mosque-city,.mosque-row{font-size:15px}
   .mosque-city small,.mosque-row small{font-size:13px}
 }
+
+.messaging-layout{display:grid;grid-template-columns:minmax(230px,320px) minmax(0,1fr);gap:16px;margin-top:16px;align-items:stretch}
+.messaging-sidebar,.messaging-main{min-width:0;padding:16px}
+.message-conversation-list{display:grid;gap:8px;margin:12px 0}
+.message-conversation{display:flex;flex-direction:column;gap:4px;text-align:left;padding:11px;border:1px solid var(--border,#d8e2dc);border-radius:10px;background:var(--surface,#fff);color:inherit;cursor:pointer}
+.message-conversation.selected{border-color:var(--green,#1d6650);background:rgba(29,102,80,.08)}
+.message-conversation small,.admin-account-row small{color:var(--muted);font-size:12px}
+.messaging-main{display:flex;flex-direction:column;min-height:520px}
+.message-thread{display:flex;flex-direction:column;gap:10px;overflow:auto;min-height:340px;max-height:60vh;padding:14px 0;flex:1}
+.message-bubble{max-width:min(82%,560px);padding:11px 14px;border-radius:14px;background:var(--surface-2,#f1f5f2);overflow-wrap:anywhere}
+.message-bubble.mine{align-self:flex-end;background:rgba(29,102,80,.12)}
+.message-bubble.theirs{align-self:flex-start}
+.message-bubble p{margin:6px 0;white-space:pre-wrap}
+.message-bubble small{display:block;color:var(--muted);font-size:11px;text-align:right}
+.message-send-form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end;border-top:1px solid var(--border);padding-top:12px}
+.message-send-form textarea{resize:vertical;min-height:52px}
+#message-new-form{display:grid;gap:8px}
+.admin-account-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,220px) auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--border)}
+.admin-account-row>div{display:grid;gap:3px;min-width:0}
+.admin-account-row select{min-width:0}
+@media(max-width:760px){.messaging-layout{grid-template-columns:1fr}.messaging-main{min-height:420px}.message-thread{max-height:50vh}.admin-account-row{grid-template-columns:1fr 1fr}.admin-account-row>div{grid-column:1/-1}.message-send-form{grid-template-columns:1fr}.message-send-form button{justify-self:end}}
