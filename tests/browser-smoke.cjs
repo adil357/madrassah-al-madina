@@ -106,7 +106,7 @@ const server = http.createServer((req, res) => {
     await page.locator('#islamic-chat-form').waitFor();
     await page.locator('#islamic-chat-input').fill('les cinq piliers de islam');
     await page.locator('#islamic-chat-form button[type="submit"]').click();
-    await page.waitForFunction(() => !!document.querySelector('.islamic-chat-message.assistant p')?.textContent.trim());
+    await page.waitForFunction(() => document.querySelectorAll('.islamic-chat-message.assistant p').length >= 2);
     const islamicAnswer = await page.locator('.islamic-chat-message.assistant p').last().textContent();
     if (!islamicAnswer.includes('SHAHADA')) throw new Error('Free Islamic assistant did not return the five-pillar lesson: ' + islamicAnswer.slice(0,240));
     await page.locator('button[data-page="dashboard"]').click();
