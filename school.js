@@ -75,13 +75,13 @@ if(section==='school')panel=`<div class="admin-module-grid"><article class="card
 if(section==='content')panel=`<div class="admin-module-grid">${[['Coran','114 sourates, traductions, récitateurs et lecteur intégré'],['Douas','Catégories, arabe, translittération, traduction et audio'],['Six Kalimas','Textes, variantes, écoute et mémorisation'],['Quiz & exercices','Questions, niveaux, corrections et progression'],['Annuaire des mosquées','Régions, communes, coordonnées et fiches'],['Documents','Ressources, téléchargements et droits d’accès']].map(x=>`<article class="card"><h3>${x[0]}</h3><p>${x[1]}</p><span class="pill">À configurer</span></article>`).join('')}</div>`;
 if(section==='settings')panel=`<div class="card"><h3>Apparence & langues</h3><div class="admin-setting"><div><b>Identité visuelle</b><p>Vert profond, blanc et doré — identité Madrassah Al Madina.</p></div><span class="pill">Thème actuel</span></div><div class="admin-setting"><div><b>Langues prévues</b><p>Français par défaut, arabe avec affichage RTL, anglais et autres langues.</p></div><span class="pill">À configurer</span></div><div class="admin-setting"><div><b>Notifications</b><p>Rappels, annonces, changements de cours et alertes aux parents.</p></div><span class="pill">À connecter</span></div><div class="notice">Les modifications de paramètres seront enregistrées après raccordement des réglages à la base de données.</div></div>`;
 if(section==='maintenance')panel=`<div class="card"><h3>Mode maintenance</h3><p>Par défaut, seul le Super administrateur peut entrer lorsque le site est fermé. Tu peux autoriser d’autres profils pendant la maintenance.</p><div id="maintenance-admin-status" class="notice">Chargement de l’état du site…</div><form id="maintenance-admin-form"><label class="admin-maintenance-toggle"><input id="maintenance-enabled" type="checkbox"><span><b>Activer le mode maintenance</b><small>Les personnes non autorisées verront « Site en travaux ».</small></span></label><fieldset class="maintenance-role-picker"><legend>Qui peut accéder au site pendant la maintenance ?</legend><label><input type="checkbox" value="administration" data-maintenance-role> Administration</label><label><input type="checkbox" value="directeur" data-maintenance-role> Directeur</label><label><input type="checkbox" value="enseignant" data-maintenance-role> Enseignants</label><label><input type="checkbox" value="eleve" data-maintenance-role> Élèves</label><label><input type="checkbox" value="parent" data-maintenance-role> Parents</label><small>Le Super administrateur garde toujours l’accès et ne peut pas être retiré.</small></fieldset><label for="maintenance-message">Message affiché aux visiteurs</label><textarea id="maintenance-message" class="field" rows="3" maxlength="400">Notre site est temporairement en maintenance. Nous revenons très bientôt.</textarea><button class="primary" id="maintenance-save" type="submit">Enregistrer les réglages</button></form><p class="muted">Les autorisations sont enregistrées dans la base de données et vérifiées à chaque connexion.</p></div>`;
-if(section==='security')panel=`<div class="card"><h3>Sécurité & historique</h3><div class="admin-module-grid"><article class="card"><h3>Permissions</h3><p>Accès séparés pour les élèves, parents, enseignants, administration, direction et Super administrateur.</p></article><article class="card"><h3>Journal d’activité</h3><p>Historique des connexions, modifications de dossiers et actions sensibles.</p></article><article class="card"><h3>Protection des données</h3><p>Accès minimum nécessaire, contrôle serveur et traçabilité des données scolaires.</p></article></div><div class="notice">Ne partage jamais ton mot de passe. Les droits définitifs doivent être appliqués côté serveur, pas seulement cachés dans le navigateur.</div></div>`;
+if(section==='security')panel=`<div class="card"><div class="admin-head"><div><h3>Analyse de sécurité du site</h3><p>Inspecte les fichiers web chargés et recherche quelques signatures de code potentiellement dangereuses.</p></div><span class="pill">Analyse locale</span></div><div class="notice">Cette vérification examine les fichiers HTML, JavaScript et CSS accessibles du site. Ce n’est pas un antivirus complet : elle ne peut pas analyser les appareils des visiteurs ni garantir l’absence de virus.</div><button class="primary" type="button" id="security-scan-button">🔎 Lancer l’analyse</button><div id="security-scan-status" class="notice" role="status" aria-live="polite">Aucune analyse lancée.</div><div id="security-scan-results" class="admin-assignment-list" aria-live="polite"></div><hr><h3>Protections du compte</h3><div class="admin-module-grid"><article class="card"><h3>Permissions</h3><p>Les accès aux fonctions sensibles doivent être vérifiés côté serveur.</p></article><article class="card"><h3>Comptes</h3><p>Utilise un mot de passe unique et vérifie régulièrement les comptes inconnus.</p></article></div></div>`;
 page('admin','Super administrateur',`<div class="admin-title-row"><div><span class="admin-eyebrow">ESPACE PRIVILÉGIÉ</span><h2 class="section-title">Administration de Madrassah Al Madina</h2><p class="section-sub">Pilote la plateforme depuis un espace central.</p></div><span class="admin-crown">✦ SUPER ADMIN</span></div><section class="admin-mode-switch card"><div><b>Tester les espaces</b><p>Ouvre un aperçu de chaque espace sans modifier ton compte Super Admin.</p></div><div class="admin-mode-buttons"><button type="button" class="action" data-admin-preview="${role}">Mode ${label}</button><button type="button" class="action" data-admin-preview="${role}">Mode ${label}</button><button type="button" class="action" data-admin-preview="${role}">Mode ${label}</button><button type="button" class="action" data-admin-preview="${role}">Mode ${label}</button><button type="button" class="action" data-admin-preview="${role}">Mode ${label}</button></div></section><div class="admin-layout"><aside class="admin-menu">${sections.map(s=>`<button class="${s[0]===active[0]?'selected':''}" data-admin-go="${s[0]}"><span>${s[2]}</span>${s[1]}</button>`).join('')}</aside><section class="admin-panel"><div class="admin-panel-heading"><div><span class="admin-eyebrow">CENTRE DE CONTRÔLE</span><h3>${active[1]}</h3></div><span class="pill">Madrassah Al Madina</span></div>${panel}</section></div>`);
 content.querySelectorAll('[data-admin-go]').forEach(b=>b.addEventListener('click',()=>adminPage(b.dataset.adminGo)));
 content.querySelectorAll('[data-admin-preview]').forEach(b=>b.addEventListener('click',()=>openAdminPreview(b.dataset.adminPreview)));
 if(section==='overview')wireAdminOverview();
 if(section==='classes')wireAdminClassManager();
-if(section==='maintenance')wireAdminMaintenance();
+if(section==='maintenance')wireAdminMaintenance();\nif(section==='security')wireAdminSecurityScan();
 if(section==='accounts')wireAdminAccounts();
 if(section==='teachers')loadAdminClassAssignments('teachers');
 if(section==='students'){loadAdminClassAssignments('students');wireAdminParentLinks();}
@@ -198,6 +198,45 @@ async function wireAdminParentLinks(){
 }
 
 const adminRoleOptions=[['eleve','Élève'],['parent','Parent'],['enseignant','Enseignant'],['administration','Administration'],['directeur','Directeur']];
+async function wireAdminSecurityScan(){
+ const button=content.querySelector('#security-scan-button'),status=content.querySelector('#security-scan-status'),results=content.querySelector('#security-scan-results');
+ if(!button||!status||!results)return;
+ button.addEventListener('click',async()=>{
+  button.disabled=true;button.textContent='Analyse en cours…';status.textContent='Inspection des fichiers du site…';results.innerHTML='';
+  const findings=[],checked=[];let failed=0;
+  const add=(level,title,detail)=>findings.push({level,title,detail});
+  if(location.protocol!=='https:')add('warning','Connexion non sécurisée','Le site n’est pas ouvert en HTTPS.');
+  const htmlResponse=await fetch(location.pathname+'?security_scan='+Date.now(),{cache:'no-store'});
+  if(!htmlResponse.ok){failed++;add('warning','Page principale inaccessible','Impossible de récupérer le HTML pour inspection.');}
+  else{
+   const html=await htmlResponse.text();checked.push('index.html');
+   if(/<iframe\\b/i.test(html))add('warning','Iframe détectée','Une iframe est présente dans le HTML. Vérifie qu’elle est voulue.');
+   const doc=new DOMParser().parseFromString(html,'text/html');
+   const assets=[...doc.querySelectorAll('script[src],link[rel="stylesheet"][href]')].map(el=>el.getAttribute(el.tagName==='SCRIPT'?'src':'href')).filter(Boolean);
+   const external=[...new Set(assets.map(src=>new URL(src,location.href)).filter(url=>url.origin!==location.origin).map(url=>url.origin))];
+   external.forEach(origin=>{if(!['https://cdn.jsdelivr.net'].includes(origin))add('warning','Ressource externe à vérifier',origin);});
+   for(const asset of assets){
+    const url=new URL(asset,location.href);if(url.origin!==location.origin)continue;
+    try{
+     const response=await fetch(url.href,{cache:'no-store'});if(!response.ok){failed++;add('warning','Fichier non inspecté',url.pathname+' (HTTP '+response.status+')');continue;}
+     const source=await response.text();checked.push(url.pathname);
+     const signatures=[
+      [/\\beval\\s*\\(/i,'Appel à eval()','Peut exécuter du code dynamique.'],
+      [/\\bnew\\s+Function\\s*\\(/i,'Constructeur Function()','Peut exécuter du code dynamique.'],
+      [/document\\s*\\.\\s*write\\s*\\(/i,'document.write()','Peut injecter du contenu dans la page.'],
+      [/<iframe\\b/i,'Balise iframe','Vérifie que cette intégration est attendue.']
+     ];
+     for(const [pattern,title,detail] of signatures)if(pattern.test(source))add('warning',title,url.pathname+' — '+detail);
+    }catch(error){failed++;add('warning','Fichier non inspecté',url.pathname+' — '+String(error.message||error));}
+   }
+  }
+  const unique=[...new Map(findings.map(f=>[f.title+'|'+f.detail,f])).values()];
+  if(!unique.length)add('ok','Aucune signature suspecte détectée','Aucun des motifs simples recherchés n’a été trouvé dans les fichiers inspectés.');
+  results.innerHTML='<div class="admin-setting"><div><b>'+checked.length+' fichier(s) inspecté(s)</b><p>'+failed+' échec(s) de lecture</p></div><span class="pill">'+(unique.some(x=>x.level==='warning')?'À vérifier':'Terminé')+'</span></div>'+unique.map(f=>'<div class="admin-setting"><div><b>'+ (f.level==='ok'?'✓ ':'⚠ ')+escapeTeacher(f.title)+'</b><p>'+escapeTeacher(f.detail)+'</p></div></div>').join('');
+  status.textContent=unique.some(f=>f.level==='warning')?'Analyse terminée : certains éléments demandent une vérification manuelle.':'Analyse terminée : aucun signal suspect simple détecté.';
+  button.disabled=false;button.textContent='↻ Relancer l’analyse';
+ });
+}
 async function wireAdminOverview(){
  const db=window.madinaSupabase;if(!db)return;
  const [classes,profiles]=await Promise.all([db.from('classes').select('id'),db.from('profiles').select('id')]);
