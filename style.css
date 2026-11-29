@@ -419,3 +419,10 @@ h1,h2,h3,.section-title,.card h3{font-family:'DM Sans',Arial,sans-serif!importan
 .class1-letter-card .action{font-size:12px;padding:8px 11px}
 .class1-navigation{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media(max-width:600px){.class1-lesson{padding:14px}.class1-letter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.class1-audio-settings{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;align-items:end;padding:15px;background:#f4f8f5}
+.class1-audio-settings label{display:grid;gap:6px;font-size:13px;font-weight:650;color:var(--text)}
+.class1-audio-settings .field{margin:0;min-width:0}
+.class1-audio-actions{display:flex;gap:8px;flex-wrap:wrap;grid-column:1/-1}
+.class1-loop-label{display:flex!important;align-items:center;gap:8px;min-height:42px}
+.class1-loop-label input{width:18px;height:18px;accent-color:var(--green)}
