@@ -229,5 +229,5 @@ document.getElementById('madina-search').addEventListener('input',renderTown);
 document.getElementById('madina-unknown-town')?.addEventListener('click',()=>showTown('Commune inconnue'));
 }
 const content=document.getElementById('page-content');
-if(content)new MutationObserver(()=>{const title=document.getElementById('page-title')?.textContent;if(title==='Coran'&&!content.dataset.liveQuran){content.dataset.liveQuran='1';quran();}else if(title!=='Coran')delete content.dataset.liveQuran;if(title==='Mosquées de La Réunion'&&!content.dataset.liveMap){content.dataset.liveMap='1';mosques();}else if(title!=='Mosquées de La Réunion')delete content.dataset.liveMap;}).observe(content,{childList:true});
+if(content)new MutationObserver(()=>{const title=document.getElementById('page-title')?.textContent;if(title==='Mosquées de La Réunion'&&!content.dataset.liveMap){content.dataset.liveMap='1';mosques();}else if(title!=='Mosquées de La Réunion')delete content.dataset.liveMap;}).observe(content,{childList:true});
 })();
