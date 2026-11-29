@@ -519,3 +519,53 @@ p,li,.muted,.section-sub,.notice,.list-row,.empty{font-size:calc(1em + 1px)}
 .admin-account-row>div{display:grid;gap:3px;min-width:0}
 .admin-account-row select{min-width:0}
 @media(max-width:760px){.messaging-layout{grid-template-columns:1fr}.messaging-main{min-height:420px}.message-thread{max-height:50vh}.admin-account-row{grid-template-columns:1fr 1fr}.admin-account-row>div{grid-column:1/-1}.message-send-form{grid-template-columns:1fr}.message-send-form button{justify-self:end}}
+
+
+/* Correctifs de débordement : cartes et caractères arabes avec harakat */
+.class1-learning,.class1-lesson,.class1-letter-grid,.class1-letter-card{min-width:0;max-width:100%}
+.class1-letter-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,132px),1fr))}
+.class1-letter-card{
+  min-width:0;
+  overflow:visible;
+  padding:14px 10px 16px;
+  align-content:start;
+}
+.class1-arabic{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  direction:rtl;
+  unicode-bidi:isolate;
+  width:100%;
+  min-width:0;
+  min-height:0;
+  height:auto;
+  padding:.28em .12em .42em;
+  margin:0;
+  font-size:clamp(40px,5vw,48px);
+  line-height:2.05;
+  white-space:normal;
+  overflow:visible;
+  overflow-wrap:normal;
+  word-break:normal;
+  text-align:center;
+}
+.class1-letter-card>*{max-width:100%;min-width:0}
+.class1-letter-card .action{white-space:normal;max-width:100%}
+.class1-pronunciation-test,.class1-audio-settings,.class1-audio-actions{min-width:0;max-width:100%}
+.class1-audio-settings{grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr))}
+.class1-audio-settings select,.class1-audio-settings input,.class1-audio-settings button{max-width:100%;min-width:0}
+.class1-lesson p,.class1-lesson h3{overflow-wrap:anywhere}
+@media(max-width:600px){
+ .class1-letter-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .class1-letter-card{padding:12px 8px 14px;gap:7px}
+ .class1-arabic{font-size:44px;line-height:2.1;padding:.32em .1em .48em}
+ .class1-pronunciation-test{padding:12px}
+ .class1-pronunciation-buttons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .class1-pronunciation-buttons button{min-width:0;padding:10px 6px}
+ .class1-audio-settings{grid-template-columns:repeat(2,minmax(0,1fr));padding:12px}
+}
+@media(max-width:380px){
+ .class1-arabic{font-size:40px}
+ .class1-letter-card .action{font-size:13px;padding:8px 7px}
+}
