@@ -163,7 +163,7 @@
       if (spacesNav) spacesNav.hidden = false;
       const chip = document.querySelector('.user-chip');
       document.querySelector('[data-page="dashboard"]')?.click();
-      if (chip) { chip.replaceChildren(); const mark = document.createElement('span'); mark.textContent = '☼'; const initial = document.createElement('b'); initial.textContent = (profile.full_name || 'A').charAt(0).toUpperCase(); chip.append(mark, initial); }
+      if (chip) { const initial = chip.querySelector('b'); if (initial) initial.textContent = (profile.full_name || 'A').charAt(0).toUpperCase(); }
       const title = document.querySelector('.welcome .muted');
       if (title) title.textContent = 'Bienvenue, ' + (profile.full_name || profile.username || 'membre') + ' — ' + (profile.role || 'membre').replaceAll('_',' ') + '.';
     } catch (error) {
