@@ -39,9 +39,11 @@ Deno.serve(async(req:Request)=>{
  }
  const email=String(body.email||"").trim().toLowerCase();
  if(!/^\S+@\S+\.\S+$/.test(email))return json({error:"Une adresse e-mail valide est nécessaire pour ce rôle."},400);
- const {data:invited,error:inviteError}=await admin.auth.admin.inviteUserByEmail(email,{data:{full_name:fullName,username},redirectTo:"https://adil357.github.io/madrassah-al-madina/"});
- if(inviteError||!invited.user)return json({error:inviteError?.message||"Invitation impossible. Vérifie la configuration e-mail Supabase."},400);
- const {error:profileError}=await admin.from("profiles").update({full_name:fullName,username,contact_email:email,role,updated_at:new Date().toISOString()}).eq("id",invited.user.id);
- if(profileError){await admin.auth.admin.deleteUser(invited.user.id);return json({error:"Invitation annulée car le profil n'a pas pu être configuré : "+profileError.message},500);}
- return json({ok:true,user_id:invited.user.id,message:"Invitation envoyée à "+email+". Le compte sera activé après acceptation."});
+ const password=String(body.password||"");
+ if(password.length<8||password.length>200)return json({error:"Le mot de passe doit contenir au moins 8 caractères."},400);
+ const {data:created,error:createError}=await admin.auth.admin.createUser({email,password,email_confirm:true,user_metadata:{full_name:fullName,username}});
+ if(createError||!created.user)return json({error:createError?.message||"Création du compte impossible."},400);
+ const {error:profileError}=await admin.from("profiles").update({full_name:fullName,username,contact_email:email,role,updated_at:new Date().toISOString()}).eq("id",created.user.id);
+ if(profileError){await admin.auth.admin.deleteUser(created.user.id);return json({error:"Compte annulé car le profil n'a pas pu être configuré : "+profileError.message},500);}
+ return json({ok:true,user_id:created.user.id,username,role,message:"Compte créé et activé directement pour "+email+". Identifiant : "+username+". Remets le mot de passe de façon sécurisée."});
 });
