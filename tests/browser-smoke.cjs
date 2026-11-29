@@ -210,6 +210,15 @@ const server = http.createServer((req, res) => {
     await page.getByText(/Accès autorisé/).waitFor();
     await page.locator('[data-admin-go="accounts"]').click();
     await page.locator('#admin-invite-form').waitFor();
+    await page.locator('#admin-invite-form [name="role"]').selectOption('eleve');
+    if (!(await page.locator('#admin-account-password-wrap').isVisible())) throw new Error('Student account password field should be visible');
+    if (await page.locator('#admin-account-email-wrap').isVisible()) throw new Error('Student account email field should be hidden');
+    if (!(await page.locator('#admin-invite-form [name="password"]').isRequired())) throw new Error('Student password should be required');
+    await page.locator('#admin-invite-form [name="role"]').selectOption('parent');
+    if (!(await page.locator('#admin-account-password-wrap').isVisible())) throw new Error('Parent account password field should be visible');
+    await page.locator('#admin-invite-form [name="role"]').selectOption('enseignant');
+    if (!(await page.locator('#admin-account-email-wrap').isVisible())) throw new Error('Teacher email field should be visible');
+    if (await page.locator('#admin-account-password-wrap').isVisible()) throw new Error('Teacher password field should be hidden');
     await page.locator('#admin-invite-form [name="full_name"]').fill('Professeur Test');
     await page.locator('#admin-invite-form [name="email"]').fill('prof@test.fr');
     await page.locator('#admin-invite-form [name="role"]').selectOption('enseignant');
