@@ -121,11 +121,12 @@ const server = http.createServer((req, res) => {
     await page.locator('#class1-page-tabs button').nth(4).click();
     const tanwinText = await page.locator('#class1-lesson').textContent();
     if (!tanwinText.includes('Bin') || !tanwinText.includes('Tin') || !tanwinText.includes('Min')) throw new Error('Class 1 bin/tin/min pronunciation lesson missing');
-    if (!(await page.locator('#class1-lesson').textContent()).includes('بِنْ')) throw new Error('Class 1 explicit bin pronunciation missing');
+    if (!(await page.locator('#class1-lesson').textContent()).includes('بٍ')) throw new Error('Class 1 kasratan spelling for bin missing');
+    if (!(await page.locator('#class1-play-all').isVisible()) || !(await page.locator('#class1-speed').isVisible()) || !(await page.locator('#class1-loop').isVisible())) throw new Error('Class 1 audio controls are not visible');
     await page.locator('#class1-speed').selectOption('0.5');
     await page.locator('#class1-repeat').selectOption('3');
     await page.locator('[data-class1-speak="1"]').click();
-    await page.waitForFunction(() => window.lastClass1Utterance === 'بِنْ');
+    await page.waitForFunction(() => window.lastClass1Utterance === 'bine');
     if (await page.locator('#class1-speed').inputValue() !== '0.5' || await page.locator('#class1-repeat').inputValue() !== '3') throw new Error('Class 1 audio speed/repeat controls failed');
     await page.locator('#class1-stop').click();
     await page.locator('button[data-page="islamicAssistant"]').click();
