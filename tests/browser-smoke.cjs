@@ -96,9 +96,10 @@ const server = http.createServer((req, res) => {
       window.lastClass1Utterance = null;
       window.class1SpeechLog = [];
       window.class1ActiveSpeech = 0;
+      window.class1SpeechVersion = 0;
       window.class1MaxConcurrentSpeech = 0;
       Object.defineProperty(window, 'SpeechSynthesisUtterance', { configurable:true, value:class { constructor(text){ this.text=text; window.lastClass1Utterance=text; } } });
-      Object.defineProperty(window, 'speechSynthesis', { configurable:true, value:{ speak(utterance){ window.class1SpeechLog.push(utterance.text); window.class1ActiveSpeech++; window.class1MaxConcurrentSpeech=Math.max(window.class1MaxConcurrentSpeech,window.class1ActiveSpeech); setTimeout(() => { utterance.onend && utterance.onend(); window.class1ActiveSpeech=Math.max(0,window.class1ActiveSpeech-1); }, 0); }, cancel(){}, get speaking(){return false;} } });
+      Object.defineProperty(window, 'speechSynthesis', { configurable:true, value:{ speak(utterance){ window.class1SpeechLog.push(utterance.text); const version=window.class1SpeechVersion; window.class1ActiveSpeech++; window.class1MaxConcurrentSpeech=Math.max(window.class1MaxConcurrentSpeech,window.class1ActiveSpeech); setTimeout(() => { if(version!==window.class1SpeechVersion)return; utterance.onend && utterance.onend(); window.class1ActiveSpeech=Math.max(0,window.class1ActiveSpeech-1); }, 0); }, cancel(){window.class1SpeechVersion++;window.class1ActiveSpeech=0;}, get speaking(){return false;} } });
     });
     
     await page.locator('.app-shell').waitFor({ state: 'visible', timeout: 10000 });
