@@ -36,6 +36,7 @@ const server = http.createServer((req, res) => {
           onAuthStateChange: () => ({ data:{ subscription:{ unsubscribe(){} } } }),
           signOut: async () => ({ error:null })
         },
+        channel: () => ({ on(){ return this; }, subscribe(){ return this; } }), removeChannel: async () => {},
         functions: { invoke: async (name) => name==='admin-invite-user' ? ({ data:{message:'Invitation envoyée au professeur.'}, error:null }) : name==='islamic-assistant' ? ({ data:{ output:'Les ablutions comprennent des étapes précises. Pour le détail, consulte les sources ci-dessous.', sources:[{title:'Coran',url:'https://quran.com/'}] }, error:null }) : ({ data:{ output:'Titre : Le Tajwid\\nObjectif : lire correctement.\\nActivité : écouter et répéter.' }, error:null }) },
         from: (table) => {
           const filters = {};
