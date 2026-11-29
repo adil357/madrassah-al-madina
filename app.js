@@ -24,7 +24,8 @@ quran:{title:"Coran virtuel",html:`<h2 class="section-title">Le Coran virtuel</h
 <p id="quran-reader-status" class="notice" role="status" hidden></p><div id="quran-verses" class="quran-verses" aria-live="polite"></div>
 <div class="quran-reader-pagination"><button id="quran-prev" class="action" type="button" disabled>← Précédent</button><button id="quran-next" class="primary" type="button" disabled>Suivant →</button></div>
 <section class="quran-settings-bottom"><h3>🎧 Lecture et réglages du Coran</h3><p class="muted">Retrouve ici les commandes de récitation, la vitesse, la traduction et l’affichage du texte.</p><div class="quran-audio-controls" aria-label="Commandes de récitation">
- <button id="quran-play-audio" class="primary" type="button">▶ Écouter</button>
+ <button id="quran-play-audio" class="primary" type="button">▶ Écouter tout</button>
+ <button id="quran-play-selection" class="action" type="button">▶ Lire la sélection</button>
  <button id="quran-stop-audio" class="action" type="button">■ Arrêter</button>
  <label>Répéter <select id="quran-repeat-count" class="field"><option value="1">1 fois</option><option value="2">2 fois</option><option value="3">3 fois</option><option value="4">4 fois</option><option value="5">5 fois</option></select></label>
  <label>Vitesse <select id="quran-audio-speed" class="field"><option value="0.5">0,5×</option><option value="0.75">0,75×</option><option value="1" selected>1×</option><option value="1.25">1,25×</option><option value="1.5">1,5×</option></select></label>
@@ -418,7 +419,7 @@ function wireQuran(){
  const $=id=>document.getElementById(id);
  const title=$('quran-surah-title'),meta=$('quran-surah-meta'),status=$('quran-reader-status'),verses=$('quran-verses');
  const font=$('quran-font-choice'),size=$('quran-font-size'),translation=$('quran-show-translation');
- const audio=$('quran-audio'),playAudio=$('quran-play-audio'),stopAudio=$('quran-stop-audio'),repeatCount=$('quran-repeat-count'),speedChoice=$('quran-audio-speed'),loopAudio=$('quran-loop-audio');
+ const audio=$('quran-audio'),playAudio=$('quran-play-audio'),playSelection=$('quran-play-selection'),stopAudio=$('quran-stop-audio'),repeatCount=$('quran-repeat-count'),speedChoice=$('quran-audio-speed'),loopAudio=$('quran-loop-audio');
  const surahSelect=$('quran-surah-select'),verseSurah=$('quran-verse-surah'),verseNumber=$('quran-verse-number');
  const pageNumber=$('quran-page-number'),locationLabel=$('quran-location-label');
  const prev=$('quran-prev'),next=$('quran-next');
@@ -432,7 +433,7 @@ function wireQuran(){
  async function api(path){const res=await fetch('https://api.alquran.cloud/v1/'+path);if(!res.ok)throw new Error('HTTP '+res.status);const json=await res.json();if(json.code!==200)throw new Error('Source response invalid');return json.data;}
  async function getSurah(n){if(cache.has('s'+n))return cache.get('s'+n);const data=await api('surah/'+n+'/editions/quran-uthmani,fr.hamidullah');const ar=data.find(x=>x.edition?.identifier==='quran-uthmani'),fr=data.find(x=>x.edition?.identifier==='fr.hamidullah');if(!ar?.ayahs||!fr?.ayahs)throw new Error('Éditions indisponibles');const out={ar,fr};cache.set('s'+n,out);return out;}
  function fillSurahSelect(select){select.replaceChildren();surahs.forEach(s=>{const o=document.createElement('option');o.value=s.number;o.textContent=s.number+'. '+s.englishName+' — '+s.name;select.appendChild(o);});}
- function render(items,continuous=false){verses.replaceChildren();currentItems=items;if(continuous){const page=document.createElement('article');page.className='quran-mushaf-page';const arabic=document.createElement('p');arabic.className='quran-mushaf-arabic';arabic.dir='rtl';arabic.lang='ar';items.forEach((item,index)=>{const word=document.createElement('span');word.className='quran-ayah-text';word.textContent=item.ar;arabic.appendChild(word);const marker=document.createElement('span');marker.className='quran-ayah-marker';marker.setAttribute('aria-label','Verset '+(index+1));marker.textContent='۝'+String(index+1).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[Number(d)]);arabic.appendChild(marker);arabic.appendChild(document.createTextNode(' '));});page.appendChild(arabic);const translations=document.createElement('div');translations.className='quran-page-translations';items.forEach((item,index)=>{const line=document.createElement('p');line.className='quran-french-verse';line.lang='fr';const number=document.createElement('b');number.textContent=(index+1)+'. ';line.append(number,document.createTextNode(item.fr||'Traduction indisponible.'));translations.appendChild(line);});page.appendChild(translations);verses.appendChild(page);return;}items.forEach(item=>{const card=document.createElement('article');card.className='quran-ayah';const label=document.createElement('div');label.className='quran-ayah-label';label.textContent=item.label;const ar=document.createElement('p');ar.className='quran-arabic-verse';ar.dir='rtl';ar.lang='ar';ar.textContent=item.ar;const fr=document.createElement('p');fr.className='quran-french-verse';fr.lang='fr';fr.textContent=item.fr||'Traduction indisponible.';card.append(label,ar,fr);verses.appendChild(card);});}
+ function render(items,continuous=false){verses.replaceChildren();currentItems=items;if(continuous){const page=document.createElement('article');page.className='quran-mushaf-page';const arabic=document.createElement('p');arabic.className='quran-mushaf-arabic';arabic.dir='rtl';arabic.lang='ar';items.forEach((item,index)=>{const word=document.createElement('span');word.className='quran-ayah-text';word.dataset.ayahNumber=String(item.number||'');word.textContent=item.ar;arabic.appendChild(word);const marker=document.createElement('span');marker.className='quran-ayah-marker';marker.setAttribute('aria-label','Verset '+(index+1));marker.textContent='۝'+String(index+1).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[Number(d)]);arabic.appendChild(marker);arabic.appendChild(document.createTextNode(' '));});page.appendChild(arabic);const translations=document.createElement('div');translations.className='quran-page-translations';items.forEach((item,index)=>{const line=document.createElement('p');line.className='quran-french-verse';line.lang='fr';const number=document.createElement('b');number.textContent=(index+1)+'. ';line.append(number,document.createTextNode(item.fr||'Traduction indisponible.'));translations.appendChild(line);});page.appendChild(translations);verses.appendChild(page);return;}items.forEach(item=>{const card=document.createElement('article');card.className='quran-ayah';card.dataset.ayahNumber=String(item.number||'');const label=document.createElement('div');label.className='quran-ayah-label';label.textContent=item.label;const ar=document.createElement('p');ar.className='quran-arabic-verse';ar.dataset.ayahNumber=String(item.number||'');ar.dir='rtl';ar.lang='ar';ar.textContent=item.ar;const fr=document.createElement('p');fr.className='quran-french-verse';fr.lang='fr';fr.textContent=item.fr||'Traduction indisponible.';card.append(label,ar,fr);verses.appendChild(card);});}
  function loading(message){status.hidden=false;status.textContent=message;}
  function done(){status.hidden=true;}
  function showError(err){console.error('[Madrassah] Quran error',err);loading('Impossible de charger ce contenu. Vérifie ta connexion puis réessaie.');}
@@ -447,14 +448,23 @@ function wireQuran(){
  prev.addEventListener('click',()=>{if(mode==='surah')openSurah(currentSurah-1);else if(mode==='verse'){verseNumber.value=Math.max(1,currentVerse-1);openVerse();}else openPage(currentPage-1);});
  next.addEventListener('click',()=>{if(mode==='surah')openSurah(currentSurah+1);else if(mode==='verse'){verseNumber.value=Number(currentVerse)+1;openVerse();}else openPage(currentPage+1);});
  let audioStopRequested=false;
- async function playPassage(){
-  if(!currentItems.length){loading('Choisis d’abord une page ou une sourate.');return;}
-  audioStopRequested=false;playAudio.disabled=true;playAudio.textContent='⏳ Chargement…';
+ function selectedAyahs(){
+  const selection=window.getSelection();
+  if(!selection||selection.isCollapsed||!selection.rangeCount)return [];
+  const range=selection.getRangeAt(0),numbers=new Set();
+  verses.querySelectorAll('[data-ayah-number]').forEach(node=>{
+   try{if(range.intersectsNode(node)){const n=Number(node.dataset.ayahNumber);if(n)numbers.add(n);}}catch(_){}
+  });
+  return currentItems.filter(item=>numbers.has(Number(item.number)));
+ }
+ async function playPassage(items=currentItems,button=playAudio){
+  if(!items.length){loading(button===playSelection?'Sélectionne d’abord un ou plusieurs versets arabes avec la souris.':'Choisis d’abord une page ou une sourate.');return;}
+  audioStopRequested=false;playAudio.disabled=true;playSelection.disabled=true;button.textContent='⏳ Chargement…';
   const repetitions=Number(repeatCount.value)||1, speed=Number(speedChoice.value)||1;
   try{
    do{
     for(let rep=0;rep<repetitions;rep++){
-     for(const item of currentItems){
+     for(const item of items){
       if(audioStopRequested)return;
       if(!item.number)continue;
       const data=await api('ayah/'+item.number+'/ar.alafasy');
@@ -465,9 +475,10 @@ function wireQuran(){
     }
    }while(loopAudio.checked&&!audioStopRequested);
   }catch(e){console.error('[Madrassah] Quran audio',e);loading('La récitation audio est momentanément indisponible.');}
-  finally{playAudio.disabled=false;playAudio.textContent='▶ Écouter';}
+  finally{playAudio.disabled=false;playSelection.disabled=false;playAudio.textContent='▶ Écouter tout';playSelection.textContent='▶ Lire la sélection';}
  }
- playAudio.addEventListener('click',playPassage);
+ playAudio.addEventListener('click',()=>playPassage(currentItems,playAudio));
+ playSelection.addEventListener('click',()=>{const items=selectedAyahs();if(items.length)playPassage(items,playSelection);else loading('Surligne un ou plusieurs versets en arabe avec ta souris, puis clique sur « Lire la sélection ».');});
  stopAudio.addEventListener('click',()=>{audioStopRequested=true;audio.pause();audio.currentTime=0;playAudio.disabled=false;playAudio.textContent='▶ Écouter';});
  speedChoice.addEventListener('change',()=>{audio.playbackRate=Number(speedChoice.value);});
  applyPreferences();
