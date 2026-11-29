@@ -128,6 +128,8 @@ const server = http.createServer((req, res) => {
     if (!tanwinText.includes('Bin') || !tanwinText.includes('Tin') || !tanwinText.includes('Min')) throw new Error('Class 1 bin/tin/min pronunciation lesson missing');
     if (!(await page.locator('#class1-lesson').textContent()).includes('بٍ')) throw new Error('Class 1 kasratan spelling for bin missing');
     if (!(await page.locator('#class1-play-all').isVisible()) || !(await page.locator('#class1-speed').isVisible()) || !(await page.locator('#class1-loop').isVisible())) throw new Error('Class 1 audio controls are not visible');
+    if (!(await page.locator('label').filter({hasText:'Volume (son plus fort ou moins fort)'}).locator('#class1-volume').count())) throw new Error('Class 1 volume slider meaning is missing');
+    if (!(await page.locator('#class1-loop').isVisible()) || !(await page.locator('#class1-loop').evaluate(el => el.closest('label')?.textContent.includes('Lecture en boucle')))) throw new Error('Class 1 loop mode label is missing');
     await page.locator('#class1-speed').selectOption('0.5');
     await page.locator('#class1-repeat').selectOption('3');
     await page.locator('[data-class1-speak="1"]').click();
