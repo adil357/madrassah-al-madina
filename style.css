@@ -278,7 +278,7 @@ h1,h2,h3,.section-title,.card h3{font-family:'DM Sans',Arial,sans-serif!importan
 .teacher-form-card{padding:20px;border:1px solid rgba(211,181,108,.22);border-radius:16px;background:rgba(16,43,35,.78)}
 .teacher-form-card h3{margin-top:0}
 .teacher-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.teacher-form-grid label{display:flex;flex-direction:column;gap:7px;font-size:13px;font-weight:650}
+.teacher-form-grid label{display:flex;flex-direction:column;gap:7px;font-size:13px;font-weight:650}.teacher-form-grid [hidden]{display:none!important}
 .teacher-form-grid .teacher-full{grid-column:1/-1}
 .teacher-checkbox{flex-direction:row!important;align-items:center;gap:9px!important;align-self:end;padding:12px 0}
 .teacher-checkbox input{accent-color:#d3b56c}
