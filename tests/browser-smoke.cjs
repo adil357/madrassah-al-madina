@@ -96,7 +96,7 @@ const server = http.createServer((req, res) => {
       dashboard:'Tableau de bord', quran:'Coran virtuel', duas:'Douas & Kalimas', islamicAssistant:'Assistant islamique IA',
       courses:'Cours & devoirs', timetable:'Emploi du temps', attendance:'Présences & retards',
       messages:'Messagerie', documents:'Documents', enrollment:'Inscriptions',
-      mosques:'Mosquées de La Réunion', qibla:'Direction de la Qibla', install:'Installer l’application', settings:'Paramètres'
+      mosques:'Mosquées de La Réunion', qibla:'Direction de la Qibla', install:"Installer l'application", settings:'Paramètres'
     };
     for (const [key, title] of Object.entries(expected)) {
       await page.locator('button[data-page="' + key + '"]').click();
