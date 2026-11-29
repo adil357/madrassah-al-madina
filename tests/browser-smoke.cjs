@@ -55,14 +55,23 @@ const server = http.createServer((req, res) => {
   }));
   await page.route('https://api.alquran.cloud/**', route => {
     const url = new URL(route.request().url());
+    const parts = url.pathname.split('/').filter(Boolean);
     let data;
     if (url.pathname.endsWith('/surah')) {
       data = Array.from({length:114}, (_,i)=>({number:i+1,englishName:'Surah '+(i+1),name:'سورة',numberOfAyahs:7,revelationType:'Meccan'}));
+    } else if (parts[1] === 'page') {
+      const edition = parts[3];
+      data = { number:Number(parts[2]), ayahs:[{
+        number:1, numberInSurah:1, text:edition==='quran-uthmani'?'بِسْمِ اللَّهِ':'Au nom d’Allah',
+        surah:{number:1,englishName:'Surah 1'}
+      }]};
     } else {
-      data = [
-        {edition:{identifier:'quran-uthmani'},ayahs:[{numberInSurah:1,text:'بِسْمِ اللَّهِ',surah:{number:1}}]},
-        {edition:{identifier:'fr.hamidullah'},ayahs:[{numberInSurah:1,text:'Au nom d’Allah',surah:{number:1}}]}
-      ];
+      const edition = parts[4] || parts[3];
+      data = [{
+        edition:{identifier:'quran-uthmani'},ayahs:[{numberInSurah:1,text:'بِسْمِ اللَّهِ',surah:{number:1}}]
+      },{
+        edition:{identifier:'fr.hamidullah'},ayahs:[{numberInSurah:1,text:'Au nom d’Allah',surah:{number:1}}]
+      }];
     }
     return route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({code:200,data})});
   });
@@ -84,6 +93,10 @@ const server = http.createServer((req, res) => {
     await page.locator('button[data-page="dashboard"]').click();
     await page.locator('[data-open-quran]').click();
     await page.getByText('Le Coran virtuel').waitFor();
+    await page.locator('.quran-ayah').first().waitFor({timeout:5000});
+    if (!(await page.locator('.quran-arabic-verse').first().textContent()).includes('بِسْمِ اللَّهِ')) {
+      throw new Error('Quran page did not render the Arabic verse');
+    }
     if (errors.length) throw new Error('Browser JavaScript errors:\n' + errors.join('\n---\n'));
     console.log('PASS: mocked Supabase session authenticates; dashboard visible; all 12 menu destinations open; dashboard Quran shortcut works; no uncaught browser errors.');
   } finally {
