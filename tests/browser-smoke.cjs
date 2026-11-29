@@ -213,7 +213,7 @@ const server = http.createServer((req, res) => {
     await page.locator('#admin-invite-form [name="role"]').selectOption('eleve');
     if (!(await page.locator('#admin-account-password-wrap').isVisible())) throw new Error('Student account password field should be visible');
     if (await page.locator('#admin-account-email-wrap').isVisible()) throw new Error('Student account email field should be hidden');
-    if (!(await page.locator('#admin-invite-form [name="password"]').isRequired())) throw new Error('Student password should be required');
+    if (!(await page.locator('#admin-invite-form [name="password"]').evaluate(el => el.required))) throw new Error('Student password should be required');
     await page.locator('#admin-invite-form [name="role"]').selectOption('parent');
     if (!(await page.locator('#admin-account-password-wrap').isVisible())) throw new Error('Parent account password field should be visible');
     await page.locator('#admin-invite-form [name="role"]').selectOption('enseignant');
