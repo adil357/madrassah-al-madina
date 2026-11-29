@@ -14,7 +14,7 @@ const server = http.createServer((req, res) => {
     if (path.basename(file) === 'index.html') {
       data = Buffer.from(data.toString('utf8')
         .replace(/<script src="https:\/\/cdn\.jsdelivr\.net\/npm\/@supabase\/supabase-js[^"]*"><\/script>/g, '')
-        .replace(/<script src="auth\.js[^"]*"><\/script>/g, ''));
+        );
     }
     res.writeHead(200, { 'content-type': mime[path.extname(file)] || 'application/octet-stream', 'cache-control': 'no-store' });
     res.end(data);
@@ -27,6 +27,20 @@ const server = http.createServer((req, res) => {
   const page = await browser.newPage();
   const errors = [];
   page.on('pageerror', error => errors.push(error.stack || error.message));
+  await page.route('**/supabase-js*', route => route.fulfill({
+    status: 200, contentType: 'text/javascript',
+    body: `window.supabase = { createClient: () => {
+      const profile = { username:'test-eleve', full_name:'Test Élève', role:'eleve' };
+      return {
+        auth: {
+          getSession: async () => ({ data:{ session:{ user:{ id:'test-user' } } }, error:null }),
+          onAuthStateChange: () => ({ data:{ subscription:{ unsubscribe(){} } } }),
+          signOut: async () => ({ error:null })
+        },
+        from: () => ({ select(){ return this; }, eq(){ return this; }, single: async () => ({ data:profile, error:null }) })
+      };
+    } };`
+  }));
   await page.route('https://api.aladhan.com/**', route => route.fulfill({
     status: 200, contentType: 'application/json',
     body: JSON.stringify({ code: 200, data: { timings: { Fajr:'04:30', Dhuhr:'12:00', Asr:'15:15', Maghrib:'18:20', Isha:'19:30', Sunrise:'05:45', SolarNoon:'12:00', Sunset:'18:20' } } })
@@ -47,8 +61,7 @@ const server = http.createServer((req, res) => {
 
   try {
     await page.goto('http://127.0.0.1:4173/', { waitUntil: 'domcontentloaded' });
-    await page.evaluate(() => { document.documentElement.dataset.auth = 'app'; });
-    await page.locator('.app-shell').waitFor({ state: 'visible' });
+    await page.locator('.app-shell').waitFor({ state: 'visible', timeout: 10000 });
     await page.getByText('Bienvenue à la Madrassah').waitFor();
     const expected = {
       dashboard:'Tableau de bord', quran:'Coran virtuel', duas:'Douas & Kalimas',
@@ -64,7 +77,7 @@ const server = http.createServer((req, res) => {
     await page.locator('[data-open-quran]').click();
     await page.getByText('Le Coran virtuel').waitFor();
     if (errors.length) throw new Error('Browser JavaScript errors:\n' + errors.join('\n---\n'));
-    console.log('PASS: dashboard visible; all 12 menu destinations open; dashboard Quran shortcut works; no uncaught browser errors.');
+    console.log('PASS: mocked Supabase session authenticates; dashboard visible; all 12 menu destinations open; dashboard Quran shortcut works; no uncaught browser errors.');
   } finally {
     await browser.close();
     server.close();
