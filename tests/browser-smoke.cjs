@@ -29,21 +29,28 @@ const server = http.createServer((req, res) => {
   await page.route('**/supabase-js*', route => route.fulfill({
     status: 200, contentType: 'text/javascript',
     body: `window.supabase = { createClient: () => {
-      const profile = { username:'test-eleve', full_name:'Test Élève', role:'eleve' };
+      const profile = { id:'test-user', username:'test-prof', full_name:'Test Professeur', role:'enseignant' };
       return {
         auth: {
           getSession: async () => ({ data:{ session:{ user:{ id:'test-user' } } }, error:null }),
           onAuthStateChange: () => ({ data:{ subscription:{ unsubscribe(){} } } }),
           signOut: async () => ({ error:null })
         },
-        from: () => {
+        functions: { invoke: async () => ({ data:{ output:'Titre : Le Tajwid\\nObjectif : lire correctement.\\nActivité : écouter et répéter.' }, error:null }) },
+        from: (table) => {
+          const filters = {};
           const query = {
-            select(){ return query; }, eq(){ return query; }, order(){ return query; },
+            select(){ return query; }, eq(key,value){ filters[key]=value; return query; }, order(){ return query; },
             limit(){ return query; }, in(){ return query; }, update(){ return query; },
             insert(){ return query; }, upsert(){ return query; },
             single: async () => ({ data:profile, error:null }),
             maybeSingle: async () => ({ data:null, error:null }),
-            then(resolve, reject){ return Promise.resolve({ data:[], error:null }).then(resolve, reject); }
+            then(resolve, reject){
+              let data=[];
+              if(table==='class_memberships' && filters.membership_role==='teacher') data=[{class_id:'class-1',classes:{id:'class-1',name:'Classe 1',sort_order:1}}];
+              if(table==='class_memberships' && filters.membership_role==='student') data=[{profile_id:'student-1',profiles:{id:'student-1',full_name:'Élève test'}}];
+              return Promise.resolve({ data, error:null }).then(resolve, reject);
+            }
           };
           return query;
         }
@@ -122,6 +129,24 @@ const server = http.createServer((req, res) => {
     if (duaPlayButtons !== 12) throw new Error('Expected audio controls on all 12 duas and Kalimas, got ' + duaPlayButtons);
     await page.locator('[data-dua-play-all]').click();
     await page.waitForFunction(() => document.querySelector('[data-dua-status]')?.textContent.includes('Lecture :'));
+    await page.locator('[data-school-page="teacher"]').click();
+    await page.locator('#teacher-grade-form').waitFor();
+    if (!(await page.locator('#teacher-grade-form [name="grade"]').count())) throw new Error('Teacher grade form missing');
+    await page.locator('[data-teacher-tab="sanctions"]').click();
+    await page.locator('#teacher-sanction-form').waitFor();
+    await page.locator('[data-teacher-tab="attendance"]').click();
+    await page.locator('#teacher-attendance-form').waitFor();
+    await page.locator('[data-teacher-tab="lessons"]').click();
+    await page.locator('#teacher-lesson-form').waitFor();
+    await page.locator('[data-teacher-tab="assistant"]').click();
+    await page.locator('#teacher-ai-form').waitFor();
+    await page.locator('#teacher-ai-form [name="subject"]').fill('Tajwid');
+    await page.locator('#teacher-ai-form [name="topic"]').fill('Les règles du madd');
+    await page.locator('#teacher-ai-form button[type="submit"]').click();
+    await page.waitForFunction(() => document.getElementById('teacher-ai-output')?.value.includes('Objectif'));
+    await page.locator('#teacher-ai-use').click();
+    await page.locator('#teacher-lesson-form').waitFor();
+    if ((await page.locator('#teacher-lesson-form [name="content"]').inputValue()).length < 20) throw new Error('AI draft was not transferred to the lesson form');
     if (errors.length) throw new Error('Browser JavaScript errors:\n' + errors.join('\n---\n'));
     console.log('PASS: mocked Supabase session authenticates; dashboard visible; all 12 menu destinations open; dashboard Quran shortcut works; no uncaught browser errors.');
   } finally {
