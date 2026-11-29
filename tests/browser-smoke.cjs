@@ -37,7 +37,7 @@ const server = http.createServer((req, res) => {
           signOut: async () => ({ error:null })
         },
         channel: () => ({ on(){ return this; }, subscribe(){ return this; } }), removeChannel: async () => {},
-        functions: { invoke: async (name) => name==='admin-invite-user' ? ({ data:{message:'Invitation envoyée au professeur.'}, error:null }) : name==='islamic-assistant' ? ({ data:{ output:'Les ablutions comprennent des étapes précises. Pour le détail, consulte les sources ci-dessous.', sources:[{title:'Coran',url:'https://quran.com/'}] }, error:null }) : ({ data:{ output:'Titre : Le Tajwid\\nObjectif : lire correctement.\\nActivité : écouter et répéter.' }, error:null }) },
+        functions: { invoke: async (name) => name==='admin-invite-user' ? ({ data:{message:'Compte créé et activé directement pour prof@test.fr.'}, error:null }) : name==='islamic-assistant' ? ({ data:{ output:'Les ablutions comprennent des étapes précises. Pour le détail, consulte les sources ci-dessous.', sources:[{title:'Coran',url:'https://quran.com/'}] }, error:null }) : ({ data:{ output:'Titre : Le Tajwid\\nObjectif : lire correctement.\\nActivité : écouter et répéter.' }, error:null }) },
         from: (table) => {
           const filters = {};
           const query = {
@@ -218,12 +218,14 @@ const server = http.createServer((req, res) => {
     if (!(await page.locator('#admin-account-password-wrap').isVisible())) throw new Error('Parent account password field should be visible');
     await page.locator('#admin-invite-form [name="role"]').selectOption('enseignant');
     if (!(await page.locator('#admin-account-email-wrap').isVisible())) throw new Error('Teacher email field should be visible');
-    if (await page.locator('#admin-account-password-wrap').isVisible()) throw new Error('Teacher password field should be hidden');
+    if (!(await page.locator('#admin-account-password-wrap').isVisible())) throw new Error('Teacher password field should remain visible for direct account creation');
+    if (!(await page.locator('#admin-invite-form [name="password"]').evaluate(el => el.required))) throw new Error('Teacher password should be required for direct account creation');
     await page.locator('#admin-invite-form [name="full_name"]').fill('Professeur Test');
     await page.locator('#admin-invite-form [name="email"]').fill('prof@test.fr');
+    await page.locator('#admin-invite-form [name="password"]').fill('TestPass123!');
     await page.locator('#admin-invite-form [name="role"]').selectOption('enseignant');
     await page.locator('#admin-invite-form button[type="submit"]').click();
-    await page.getByText('Invitation envoyée au professeur.').waitFor();
+    await page.getByText('Compte créé et activé directement').waitFor();
     await page.locator('[data-admin-go="teachers"]').click();
     await page.locator('#admin-teacher-assignments').waitFor();
     await page.locator('#admin-assignment-form').waitFor();
