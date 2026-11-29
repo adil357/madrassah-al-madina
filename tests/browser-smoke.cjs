@@ -1,7 +1,7 @@
 const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
-const { chromium } = require('playwright');
+const { chromium, webkit } = require('playwright');
 
 const root = path.resolve(__dirname, '..');
 const mime = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json' };
@@ -21,7 +21,8 @@ const server = http.createServer((req, res) => {
 
 (async () => {
   await new Promise(resolve => server.listen(4173, '127.0.0.1', resolve));
-  const browser = await chromium.launch({ headless: true });
+  const engine = process.env.BROWSER_ENGINE === 'webkit' ? webkit : chromium;
+  const browser = await engine.launch({ headless: true });
   const page = await browser.newPage();
   const errors = [];
   page.on('pageerror', error => errors.push(error.stack || error.message));
