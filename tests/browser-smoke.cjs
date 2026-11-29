@@ -110,23 +110,18 @@ const server = http.createServer((req, res) => {
     await page.locator('.quran-mushaf-arabic').waitFor();
     mushafSize = await page.locator('.quran-mushaf-arabic').evaluate(el => getComputedStyle(el).fontSize);
     if (mushafSize !== '48px') throw new Error('Arabic font size slider did not resize Surah mode: ' + mushafSize);
-    await page.locator('[data-quran-mode="verse"]').click();
-    await page.locator('.quran-arabic-verse').waitFor();
-    const verseSize = await page.locator('.quran-arabic-verse').evaluate(el => getComputedStyle(el).fontSize);
-    if (verseSize !== '48px') throw new Error('Arabic font size slider did not resize Verse mode: ' + verseSize);
+    const modes = await page.locator('[data-quran-mode]').evaluateAll(nodes => nodes.map(node => node.dataset.quranMode));
+    if (modes.join(',') !== 'all,surah') throw new Error('Quran reader should only offer all Quran and Surah modes: ' + modes.join(','));
     await page.evaluate(() => {
-      const audio = document.getElementById('quran-audio');
-      audio.play = function(){ setTimeout(() => this.dispatchEvent(new Event('ended')), 0); return Promise.resolve(); };
-      const target = document.querySelector('.quran-arabic-verse');
-      const range = document.createRange();
-      range.selectNodeContents(target);
-      const selection = window.getSelection();
-      selection.removeAllRanges();
-      selection.addRange(range);
+      window.SpeechSynthesisUtterance = class { constructor(text){ this.text=text; } };
+      window.speechSynthesis = { speak(utterance){ setTimeout(() => utterance.onend && utterance.onend(), 0); }, cancel(){} };
     });
-    await page.locator('#quran-play-selection').click();
-    await page.waitForFunction(() => document.getElementById('quran-play-selection').textContent.includes('Lire la sélection'));
-    if (!requestedAudioAyahs.includes(1)) throw new Error('Selected Quran verse was not sent to audio playback');
+    await page.locator('button[data-page="duas"]').click();
+    await page.locator('[data-dua-play-all]').waitFor();
+    const duaPlayButtons = await page.locator('.dua-item-play').count();
+    if (duaPlayButtons !== 12) throw new Error('Expected audio controls on all 12 duas and Kalimas, got ' + duaPlayButtons);
+    await page.locator('[data-dua-play-all]').click();
+    await page.waitForFunction(() => document.querySelector('[data-dua-status]')?.textContent.includes('Lecture :'));
     if (errors.length) throw new Error('Browser JavaScript errors:\n' + errors.join('\n---\n'));
     console.log('PASS: mocked Supabase session authenticates; dashboard visible; all 12 menu destinations open; dashboard Quran shortcut works; no uncaught browser errors.');
   } finally {
