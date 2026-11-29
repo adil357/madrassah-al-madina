@@ -182,6 +182,8 @@
         return;
       }
       setAuthState('app');
+      const accountNav = document.querySelector('[data-school-page="account"]');
+      if (accountNav) accountNav.hidden = profile.role !== 'super_admin';
       const adminNav = document.querySelector('[data-school-page="admin"]');
       if (adminNav) adminNav.hidden = profile.role !== 'super_admin';
       const teacherNav = document.querySelector('[data-school-page="teacher"]');
