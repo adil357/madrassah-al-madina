@@ -77,6 +77,7 @@
     shell.hidden = state !== 'app';
     screen.hidden = state !== 'login';
     maintenanceScreen.hidden = state !== 'maintenance';
+    maintenanceScreen.style.display = state === 'maintenance' ? 'grid' : 'none';
     if (state === 'app') window.scrollTo(0, 0);
   }
   const form = screen.querySelector('#madina-login');
