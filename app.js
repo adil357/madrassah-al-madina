@@ -205,7 +205,7 @@ function initGeneralPrayerTimes(){
  dateInput.value=[dateParts.year,dateParts.month,dateParts.day].join('-');
  const two=n=>String(n).padStart(2,'0');
  function currentLocal(){const p=new Intl.DateTimeFormat('en-GB',{timeZone:tz,hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).reduce((o,x)=>(o[x.type]=x.value,o),{});return {h:+p.hour,m:+p.minute,s:+p.second};}
- function renderClock(){const clock=document.getElementById('general-prayer-clock');if(!clock)return;const n=currentLocal();clock.textContent=two(n.h)+':'+two(n.m)+':'+two(n.s);}
+ function renderClock(){const el=document.getElementById('general-prayer-clock');if(!el){if(generalPrayerTimer){clearInterval(generalPrayerTimer);generalPrayerTimer=null;}return;}const n=currentLocal();el.textContent=two(n.h)+':'+two(n.m)+':'+two(n.s);}
  function renderGeneralNext(t){
   const todayNow=new Intl.DateTimeFormat('en-CA',{timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
   const labels={Fajr:'Fadjr',Dhuhr:'Zohr',Asr:'Assr',Maghrib:'Maghrib',Isha:'Icha'};
