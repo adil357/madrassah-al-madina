@@ -50,7 +50,7 @@ const server = http.createServer((req, res) => {
               if(table==='class_memberships' && filters.membership_role==='teacher') data=[{class_id:'class-1',classes:{id:'class-1',name:'Classe 1',sort_order:1}}];
               if(table==='class_memberships' && filters.membership_role==='student') data=[{profile_id:'student-1',profiles:{id:'student-1',full_name:'Élève test'}}];
               if(table==='classes') data=[{id:'class-1',name:'Classe 1',sort_order:1}];
-              if(table==='profiles') data=[{id:'test-user',full_name:'Test Professeur',username:'test-prof',role:'super_admin',contact_email:'admin@test.fr'},{id:'teacher-2',full_name:'Professeur test',username:'prof-test',role:'enseignant',contact_email:'prof@test.fr'}];
+              if(table==='profiles') data=[{id:'test-user',full_name:'Test Professeur',username:'test-prof',role:'super_admin',contact_email:'admin@test.fr'},{id:'teacher-2',full_name:'Professeur test',username:'prof-test',role:'enseignant',contact_email:'prof@test.fr'}].filter(p=>p.id!==filters.neq_id);
               if(table==='class_memberships' && !filters.membership_role) data=[{id:'m1',class_id:'class-1',membership_role:'student',profiles:{full_name:'Élève test'}},{id:'m2',class_id:'class-1',membership_role:'teacher',profiles:{full_name:'Professeur test'}}];
               return Promise.resolve({ data, error:null }).then(resolve, reject);
             }
@@ -218,6 +218,12 @@ const server = http.createServer((req, res) => {
     await page.locator('#madina-messaging').waitFor();
     await page.locator('#message-recipient').waitFor();
     if (!(await page.locator('#message-recipient option').count())) throw new Error('Messaging contacts were not loaded');
+    await page.locator('#message-recipient').selectOption('teacher-2');
+    await page.locator('#message-new-form button[type="submit"]').click();
+    await page.locator('#message-send-form').waitFor();
+    await page.locator('#message-body').fill('Bonjour, test de messagerie.');
+    await page.locator('#message-send-form button[type="submit"]').click();
+    await page.getByText('Message envoyé.').waitFor();
     await page.evaluate(() => { const nav=document.querySelector('[data-school-page="account"]'); nav.hidden=false; nav.click(); });
     await page.locator('#account-class-roster').waitFor();
     if (!(await page.locator('#account-class-roster').textContent()).includes('Professeur test') || !(await page.locator('#account-class-roster').textContent()).includes('Élève test')) throw new Error('Account class roster does not show students and teachers');
