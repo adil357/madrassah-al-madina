@@ -12,9 +12,7 @@ const server = http.createServer((req, res) => {
   fs.readFile(file, (err, data) => {
     if (err) { res.writeHead(404).end('Not found'); return; }
     if (path.basename(file) === 'index.html') {
-      data = Buffer.from(data.toString('utf8')
-        .replace(/<script src="https:\/\/cdn\.jsdelivr\.net\/npm\/@supabase\/supabase-js[^"]*"><\/script>/g, '')
-        );
+      data = Buffer.from(data.toString('utf8'));
     }
     res.writeHead(200, { 'content-type': mime[path.extname(file)] || 'application/octet-stream', 'cache-control': 'no-store' });
     res.end(data);
