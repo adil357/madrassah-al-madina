@@ -212,9 +212,11 @@ async function wireAdminAccounts(){
  function syncAccountMode(){
   const noEmail=['eleve','parent'].includes(roleField.value);
   emailWrap.hidden=noEmail;emailInput.required=!noEmail;
-  passwordWrap.hidden=!noEmail;passwordInput.required=noEmail;
-  submitButton.textContent=noEmail?'Créer le compte':'Envoyer l’invitation';
-  status.textContent=noEmail?'Compte sans e-mail : la personne se connectera avec son identifiant et son mot de passe.':'Une invitation sera envoyée à l’adresse e-mail du membre du personnel.';
+  passwordWrap.hidden=false;passwordInput.required=true;
+  const passwordLabel=passwordWrap.firstChild;
+  if(passwordLabel&&passwordLabel.nodeType===Node.TEXT_NODE)passwordLabel.textContent=noEmail?'Mot de passe provisoire':'Mot de passe initial';
+  submitButton.textContent='Créer le compte directement';
+  status.textContent=noEmail?'Élève / Parent : identifiant et mot de passe, sans e-mail.':'Personnel : e-mail + identifiant + mot de passe. Le compte sera créé directement, sans invitation.';
  }
  roleField.addEventListener('change',syncAccountMode);syncAccountMode();
  async function render(){
@@ -232,8 +234,8 @@ async function wireAdminAccounts(){
  }
  form.addEventListener('submit',async e=>{
   e.preventDefault();const noEmail=['eleve','parent'].includes(roleField.value);
-  if(noEmail&&passwordInput.value.length<8){status.textContent='Le mot de passe doit contenir au moins 8 caractères.';return;}
-  submitButton.disabled=true;submitButton.textContent=noEmail?'Création…':'Envoi…';status.textContent=noEmail?'Création du compte sans e-mail…':'Création du compte et envoi de l’invitation…';
+  if(passwordInput.value.length<8){status.textContent='Le mot de passe doit contenir au moins 8 caractères.';return;}
+  submitButton.disabled=true;submitButton.textContent='Création…';status.textContent=noEmail?'Création du compte sans e-mail…':'Création directe du compte avec e-mail…';
   const fd=new FormData(form),body={full_name:fd.get('full_name'),email:fd.get('email'),username:fd.get('username'),role:fd.get('role'),password:fd.get('password')};
   const {data,error}=await db.functions.invoke('admin-invite-user',{body});
   submitButton.disabled=false;syncAccountMode();
