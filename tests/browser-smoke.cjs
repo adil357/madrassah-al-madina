@@ -44,11 +44,13 @@ const server = http.createServer((req, res) => {
             limit(){ return query; }, in(){ return query; }, update(){ return query; },
             insert(){ return query; }, upsert(){ return query; },
             single: async () => ({ data:profile, error:null }),
-            maybeSingle: async () => ({ data:table==='site_settings'?{maintenance_enabled:false,maintenance_message:'Maintenance test'}:null, error:null }),
+            maybeSingle: async () => ({ data:table==='site_settings'?{maintenance_enabled:false,maintenance_message:'Maintenance test',maintenance_allowed_roles:['super_admin']}:null, error:null }),
             then(resolve, reject){
               let data=[];
               if(table==='class_memberships' && filters.membership_role==='teacher') data=[{class_id:'class-1',classes:{id:'class-1',name:'Classe 1',sort_order:1}}];
               if(table==='class_memberships' && filters.membership_role==='student') data=[{profile_id:'student-1',profiles:{id:'student-1',full_name:'Élève test'}}];
+              if(table==='classes') data=[{id:'class-1',name:'Classe 1',sort_order:1}];
+              if(table==='class_memberships' && !filters.membership_role) data=[{id:'m1',class_id:'class-1',membership_role:'student',profiles:{full_name:'Élève test'}},{id:'m2',class_id:'class-1',membership_role:'teacher',profiles:{full_name:'Professeur test'}}];
               return Promise.resolve({ data, error:null }).then(resolve, reject);
             }
           };
@@ -186,7 +188,12 @@ const server = http.createServer((req, res) => {
     if (!(await page.locator('#maintenance-enabled').count())) throw new Error('Super-admin maintenance control missing');
     await page.locator('#maintenance-enabled').check();
     await page.locator('#maintenance-admin-form button[type="submit"]').click();
-    await page.getByText('Mode maintenance activé.').waitFor();
+    await page.locator('[data-maintenance-role="enseignant"]').check();
+    await page.locator('#maintenance-admin-form button[type="submit"]').click();
+    await page.getByText(/Accès autorisé/).waitFor();
+    await page.evaluate(() => { const nav=document.querySelector('[data-school-page="account"]'); nav.hidden=false; nav.click(); });
+    await page.locator('#account-class-roster').waitFor();
+    if (!(await page.locator('#account-class-roster').textContent()).includes('Professeur test') || !(await page.locator('#account-class-roster').textContent()).includes('Élève test')) throw new Error('Account class roster does not show students and teachers');
     if (errors.length) throw new Error('Browser JavaScript errors:\n' + errors.join('\n---\n'));
     console.log('PASS: mocked Supabase session authenticates; dashboard visible; all 12 menu destinations open; dashboard Quran shortcut works; no uncaught browser errors.');
   } finally {
