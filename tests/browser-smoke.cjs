@@ -113,8 +113,8 @@ const server = http.createServer((req, res) => {
     const modes = await page.locator('[data-quran-mode]').evaluateAll(nodes => nodes.map(node => node.dataset.quranMode));
     if (modes.join(',') !== 'all,surah') throw new Error('Quran reader should only offer all Quran and Surah modes: ' + modes.join(','));
     await page.evaluate(() => {
-      window.SpeechSynthesisUtterance = class { constructor(text){ this.text=text; } };
-      window.speechSynthesis = { speak(utterance){ setTimeout(() => utterance.onend && utterance.onend(), 0); }, cancel(){} };
+      Object.defineProperty(window, 'SpeechSynthesisUtterance', { configurable:true, value:class { constructor(text){ this.text=text; } } });
+      Object.defineProperty(window, 'speechSynthesis', { configurable:true, value:{ speak(utterance){ setTimeout(() => utterance.onend && utterance.onend(), 0); }, cancel(){} } });
     });
     await page.locator('button[data-page="duas"]').click();
     await page.locator('[data-dua-play-all]').waitFor();
