@@ -278,7 +278,7 @@
     status.textContent = '';
     try {
       const { error } = await client.auth.resetPasswordForEmail(address, {
-        redirectTo: 'https://adil357.github.io/madrassah-al-madina/'
+        redirectTo: `${window.location.origin}${window.location.pathname.endsWith('/') ? window.location.pathname : `${window.location.pathname}/`}`
       });
       status.textContent = error
         ? "Impossible d'envoyer le lien. Vérifie la configuration e-mail Supabase."
