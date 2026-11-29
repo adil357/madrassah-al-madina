@@ -90,6 +90,12 @@ const server = http.createServer((req, res) => {
 
   try {
     await page.goto('http://127.0.0.1:4173/', { waitUntil: 'domcontentloaded' });
+    await page.evaluate(() => {
+      window.lastClass1Utterance = null;
+      Object.defineProperty(window, 'SpeechSynthesisUtterance', { configurable:true, value:class { constructor(text){ this.text=text; window.lastClass1Utterance=text; } } });
+      Object.defineProperty(window, 'speechSynthesis', { configurable:true, value:{ speak(utterance){ setTimeout(() => utterance.onend && utterance.onend(), 0); }, cancel(){}, get speaking(){return false;} } });
+    });
+    
     await page.locator('.app-shell').waitFor({ state: 'visible', timeout: 10000 });
     await page.getByText('Bienvenue à la Madrassah').waitFor();
     const expected = {
@@ -110,6 +116,16 @@ const server = http.createServer((req, res) => {
     await page.locator('[data-class1-speak="0"]').click();
     await page.locator('#class1-next').click();
     if (!(await page.locator('#class1-lesson').textContent()).includes('zer')) throw new Error('Class 1 kasra/zer lesson missing');
+    await page.locator('#class1-page-tabs button').nth(4).click();
+    const tanwinText = await page.locator('#class1-lesson').textContent();
+    if (!tanwinText.includes('Bin') || !tanwinText.includes('Tin') || !tanwinText.includes('Min')) throw new Error('Class 1 bin/tin/min pronunciation lesson missing');
+    if (!(await page.locator('#class1-lesson').textContent()).includes('بِنْ')) throw new Error('Class 1 explicit bin pronunciation missing');
+    await page.locator('#class1-speed').selectOption('0.5');
+    await page.locator('#class1-repeat').selectOption('3');
+    await page.locator('[data-class1-speak="1"]').click();
+    await page.waitForFunction(() => window.lastClass1Utterance === 'بِنْ');
+    if (await page.locator('#class1-speed').inputValue() !== '0.5' || await page.locator('#class1-repeat').inputValue() !== '3') throw new Error('Class 1 audio speed/repeat controls failed');
+    await page.locator('#class1-stop').click();
     await page.locator('button[data-page="islamicAssistant"]').click();
     await page.locator('#islamic-chat-form').waitFor();
     await page.locator('#islamic-chat-input').fill('les cinq piliers de islam');
