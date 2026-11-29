@@ -147,7 +147,10 @@ const server = http.createServer((req, res) => {
     let mushafSize = await page.locator('.quran-mushaf-arabic').evaluate(el => getComputedStyle(el).fontSize);
     if (mushafSize !== '48px') throw new Error('Arabic font size slider did not resize the full Mushaf text: ' + mushafSize);
     await page.locator('[data-quran-mode="surah"]').click();
-    await page.locator('.quran-mushaf-arabic').waitFor();
+    await page.waitForFunction(() => {
+      const el=document.querySelector('.quran-mushaf-arabic');
+      return !!el && getComputedStyle(el).fontSize === '48px';
+    }, { timeout:5000 });
     mushafSize = await page.locator('.quran-mushaf-arabic').evaluate(el => getComputedStyle(el).fontSize);
     if (mushafSize !== '48px') throw new Error('Arabic font size slider did not resize Surah mode: ' + mushafSize);
     const modes = await page.locator('[data-quran-mode]').evaluateAll(nodes => nodes.map(node => node.dataset.quranMode));
