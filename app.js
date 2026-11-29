@@ -450,7 +450,7 @@ function wireIslamicAssistant(){
   addMessage('user',clean);history.push({role:'user',content:clean});input.value='';send.disabled=true;send.textContent='Recherche…';status.textContent='Recherche de références et préparation de la réponse…';
   const client=window.madinaSupabase;if(!client){status.textContent='Connecte-toi pour utiliser l’assistant islamique.';send.disabled=false;send.textContent='Envoyer';return;}
   try{const {data,error}=await client.functions.invoke('islamic-assistant',{body:{messages:history.slice(-10)}});if(error||data?.error)throw new Error(data?.error||error?.message||'Service indisponible');const answer=String(data?.output||'').trim();if(!answer)throw new Error('La réponse est vide. Réessaie.');const sources=Array.isArray(data.sources)?data.sources:[];addMessage('assistant',answer,sources);history.push({role:'assistant',content:answer});status.textContent='Réponse terminée. Vérifie les références citées et demande conseil à un enseignant pour les questions délicates.';}
-  catch(error){status.textContent=error.message||'Impossible de répondre pour le moment.';}
+  catch(error){let message=error.message||'Impossible de répondre pour le moment.';try{const response=error?.context;if(response&&typeof response.clone==='function'){const payload=await response.clone().json();if(payload?.error)message=payload.error;}}catch{}status.textContent=message;}
   finally{send.disabled=false;send.textContent='Envoyer';input.focus();}
  }
  form.addEventListener('submit',event=>{event.preventDefault();ask(input.value);});
