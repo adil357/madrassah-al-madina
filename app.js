@@ -413,14 +413,14 @@ function renderMosques(){
 }
 
 function wireDuaAudio(){
- const host=document.querySelector('#page-content .dua-list');if(!host||host.dataset.audioReady==='1')return;host.dataset.audioReady='1';
+ const hosts=[...document.querySelectorAll('#page-content .dua-list')];const host=hosts[0];if(!host||host.dataset.audioReady==='1')return;hosts.forEach(list=>list.dataset.audioReady='1');
  if(!('speechSynthesis' in window)||!('SpeechSynthesisUtterance' in window)){const note=document.createElement('p');note.className='notice';note.textContent='La lecture audio dépend des voix arabes installées sur ton appareil et de ton navigateur.';host.prepend(note);return;}
  const state={stopped:false,rate:1,repeats:1,loop:false};
  const controls=document.createElement('section');controls.className='quran-settings-bottom dua-audio-settings';
  controls.innerHTML='<h3>🎧 Lecture des douas et des Kalimas</h3><p class="muted">Écoute chaque invocation, toute la liste ou le texte arabe que tu surlignes avec ta souris.</p><div class="quran-audio-controls"><button type="button" class="primary" data-dua-play-all>▶ Tout écouter</button><button type="button" class="action" data-dua-play-selection>▶ Lire la sélection</button><button type="button" class="action" data-dua-stop>■ Arrêter</button><label>Répéter <select class="field" data-dua-repeat><option value="1">1 fois</option><option value="2">2 fois</option><option value="3">3 fois</option><option value="4">4 fois</option><option value="5">5 fois</option></select></label><label>Vitesse <select class="field" data-dua-speed><option value="0.5">0,5×</option><option value="0.75">0,75×</option><option value="1" selected>1×</option><option value="1.25">1,25×</option><option value="1.5">1,5×</option></select></label><label class="quran-translation-toggle"><input type="checkbox" data-dua-loop> Lecture en boucle</label></div><p class="muted" data-dua-status role="status">Sélectionne un texte arabe ou lance une invocation.</p>';
  host.parentElement.insertBefore(controls,host);
  const status=controls.querySelector('[data-dua-status]'),repeat=controls.querySelector('[data-dua-repeat]'),speed=controls.querySelector('[data-dua-speed]'),loop=controls.querySelector('[data-dua-loop]');
- const cards=[...host.querySelectorAll('details')];
+ const cards=hosts.flatMap(list=>[...list.querySelectorAll('details')]);
  cards.forEach((card,index)=>{const arabic=card.querySelector('.quran-arabic-verse');if(!arabic)return;const button=document.createElement('button');button.type='button';button.className='action dua-item-play';button.textContent='▶ Écouter cette invocation';button.addEventListener('click',()=>play([arabic.textContent],card.querySelector('summary')?.textContent||'Invocation'));card.insertBefore(button,arabic);});
  function speak(text){return new Promise((resolve,reject)=>{const utterance=new SpeechSynthesisUtterance(text);utterance.lang='ar-SA';utterance.rate=state.rate;utterance.onend=resolve;utterance.onerror=e=>e.error==='canceled'?resolve():reject(e);window.speechSynthesis.speak(utterance);});}
  async function play(texts,label){
