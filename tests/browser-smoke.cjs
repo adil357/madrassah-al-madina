@@ -208,6 +208,11 @@ const server = http.createServer((req, res) => {
     await page.locator('input[data-maintenance-role][value="enseignant"]').check();
     await page.locator('#maintenance-admin-form button[type="submit"]').click();
     await page.getByText(/Accès autorisé/).waitFor();
+    await page.locator('[data-admin-go="security"]').click();
+    await page.locator('#security-scan-button').waitFor();
+    await page.locator('#security-scan-button').click();
+    await page.getByText(/fichier\\(s\\) inspecté\\(s\\)/).waitFor();
+    if (!(await page.locator('#security-scan-results').textContent()).includes('fichier')) throw new Error('Security scan did not report inspected files');
     await page.locator('[data-admin-go="accounts"]').click();
     await page.locator('#admin-invite-form').waitFor();
     await page.locator('#admin-invite-form [name="role"]').selectOption('eleve');
