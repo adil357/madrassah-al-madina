@@ -19,7 +19,14 @@ quran:{title:"Coran virtuel",html:`<h2 class="section-title">Le Coran virtuel</h
 <div id="quran-all-controls" class="quran-mode-panel"><label>Numéro de page (1 à 604)<input id="quran-page-number" class="field" type="number" min="1" max="604" value="1"></label><div class="quran-reader-pagination"><button id="quran-page-prev" class="action" type="button" disabled>← Page précédente</button><button id="quran-page-open" class="primary" type="button">Ouvrir la page</button><button id="quran-page-next" class="action" type="button">Page suivante →</button></div></div>
 <div id="quran-verse-controls" class="quran-mode-panel" hidden><label>Choisir la sourate<select id="quran-verse-surah" class="field"></select></label><label>Numéro du verset<input id="quran-verse-number" class="field" type="number" min="1" value="1"></label><button id="quran-verse-open" class="primary" type="button">Afficher ce verset</button></div>
 <div id="quran-surah-controls" class="quran-mode-panel" hidden><label>Choisir une sourate<select id="quran-surah-select" class="field"><option value="1">Chargement des sourates…</option></select></label><button id="quran-surah-open" class="primary" type="button">Ouvrir la sourate</button></div>
-<div class="quran-reader-toolbar"><label>Écriture arabe<select id="quran-font-choice" class="field"><option value="'Amiri',serif">Amiri · Naskh classique</option><option value="'Noto Naskh Arabic',serif">Noto Naskh Arabic</option><option value="'Noto Nastaliq Urdu',serif">Nastaliq</option><option value="serif">Police système</option></select></label><label>Taille arabe<input id="quran-font-size" type="range" min="24" max="52" value="36"></label><label class="quran-translation-toggle"><input id="quran-show-translation" type="checkbox" checked> Afficher la traduction française</label></div>
+<div class="quran-audio-controls" aria-label="Commandes de récitation">
+ <button id="quran-play-audio" class="primary" type="button">▶ Écouter</button>
+ <button id="quran-stop-audio" class="action" type="button">■ Arrêter</button>
+ <label>Répéter <select id="quran-repeat-count" class="field"><option value="1">1 fois</option><option value="2">2 fois</option><option value="3">3 fois</option><option value="4">4 fois</option><option value="5">5 fois</option></select></label>
+ <label>Vitesse <select id="quran-audio-speed" class="field"><option value="0.5">0,5×</option><option value="0.75">0,75×</option><option value="1" selected>1×</option><option value="1.25">1,25×</option><option value="1.5">1,5×</option></select></label>
+ <label class="quran-translation-toggle"><input id="quran-loop-audio" type="checkbox"> Lecture en boucle</label>
+ <audio id="quran-audio" preload="none"></audio>
+</div><div class="quran-reader-toolbar"><label>Écriture arabe<select id="quran-font-choice" class="field"><option value="'Amiri',serif">Amiri · Naskh classique</option><option value="'Noto Naskh Arabic',serif">Noto Naskh Arabic</option><option value="'Noto Nastaliq Urdu',serif">Nastaliq</option><option value="serif">Police système</option></select></label><label>Taille arabe<input id="quran-font-size" type="range" min="24" max="52" value="36"></label><label class="quran-translation-toggle"><input id="quran-show-translation" type="checkbox" checked> Afficher la traduction française</label></div>
 <div class="quran-reader-heading"><div><span class="admin-eyebrow">LECTEUR DU CORAN</span><h3 id="quran-surah-title">Le Saint Coran</h3><p id="quran-surah-meta" class="muted">Choisis un mode de lecture ci-dessus.</p></div><span class="pill" id="quran-location-label">القرآن الكريم</span></div>
 <p id="quran-reader-status" class="notice" role="status" hidden></p><div id="quran-verses" class="quran-verses" aria-live="polite"></div>
 <div class="quran-reader-pagination"><button id="quran-prev" class="action" type="button" disabled>← Précédent</button><button id="quran-next" class="primary" type="button" disabled>Suivant →</button></div>
@@ -411,6 +418,7 @@ function wireQuran(){
  const $=id=>document.getElementById(id);
  const title=$('quran-surah-title'),meta=$('quran-surah-meta'),status=$('quran-reader-status'),verses=$('quran-verses');
  const font=$('quran-font-choice'),size=$('quran-font-size'),translation=$('quran-show-translation');
+ const audio=$('quran-audio'),playAudio=$('quran-play-audio'),stopAudio=$('quran-stop-audio'),repeatCount=$('quran-repeat-count'),speedChoice=$('quran-audio-speed'),loopAudio=$('quran-loop-audio');
  const surahSelect=$('quran-surah-select'),verseSurah=$('quran-verse-surah'),verseNumber=$('quran-verse-number');
  const pageNumber=$('quran-page-number'),locationLabel=$('quran-location-label');
  const prev=$('quran-prev'),next=$('quran-next');
@@ -428,9 +436,9 @@ function wireQuran(){
  function loading(message){status.hidden=false;status.textContent=message;}
  function done(){status.hidden=true;}
  function showError(err){console.error('[Madrassah] Quran error',err);loading('Impossible de charger ce contenu. Vérifie ta connexion puis réessaie.');}
- async function openSurah(n){if(!n||n<1||n>114)return;mode='surah';currentSurah=n;surahSelect.value=String(n);verseSurah.value=String(n);const info=surahs[n-1];title.textContent=info.englishName+' · '+info.name;meta.textContent=info.numberOfAyahs+' versets · '+(info.revelationType==='Meccan'?'Mecquoise':'Médinoise');locationLabel.textContent='Sourate '+n;loading('Chargement de la sourate…');try{const d=await getSurah(n);render(d.ar.ayahs.map((x,i)=>({label:'Sourate '+n+' · Verset '+x.numberInSurah,ar:x.text,fr:d.fr.ayahs[i]?.text})),true);done();prev.disabled=n===1;next.disabled=n===114;}catch(e){showError(e);}}
- async function openVerse(){const sn=Number(verseSurah.value),vn=Number(verseNumber.value);if(!sn||!vn)return;const info=surahs[sn-1];if(vn<1||vn>info.numberOfAyahs){loading('Ce numéro de verset n’existe pas dans cette sourate.');return;}currentSurah=sn;currentVerse=vn;title.textContent=info.englishName+' · '+info.name;meta.textContent='Verset '+vn+' sur '+info.numberOfAyahs;locationLabel.textContent='Verset '+sn+':'+vn;loading('Chargement du verset…');try{const d=await getSurah(sn),x=d.ar.ayahs[vn-1];render([{label:'Sourate '+sn+' · Verset '+vn,ar:x.text,fr:d.fr.ayahs[vn-1]?.text}]);done();prev.disabled=vn===1;next.disabled=vn===info.numberOfAyahs;}catch(e){showError(e);}}
- async function openPage(n){if(!n||n<1||n>604){loading('Le numéro de page doit être compris entre 1 et 604.');return;}mode='all';currentPage=n;pageNumber.value=n;localStorage.setItem('madinaQuranLastPage',String(n));title.textContent='Page '+n+' / 604';meta.textContent='Mushaf · page '+n;locationLabel.textContent='Page '+n;loading('Chargement de la page…');pagePrev.disabled=n===1;pageNext.disabled=n===604;try{const [ar,fr]=await Promise.all([api('page/'+n+'/quran-uthmani'),api('page/'+n+'/fr.hamidullah')]);if(!ar?.ayahs?.length)throw new Error('Page indisponible');render(ar.ayahs.map((x,i)=>({label:'Page '+n+' · '+(surahs[x.surah?.number-1]?.englishName||'Sourate')+' · Verset '+x.numberInSurah,ar:x.text,fr:fr?.ayahs?.[i]?.text})),true);done();prev.disabled=n===1;next.disabled=n===604;}catch(e){showError(e);}}
+ async function openSurah(n){if(!n||n<1||n>114)return;mode='surah';currentSurah=n;surahSelect.value=String(n);verseSurah.value=String(n);const info=surahs[n-1];title.textContent=info.englishName+' · '+info.name;meta.textContent=info.numberOfAyahs+' versets · '+(info.revelationType==='Meccan'?'Mecquoise':'Médinoise');locationLabel.textContent='Sourate '+n;loading('Chargement de la sourate…');try{const d=await getSurah(n);render(d.ar.ayahs.map((x,i)=>({label:'Sourate '+n+' · Verset '+x.numberInSurah,number:x.number,ar:x.text,fr:d.fr.ayahs[i]?.text})),true);done();prev.disabled=n===1;next.disabled=n===114;}catch(e){showError(e);}}
+ async function openVerse(){const sn=Number(verseSurah.value),vn=Number(verseNumber.value);if(!sn||!vn)return;const info=surahs[sn-1];if(vn<1||vn>info.numberOfAyahs){loading('Ce numéro de verset n’existe pas dans cette sourate.');return;}currentSurah=sn;currentVerse=vn;title.textContent=info.englishName+' · '+info.name;meta.textContent='Verset '+vn+' sur '+info.numberOfAyahs;locationLabel.textContent='Verset '+sn+':'+vn;loading('Chargement du verset…');try{const d=await getSurah(sn),x=d.ar.ayahs[vn-1];render([{label:'Sourate '+sn+' · Verset '+vn,number:x.number,ar:x.text,fr:d.fr.ayahs[vn-1]?.text}]);done();prev.disabled=vn===1;next.disabled=vn===info.numberOfAyahs;}catch(e){showError(e);}}
+ async function openPage(n){if(!n||n<1||n>604){loading('Le numéro de page doit être compris entre 1 et 604.');return;}mode='all';currentPage=n;pageNumber.value=n;localStorage.setItem('madinaQuranLastPage',String(n));title.textContent='Page '+n+' / 604';meta.textContent='Mushaf · page '+n;locationLabel.textContent='Page '+n;loading('Chargement de la page…');pagePrev.disabled=n===1;pageNext.disabled=n===604;try{const [ar,fr]=await Promise.all([api('page/'+n+'/quran-uthmani'),api('page/'+n+'/fr.hamidullah')]);if(!ar?.ayahs?.length)throw new Error('Page indisponible');render(ar.ayahs.map((x,i)=>({label:'Page '+n+' · '+(surahs[x.surah?.number-1]?.englishName||'Sourate')+' · Verset '+x.numberInSurah,number:x.number,ar:x.text,fr:fr?.ayahs?.[i]?.text})),true);done();prev.disabled=n===1;next.disabled=n===604;}catch(e){showError(e);}}
  function setMode(nextMode){mode=nextMode;document.querySelectorAll('[data-quran-mode]').forEach(b=>b.classList.toggle('active',b.dataset.quranMode===nextMode));$('quran-all-controls').hidden=nextMode!=='all';$('quran-verse-controls').hidden=nextMode!=='verse';$('quran-surah-controls').hidden=nextMode!=='surah';if(nextMode==='all')openPage(currentPage);if(nextMode==='surah')openSurah(currentSurah);if(nextMode==='verse')openVerse();}
  document.querySelectorAll('[data-quran-mode]').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.quranMode)));
  $('quran-page-open').addEventListener('click',()=>openPage(Number(pageNumber.value)));pagePrev.addEventListener('click',()=>openPage(currentPage-1));pageNext.addEventListener('click',()=>openPage(currentPage+1));
@@ -438,6 +446,30 @@ function wireQuran(){
  verseSurah.addEventListener('change',()=>{const info=surahs[Number(verseSurah.value)-1];verseNumber.max=info.numberOfAyahs;verseNumber.value=1;});
  prev.addEventListener('click',()=>{if(mode==='surah')openSurah(currentSurah-1);else if(mode==='verse'){verseNumber.value=Math.max(1,currentVerse-1);openVerse();}else openPage(currentPage-1);});
  next.addEventListener('click',()=>{if(mode==='surah')openSurah(currentSurah+1);else if(mode==='verse'){verseNumber.value=Number(currentVerse)+1;openVerse();}else openPage(currentPage+1);});
+ let audioStopRequested=false;
+ async function playPassage(){
+  if(!currentItems.length){loading('Choisis d’abord une page ou une sourate.');return;}
+  audioStopRequested=false;playAudio.disabled=true;playAudio.textContent='⏳ Chargement…';
+  const repetitions=Number(repeatCount.value)||1, speed=Number(speedChoice.value)||1;
+  try{
+   do{
+    for(let rep=0;rep<repetitions;rep++){
+     for(const item of currentItems){
+      if(audioStopRequested)return;
+      if(!item.number)continue;
+      const data=await api('ayah/'+item.number+'/ar.alafasy');
+      if(!data.audio)throw new Error('Audio indisponible');
+      audio.src=data.audio;audio.playbackRate=speed;await audio.play();
+      await new Promise((resolve,reject)=>{audio.onended=resolve;audio.onerror=()=>reject(new Error('Lecture audio impossible'));});
+     }
+    }
+   }while(loopAudio.checked&&!audioStopRequested);
+  }catch(e){console.error('[Madrassah] Quran audio',e);loading('La récitation audio est momentanément indisponible.');}
+  finally{playAudio.disabled=false;playAudio.textContent='▶ Écouter';}
+ }
+ playAudio.addEventListener('click',playPassage);
+ stopAudio.addEventListener('click',()=>{audioStopRequested=true;audio.pause();audio.currentTime=0;playAudio.disabled=false;playAudio.textContent='▶ Écouter';});
+ speedChoice.addEventListener('change',()=>{audio.playbackRate=Number(speedChoice.value);});
  applyPreferences();
  const lastPage=Number(localStorage.getItem('madinaQuranLastPage')||1);currentPage=Math.max(1,Math.min(604,lastPage));
  api('surah').then(data=>{surahs=data;fillSurahSelect(surahSelect);fillSurahSelect(verseSurah);surahSelect.value=String(currentSurah);verseSurah.value=String(currentSurah);openPage(currentPage);}).catch(showError);
