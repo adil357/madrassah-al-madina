@@ -197,7 +197,6 @@ const server = http.createServer((req, res) => {
     await page.locator('#maintenance-admin-form').waitFor();
     if (!(await page.locator('#maintenance-enabled').count())) throw new Error('Super-admin maintenance control missing');
     await page.locator('#maintenance-enabled').check();
-    await page.locator('#maintenance-admin-form button[type="submit"]').click();
     await page.locator('[data-maintenance-role="enseignant"]').check();
     await page.locator('#maintenance-admin-form button[type="submit"]').click();
     await page.getByText(/Accès autorisé/).waitFor();
