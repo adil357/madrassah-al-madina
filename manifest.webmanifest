@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "Madrassah Al Madina",
+  "short_name": "Al Madina",
+  "description": "Application éducative et islamique de la Madrassah Al Madina.",
+  "lang": "fr",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#103f34",
+  "theme_color": "#103f34",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
