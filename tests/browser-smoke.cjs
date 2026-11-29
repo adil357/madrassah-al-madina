@@ -95,8 +95,10 @@ const server = http.createServer((req, res) => {
     await page.evaluate(() => {
       window.lastClass1Utterance = null;
       window.class1SpeechLog = [];
+      window.class1ActiveSpeech = 0;
+      window.class1MaxConcurrentSpeech = 0;
       Object.defineProperty(window, 'SpeechSynthesisUtterance', { configurable:true, value:class { constructor(text){ this.text=text; window.lastClass1Utterance=text; } } });
-      Object.defineProperty(window, 'speechSynthesis', { configurable:true, value:{ speak(utterance){ window.class1SpeechLog.push(utterance.text); setTimeout(() => utterance.onend && utterance.onend(), 0); }, cancel(){}, get speaking(){return false;} } });
+      Object.defineProperty(window, 'speechSynthesis', { configurable:true, value:{ speak(utterance){ window.class1SpeechLog.push(utterance.text); window.class1ActiveSpeech++; window.class1MaxConcurrentSpeech=Math.max(window.class1MaxConcurrentSpeech,window.class1ActiveSpeech); setTimeout(() => { utterance.onend && utterance.onend(); window.class1ActiveSpeech=Math.max(0,window.class1ActiveSpeech-1); }, 0); }, cancel(){}, get speaking(){return false;} } });
     });
     
     await page.locator('.app-shell').waitFor({ state: 'visible', timeout: 10000 });
@@ -134,6 +136,7 @@ const server = http.createServer((req, res) => {
     await page.waitForFunction(() => window.class1SpeechLog.length >= 5, { timeout: 12000 });
     const pronunciation = await page.evaluate(() => window.class1SpeechLog.slice(-3));
     if (pronunciation.join('|') !== 'bine|mine|tine') throw new Error('Bin/Min/Tin audio sequence is mixed or incorrect: ' + pronunciation.join('|'));
+    if (await page.evaluate(() => window.class1MaxConcurrentSpeech) > 1) throw new Error('Class 1 audio overlapped multiple syllables instead of playing sequentially');
     await page.locator('#class1-stop').click();
     await page.locator('button[data-page="islamicAssistant"]').click();
     await page.locator('#islamic-chat-form').waitFor();
