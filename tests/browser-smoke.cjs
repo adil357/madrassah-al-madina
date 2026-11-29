@@ -104,7 +104,7 @@ const server = http.createServer((req, res) => {
     }
     await page.locator('button[data-page="islamicAssistant"]').click();
     await page.locator('#islamic-chat-form').waitFor();
-    await page.locator('#islamic-chat-input').fill('Comment faire les ablutions ?');
+    await page.locator('#islamic-chat-input').fill('les cinq piliers de islam');
     await page.locator('#islamic-chat-form button[type="submit"]').click();
     await page.waitForFunction(() => !!document.querySelector('.islamic-chat-message.assistant p')?.textContent.trim());
     const islamicAnswer = await page.locator('.islamic-chat-message.assistant p').last().textContent();
