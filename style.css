@@ -426,3 +426,9 @@ h1,h2,h3,.section-title,.card h3{font-family:'DM Sans',Arial,sans-serif!importan
 .class1-audio-actions{display:flex;gap:8px;flex-wrap:wrap;grid-column:1/-1}
 .class1-loop-label{display:flex!important;align-items:center;gap:8px;min-height:42px}
 .class1-loop-label input{width:18px;height:18px;accent-color:var(--green)}
+
+.maintenance-role-picker{border:1px solid var(--border,#d9e2dc);border-radius:12px;padding:14px;margin:18px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.maintenance-role-picker legend{font-weight:700;padding:0 6px}
+.maintenance-role-picker label{display:flex;align-items:center;gap:8px;margin:0!important}
+.maintenance-role-picker input{accent-color:var(--green,#103f34)}
+.maintenance-role-picker small{grid-column:1/-1;color:var(--muted,#66756d)}
