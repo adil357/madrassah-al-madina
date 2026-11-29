@@ -70,7 +70,7 @@ if(section==='overview')panel=`
 if(section==='accounts')panel=`<div class="card"><div class="admin-head"><div><h3>Comptes & autorisations</h3><p>Crée les accès individuels et attribue le bon rôle à chaque membre.</p></div><span class="pill">Super administrateur</span></div><form id="admin-invite-form" class="teacher-form-grid"><label>Nom complet<input class="field" name="full_name" required maxlength="120" placeholder="Nom et prénom"></label><label>Adresse e-mail<input class="field" type="email" name="email" required placeholder="professeur@exemple.fr"></label><label>Identifiant (facultatif)<input class="field" name="username" maxlength="60" placeholder="prenom.nom"></label><label>Rôle<select class="field" name="role"><option value="enseignant">Enseignant</option><option value="eleve">Élève</option><option value="parent">Parent</option><option value="administration">Administration</option><option value="directeur">Directeur</option></select></label><div class="teacher-full"><button class="primary" type="submit">Envoyer l’invitation</button><span id="admin-invite-status" class="teacher-status" role="status">Une invitation individuelle sera envoyée par e-mail. Aucun mot de passe n’est partagé.</span></div></form><hr><h3>Comptes existants et rôles</h3><div id="admin-accounts-list" class="admin-assignment-list"><p class="muted">Chargement des comptes…</p></div></div>`;
 if(section==='students')panel=`<div class="card"><h3>Affecter les élèves à une classe</h3><p>Choisis un compte élève existant et associe-le à sa classe. Les professeurs affectés à cette classe pourront ensuite saisir ses notes et son suivi.</p><div id="admin-student-assignments"><div class="empty">Chargement des élèves et classes…</div></div><hr><h3>Lier un parent à son enfant</h3><p>Cette liaison permet au parent de consulter le suivi de son enfant et de communiquer avec ses enseignants.</p><div id="admin-parent-links"><div class="empty">Chargement des familles…</div></div><div class="notice">Les comptes élèves doivent d’abord être créés par l’administration. Les affectations sont protégées par les droits Super administrateur.</div></div>`;
 if(section==='teachers')panel=`<div class="card"><h3>Affecter les enseignants à leurs classes</h3><p>Associe chaque compte enseignant aux classes dont il est responsable. Il verra uniquement ces classes dans son espace enseignant.</p><div id="admin-teacher-assignments"><div class="empty">Chargement des enseignants et classes…</div></div><div class="notice">Les comptes enseignants doivent d’abord être créés par l’administration. Les affectations sont protégées par les droits Super administrateur.</div></div>`;
-if(section==='classes')panel=`<div class="card"><h3>Organisation des classes</h3><p>Les dix classes prévues dans la structure de la madrassah.</p><div class="admin-class-grid">${classes.map((c,i)=>`<div class="admin-class"><span>${String(i+1).padStart(2,'0')}</span><b>${c}</b><small>${i===9?'Parcours de mémorisation':'Classe de la madrassah'}</small></div>`).join('')}</div><div class="notice">Les classes 1 à 9 et Hafez sont enregistrées dans Supabase. Utilise les rubriques Élèves & familles et Enseignants pour affecter les comptes.</div></div>`;
+if(section==='classes')panel=`<div class="card"><h3>Organisation des classes</h3><p>Appuie directement sur une classe pour afficher ses élèves et en ajouter de nouveaux.</p><div id="admin-class-grid" class="admin-class-grid"><p class="muted">Chargement des classes…</p></div><section id="admin-class-roster" class="admin-class-roster" aria-live="polite"><div class="notice">Choisis une classe pour gérer ses élèves.</div></section></div>`;
 if(section==='school')panel=`<div class="admin-module-grid"><article class="card"><h3>Notes & bulletins</h3><p>Saisie des notes, coefficients, évaluations et appréciations dans l’espace enseignant.</p><span class="pill">Connecté</span></article><article class="card"><h3>Présences & retards</h3><p>Enregistrement des présences, absences et minutes de retard par classe.</p><span class="pill">Connecté</span></article><article class="card"><h3>Sanctions</h3><p>Motif, date, durée, commentaire et possibilité de justification par les parents.</p><span class="pill">Connecté</span></article><article class="card"><h3>Devoirs & cours</h3><p>Publication des leçons et consignes par les enseignants, visibles dans Cours & devoirs.</p><span class="pill">Connecté</span></article><article class="card"><h3>Emploi du temps</h3><p>Classes, salles, horaires et changements.</p><span class="pill">À connecter</span></article><article class="card"><h3>Messagerie</h3><p>Conversations privées entre les membres autorisés, avec actualisation en direct.</p><span class="pill">Connecté</span></article></div>`;
 if(section==='content')panel=`<div class="admin-module-grid">${[['Coran','114 sourates, traductions, récitateurs et lecteur intégré'],['Douas','Catégories, arabe, translittération, traduction et audio'],['Six Kalimas','Textes, variantes, écoute et mémorisation'],['Quiz & exercices','Questions, niveaux, corrections et progression'],['Annuaire des mosquées','Régions, communes, coordonnées et fiches'],['Documents','Ressources, téléchargements et droits d’accès']].map(x=>`<article class="card"><h3>${x[0]}</h3><p>${x[1]}</p><span class="pill">À configurer</span></article>`).join('')}</div>`;
 if(section==='settings')panel=`<div class="card"><h3>Apparence & langues</h3><div class="admin-setting"><div><b>Identité visuelle</b><p>Vert profond, blanc et doré — identité Madrassah Al Madina.</p></div><span class="pill">Thème actuel</span></div><div class="admin-setting"><div><b>Langues prévues</b><p>Français par défaut, arabe avec affichage RTL, anglais et autres langues.</p></div><span class="pill">À configurer</span></div><div class="admin-setting"><div><b>Notifications</b><p>Rappels, annonces, changements de cours et alertes aux parents.</p></div><span class="pill">À connecter</span></div><div class="notice">Les modifications de paramètres seront enregistrées après raccordement des réglages à la base de données.</div></div>`;
@@ -79,6 +79,7 @@ if(section==='security')panel=`<div class="card"><h3>Sécurité & historique</h3
 page('admin','Super administrateur',`<div class="admin-title-row"><div><span class="admin-eyebrow">ESPACE PRIVILÉGIÉ</span><h2 class="section-title">Administration de Madrassah Al Madina</h2><p class="section-sub">Pilote la plateforme depuis un espace central.</p></div><span class="admin-crown">✦ SUPER ADMIN</span></div><div class="admin-layout"><aside class="admin-menu">${sections.map(s=>`<button class="${s[0]===active[0]?'selected':''}" data-admin-go="${s[0]}"><span>${s[2]}</span>${s[1]}</button>`).join('')}</aside><section class="admin-panel"><div class="admin-panel-heading"><div><span class="admin-eyebrow">CENTRE DE CONTRÔLE</span><h3>${active[1]}</h3></div><span class="pill">Madrassah Al Madina</span></div>${panel}</section></div>`);
 content.querySelectorAll('[data-admin-go]').forEach(b=>b.addEventListener('click',()=>adminPage(b.dataset.adminGo)));
 if(section==='overview')wireAdminOverview();
+if(section==='classes')wireAdminClassManager();
 if(section==='maintenance')wireAdminMaintenance();
 if(section==='accounts')wireAdminAccounts();
 if(section==='teachers')loadAdminClassAssignments('teachers');
@@ -264,6 +265,49 @@ async function wireMessaging(){
 }
 window.madinaWireMessaging=wireMessaging;
 
+async function wireAdminClassManager(){
+ const grid=document.getElementById('admin-class-grid'),roster=document.getElementById('admin-class-roster'),db=window.madinaSupabase;
+ if(!grid||!roster)return;
+ if(!db){grid.innerHTML='<div class="notice">La base de données n’est pas disponible.</div>';return;}
+ const [classesResult,profilesResult,membersResult]=await Promise.all([
+  db.from('classes').select('id,name,sort_order').order('sort_order'),
+  db.from('profiles').select('id,full_name,first_name,last_name,username').in('role',['eleve','élève','student']).order('full_name'),
+  db.from('class_memberships').select('id,class_id,profile_id,membership_role,profiles(full_name,first_name,last_name,username)').eq('membership_role','student')
+ ]);
+ if(classesResult.error||profilesResult.error||membersResult.error){
+  grid.innerHTML='<div class="notice">Impossible de charger les classes ou les comptes élèves : '+escapeTeacher(classesResult.error?.message||profilesResult.error?.message||membersResult.error?.message)+'</div>';return;
+ }
+ const classRows=classesResult.data||[],profiles=profilesResult.data||[],members=membersResult.data||[];
+ if(!classRows.length){grid.innerHTML='<div class="notice">Aucune classe n’est enregistrée dans la base.</div>';return;}
+ grid.innerHTML=classRows.map((cl,i)=>'<button type="button" class="admin-class" data-manage-class="'+escapeTeacher(cl.id)+'"><span>'+String(i+1).padStart(2,'0')+'</span><b>'+escapeTeacher(cl.name)+'</b><small>'+(i===9?'Parcours de mémorisation':'Voir et ajouter les élèves')+'</small></button>').join('');
+ const nameOf=p=>p.full_name||[p.first_name,p.last_name].filter(Boolean).join(' ')||p.username||'Élève';
+ function renderClass(classId){
+  const cl=classRows.find(x=>x.id===classId);if(!cl)return;
+  grid.querySelectorAll('[data-manage-class]').forEach(btn=>btn.classList.toggle('selected',btn.dataset.manageClass===classId));
+  const assigned=members.filter(m=>m.class_id===classId&&m.membership_role==='student');
+  const assignedIds=new Set(assigned.map(m=>m.profile_id));
+  const available=profiles.filter(p=>!assignedIds.has(p.id));
+  roster.innerHTML='<div class="admin-panel-heading"><div><span class="admin-eyebrow">GESTION DES ÉLÈVES</span><h3>'+escapeTeacher(cl.name)+'</h3></div><span class="pill">'+assigned.length+' élève(s)</span></div>'+
+   '<form id="admin-class-add-student" class="teacher-form-grid"><label>Ajouter un élève<select class="field" name="profile_id" required '+(!available.length?'disabled':'')+'><option value="">'+(available.length?'Choisir un élève…':'Aucun autre compte élève disponible')+'</option>'+available.map(p=>'<option value="'+escapeTeacher(p.id)+'">'+escapeTeacher(nameOf(p))+'</option>').join('')+'</select></label><div class="teacher-full"><button class="primary" type="submit" '+(!available.length?'disabled':'')+'>Ajouter à '+escapeTeacher(cl.name)+'</button><span id="admin-class-add-status" class="teacher-status" role="status">'+(!profiles.length?'Aucun compte élève créé. Crée d’abord un compte dans « Comptes & accès ».':'')+'</span></div></form>'+
+   '<h4>Élèves de cette classe</h4><div class="admin-assignment-list">'+(assigned.length?assigned.map(m=>'<div class="admin-setting"><div><b>'+escapeTeacher(m.profiles?.full_name||[m.profiles?.first_name,m.profiles?.last_name].filter(Boolean).join(' ')||m.profiles?.username||'Élève')+'</b><p>'+escapeTeacher(cl.name)+'</p></div><button class="action" type="button" data-remove-class-student="'+escapeTeacher(m.id)+'">Retirer</button></div>').join(''):'<p class="muted">Aucun élève dans cette classe pour le moment.</p>')+'</div>';
+  const form=roster.querySelector('#admin-class-add-student');
+  form?.addEventListener('submit',async e=>{
+   e.preventDefault();const button=form.querySelector('button'),status=roster.querySelector('#admin-class-add-status'),profileId=new FormData(form).get('profile_id');
+   if(!profileId)return;button.disabled=true;status.textContent='Ajout en cours…';
+   const {data,error}=await db.from('class_memberships').insert({profile_id:profileId,class_id:classId,membership_role:'student'}).select('id,class_id,profile_id,membership_role,profiles(full_name,first_name,last_name,username)').single();
+   button.disabled=false;
+   if(error){status.textContent=error.code==='23505'?'Cet élève est déjà dans cette classe.':'Impossible d’ajouter l’élève : '+error.message;return;}
+   members.push(data);renderClass(classId);
+  });
+  roster.querySelectorAll('[data-remove-class-student]').forEach(button=>button.addEventListener('click',async()=>{
+   if(!confirm('Retirer cet élève de '+cl.name+' ?'))return;
+   button.disabled=true;const {error}=await db.from('class_memberships').delete().eq('id',button.dataset.removeClassStudent);
+   if(error){button.disabled=false;alert('Impossible de retirer cet élève : '+error.message);return;}
+   const index=members.findIndex(m=>m.id===button.dataset.removeClassStudent);if(index>=0)members.splice(index,1);renderClass(classId);
+  }));
+ }
+ grid.querySelectorAll('[data-manage-class]').forEach(button=>button.addEventListener('click',()=>renderClass(button.dataset.manageClass)));
+}
 async function loadAdminClassAssignments(type){
  const box=document.getElementById(type==='teachers'?'admin-teacher-assignments':'admin-student-assignments');if(!box)return;
  const db=window.madinaSupabase;if(!db){box.innerHTML='<div class="notice">La base de données n’est pas disponible.</div>';return;}
