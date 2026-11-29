@@ -88,6 +88,7 @@ const class1Lessons=[
 ];
 function wireClass1(){
  const root=document.querySelector('.class1-learning');if(!root||root.dataset.ready==='1')return;root.dataset.ready='1';
+ const lesson=root.querySelector('#class1-lesson'),tabs=root.querySelector('#class1-page-tabs'),prev=root.querySelector('#class1-prev'),next=root.querySelector('#class1-next'),pageLabel=root.querySelector('#class1-page-label'),progress=root.querySelector('#class1-progress-label'),status=root.querySelector('#class1-audio-status'),playAll=root.querySelector('#class1-play-all'),stop=root.querySelector('#class1-stop'),speed=root.querySelector('#class1-speed'),repeat=root.querySelector('#class1-repeat'),volume=root.querySelector('#class1-volume'),loop=root.querySelector('#class1-loop');
  let current=0,stopped=false,playing=false,activeSpeechResolve=null,playToken=0;
  const canSpeak='speechSynthesis'in window&&'SpeechSynthesisUtterance'in window;
  const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
