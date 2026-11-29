@@ -36,7 +36,7 @@ const server = http.createServer((req, res) => {
           onAuthStateChange: () => ({ data:{ subscription:{ unsubscribe(){} } } }),
           signOut: async () => ({ error:null })
         },
-        functions: { invoke: async () => ({ data:{ output:'Titre : Le Tajwid\\nObjectif : lire correctement.\\nActivité : écouter et répéter.' }, error:null }) },
+        functions: { invoke: async (name) => name==='islamic-assistant' ? ({ data:{ output:'Les ablutions comprennent des étapes précises. Pour le détail, consulte les sources ci-dessous.', sources:[{title:'Coran',url:'https://quran.com/'}] }, error:null }) : ({ data:{ output:'Titre : Le Tajwid\\nObjectif : lire correctement.\\nActivité : écouter et répéter.' }, error:null }) },
         from: (table) => {
           const filters = {};
           const query = {
@@ -93,7 +93,7 @@ const server = http.createServer((req, res) => {
     await page.locator('.app-shell').waitFor({ state: 'visible', timeout: 10000 });
     await page.getByText('Bienvenue à la Madrassah').waitFor();
     const expected = {
-      dashboard:'Tableau de bord', quran:'Coran virtuel', duas:'Douas & Kalimas',
+      dashboard:'Tableau de bord', quran:'Coran virtuel', duas:'Douas & Kalimas', islamicAssistant:'Assistant islamique IA',
       courses:'Cours & devoirs', timetable:'Emploi du temps', attendance:'Présences & retards',
       messages:'Messagerie', documents:'Documents', enrollment:'Inscriptions',
       mosques:'Mosquées de La Réunion', qibla:'Direction de la Qibla', settings:'Paramètres'
