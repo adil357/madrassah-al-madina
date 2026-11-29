@@ -63,6 +63,12 @@
       <p class="auth-user">Espace réservé aux membres autorisés de la madrassah.</p>
     </section>`;
   document.body.prepend(screen);
+  const maintenanceScreen = document.createElement('main');
+  maintenanceScreen.id = 'madina-maintenance-screen';
+  maintenanceScreen.hidden = true;
+  maintenanceScreen.style.cssText = 'min-height:100vh;display:grid;place-items:center;padding:24px;box-sizing:border-box;background:radial-gradient(circle at 20% 10%,#1b5948 0,#0b211c 42%,#071410 100%);color:#f7f5ed;text-align:center;font-family:inherit';
+  maintenanceScreen.innerHTML = '<section style="width:min(100%,560px);padding:36px 28px;border:1px solid rgba(210,178,92,.35);border-radius:22px;background:#102b23;box-shadow:0 24px 80px #0008"><div style="width:64px;height:64px;margin:0 auto 18px;border-radius:18px;background:#d3b56c;color:#103f34;display:grid;place-items:center;font-size:38px">م</div><p style="color:#d3b56c;letter-spacing:2px;font-size:11px;font-weight:700">MADRASSAH AL MADINA</p><h1 style="font-size:28px;margin:12px 0">Site en travaux</h1><p id="madina-maintenance-message" style="color:#bdc9c1;line-height:1.7">Notre site est temporairement en maintenance. Nous revenons très bientôt.</p><p style="color:#9aafa3;font-size:12px;margin-top:24px">Merci pour ta patience.</p></section>';
+  document.body.appendChild(maintenanceScreen);
 
   // Source unique de vérité : loading | login | app
   function setAuthState(state) {
@@ -70,6 +76,7 @@
     document.body.classList.toggle('authenticated', state === 'app');
     shell.hidden = state !== 'app';
     screen.hidden = state !== 'login';
+    maintenanceScreen.hidden = state !== 'maintenance';
     if (state === 'app') window.scrollTo(0, 0);
   }
   const form = screen.querySelector('#madina-login');
@@ -133,6 +140,18 @@
     setAuthState('login');
     showError(message);
   }
+  async function getMaintenanceSettings() {
+    try {
+      const { data, error } = await client.from('site_settings').select('maintenance_enabled,maintenance_message').eq('id', true).maybeSingle();
+      if (error) { console.warn('[Madrassah] Maintenance status unavailable:', error.message); return null; }
+      return data || null;
+    } catch (error) { console.warn('[Madrassah] Maintenance check failed:', error); return null; }
+  }
+  function showMaintenance(message) {
+    const text = maintenanceScreen.querySelector('#madina-maintenance-message');
+    if (text) text.textContent = message || 'Notre site est temporairement en maintenance. Nous revenons très bientôt.';
+    setAuthState('maintenance');
+  }
   async function showAuthenticated(user) {
     if (recoveryMode) return;
     const profileTimeout = new Promise((_, reject) =>
@@ -152,6 +171,11 @@
       }
       window.madinaProfile = profile;
       window.madinaSupabase = client;
+      const maintenance = await getMaintenanceSettings();
+      if (maintenance?.maintenance_enabled && profile.role !== 'super_admin') {
+        showMaintenance(maintenance.maintenance_message);
+        return;
+      }
       setAuthState('app');
       const adminNav = document.querySelector('[data-school-page="admin"]');
       if (adminNav) adminNav.hidden = profile.role !== 'super_admin';
@@ -290,8 +314,12 @@
       showRecovery();
       return;
     }
-    if (error || !data.session) showLogin('');
-    else showAuthenticated(data.session.user);
+    if (error || !data.session) {
+      getMaintenanceSettings().then(maintenance => {
+        if (maintenance?.maintenance_enabled) showMaintenance(maintenance.maintenance_message);
+        else showLogin('');
+      });
+    } else showAuthenticated(data.session.user);
   }).catch(error => {
     sessionCheckFinished = true;
     clearTimeout(sessionCheckTimeout);
@@ -306,7 +334,10 @@
     if (event === 'SIGNED_OUT') {
       recoveryMode = false;
       hideRecovery();
-      showLogin('');
+      getMaintenanceSettings().then(maintenance => {
+        if (maintenance?.maintenance_enabled) showMaintenance(maintenance.maintenance_message);
+        else showLogin('');
+      });
     }
   });
 })();
