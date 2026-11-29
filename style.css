@@ -365,3 +365,13 @@ h1,h2,h3,.section-title,.card h3{font-family:'DM Sans',Arial,sans-serif!importan
 .quran-settings-bottom .quran-reader-toolbar{margin:0}
 .quran-settings-bottom .quran-audio-controls label,.quran-settings-bottom .quran-reader-toolbar label{min-width:0}
 @media(max-width:640px){.quran-settings-bottom{padding:14px}.quran-settings-bottom .quran-reader-toolbar{grid-template-columns:1fr}.quran-settings-bottom .quran-audio-controls{align-items:stretch}.quran-settings-bottom .quran-audio-controls>*{max-width:100%}.quran-settings-bottom .quran-audio-controls button{flex:1}}
+
+
+/* Le curseur de taille agit sur tout le texte arabe, quel que soit le mode */
+.quran-reader-page #quran-verses .quran-mushaf-arabic,
+.quran-reader-page #quran-verses .quran-arabic-verse{
+  font-size:var(--quran-font-size,36px)!important;
+}
+.quran-reader-page #quran-verses .quran-ayah-marker{
+  font-size:.58em!important;
+}
