@@ -16,6 +16,8 @@ jobs:
       - name: Install Playwright
         run: |
           npm install --no-save playwright
-          npx playwright install --with-deps chromium
+          npx playwright install --with-deps chromium webkit
       - name: Test the site in Chromium
         run: node tests/browser-smoke.cjs
+      - name: Test the site in WebKit (Safari engine)
+        run: BROWSER_ENGINE=webkit node tests/browser-smoke.cjs
