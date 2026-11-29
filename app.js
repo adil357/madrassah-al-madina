@@ -447,7 +447,7 @@ function wireIslamicAssistant(){
  }
  function answerIslamic(question){
   const q=String(question||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
-  const pillars=/(cinq piliers|5 piliers|piliers de l islam|piliers islam|premier pilier|deuxieme pilier|troisieme pilier|quatrieme pilier|cinquieme pilier|approfondi.*pilier|explique.*pilier|detail.*pilier)/.test(q);
+  const pillars=/(cinq.{0,12}piliers|5.{0,12}piliers|piliers.{0,12}islam|premier pilier|deuxieme pilier|troisieme pilier|quatrieme pilier|cinquieme pilier|approfondi.{0,20}pilier|explique.{0,20}pilier|detail.{0,20}pilier)/.test(q);
   if(pillars){
    if(/\b(salam|assalamu|alaykoum|bonjour|bonsoir)\b/.test(q))return {text:'Wa alaykoum salam wa rahmatoullahi wa barakatouh !'};
    if(/(combien|quels sont|liste|nomme|citer|enumere)/.test(q)&&!/(explique|detail|approfond|developpe|tout savoir)/.test(q))return {text:'Les cinq piliers de l’islam sont : 1) la shahada, attestation de foi ; 2) la salat, les cinq prières quotidiennes ; 3) la zakat, l’aumône obligatoire ; 4) le sawm, le jeûne de Ramadan ; 5) le Hajj, le pèlerinage à La Mecque pour celui qui en a la capacité. Ils sont décrits dans le hadith de Ibn Umar : Sahih al-Bukhari 8 et Sahih Muslim 16.'};
