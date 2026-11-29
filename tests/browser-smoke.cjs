@@ -54,11 +54,15 @@ const server = http.createServer((req, res) => {
     status: 200, contentType: 'application/json',
     body: JSON.stringify({ code: 200, data: { timings: { Fajr:'04:30', Dhuhr:'12:00', Asr:'15:15', Maghrib:'18:20', Isha:'19:30', Sunrise:'05:45', SolarNoon:'12:00', Sunset:'18:20' } } })
   }));
+  const requestedAudioAyahs = [];
   await page.route('https://api.alquran.cloud/**', route => {
     const url = new URL(route.request().url());
     const parts = url.pathname.split('/').filter(Boolean);
     let data;
-    if (url.pathname.endsWith('/surah')) {
+    if (parts[1] === 'ayah') {
+      requestedAudioAyahs.push(Number(parts[2]));
+      data = { number:Number(parts[2]), audio:'https://audio.test/ayah.mp3' };
+    } else if (url.pathname.endsWith('/surah')) {
       data = Array.from({length:114}, (_,i)=>({number:i+1,englishName:'Surah '+(i+1),name:'سورة',numberOfAyahs:7,revelationType:'Meccan'}));
     } else if (parts[1] === 'page') {
       const edition = parts[3];
@@ -110,6 +114,19 @@ const server = http.createServer((req, res) => {
     await page.locator('.quran-arabic-verse').waitFor();
     const verseSize = await page.locator('.quran-arabic-verse').evaluate(el => getComputedStyle(el).fontSize);
     if (verseSize !== '48px') throw new Error('Arabic font size slider did not resize Verse mode: ' + verseSize);
+    await page.evaluate(() => {
+      const audio = document.getElementById('quran-audio');
+      audio.play = function(){ setTimeout(() => this.dispatchEvent(new Event('ended')), 0); return Promise.resolve(); };
+      const target = document.querySelector('.quran-arabic-verse');
+      const range = document.createRange();
+      range.selectNodeContents(target);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+    });
+    await page.locator('#quran-play-selection').click();
+    await page.waitForFunction(() => document.getElementById('quran-play-selection').textContent.includes('Lire la sélection'));
+    if (!requestedAudioAyahs.includes(1)) throw new Error('Selected Quran verse was not sent to audio playback');
     if (errors.length) throw new Error('Browser JavaScript errors:\n' + errors.join('\n---\n'));
     console.log('PASS: mocked Supabase session authenticates; dashboard visible; all 12 menu destinations open; dashboard Quran shortcut works; no uncaught browser errors.');
   } finally {
