@@ -166,7 +166,7 @@ async function wireAdminParentLinks(){
  box.querySelectorAll('[data-remove-parent-link]').forEach(b=>b.addEventListener('click',async()=>{if(!confirm('Retirer ce lien familial ?'))return;const {error}=await db.from('parent_children').delete().eq('parent_id',b.dataset.removeParentLink).eq('child_id',b.dataset.child);if(error){alert('Erreur : '+error.message);return;}wireAdminParentLinks();}));
 }
 
-const adminRoleOptions=[['eleve','Élève'],['parent','Parent'],['enseignant','Enseignant'],['administration','Administration'],['directeur','Directeur'],['super_admin','Super administrateur']];
+const adminRoleOptions=[['eleve','Élève'],['parent','Parent'],['enseignant','Enseignant'],['administration','Administration'],['directeur','Directeur']];
 async function wireAdminAccounts(){
  const form=content.querySelector('#admin-invite-form'),list=content.querySelector('#admin-accounts-list'),status=content.querySelector('#admin-invite-status'),db=window.madinaSupabase;
  if(!form||!list||!db)return;
@@ -175,7 +175,7 @@ async function wireAdminAccounts(){
   const {data,error}=await db.from('profiles').select('id,full_name,username,role,contact_email').order('full_name');
   if(error){list.textContent='Impossible de charger les comptes : '+error.message;return;}
   if(!data?.length){list.textContent='Aucun compte.';return;}
-  list.innerHTML=data.map(p=>'<div class="admin-account-row"><div><b>'+escapeTeacher(p.full_name||p.username||'Compte')+'</b><small>'+escapeTeacher(p.contact_email||p.username||'')+'</small></div><select class="field" data-account-role="'+escapeTeacher(p.id)+'" '+(p.role==='super_admin'?'disabled':'')+'>'+adminRoleOptions.map(([v,l])=>'<option value="'+v+'" '+(p.role===v?'selected':'')+'>'+l+'</option>').join('')+'</select><button class="action" data-save-account-role="'+escapeTeacher(p.id)+'" '+(p.role==='super_admin'?'disabled':'')+'>Enregistrer</button></div>').join('');
+  list.innerHTML=data.map(p=>'<div class="admin-account-row"><div><b>'+escapeTeacher(p.full_name||p.username||'Compte')+'</b><small>'+escapeTeacher(p.contact_email||p.username||'')+'</small></div><select class="field" data-account-role="'+escapeTeacher(p.id)+'" '+(p.role==='super_admin'?'disabled':'')+'>'+(p.role==='super_admin'?'<option value="super_admin" selected>Super administrateur</option>':adminRoleOptions.map(([v,l])=>'<option value="'+v+'" '+(p.role===v?'selected':'')+'>'+l+'</option>').join(''))+'</select><button class="action" data-save-account-role="'+escapeTeacher(p.id)+'" '+(p.role==='super_admin'?'disabled':'')+'>Enregistrer</button></div>').join('');
   list.querySelectorAll('[data-save-account-role]').forEach(button=>button.addEventListener('click',async()=>{
    const userId=button.dataset.saveAccountRole,role=list.querySelector('[data-account-role="'+userId+'"]').value;
    button.disabled=true;const {data:result,error:invokeError}=await db.functions.invoke('admin-invite-user',{body:{action:'set_role',user_id:userId,role}});
