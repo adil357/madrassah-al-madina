@@ -102,6 +102,12 @@ const server = http.createServer((req, res) => {
       await page.locator('button[data-page="' + key + '"]').click();
       await page.waitForFunction(expectedTitle => document.getElementById('page-title')?.textContent === expectedTitle, title);
     }
+    await page.locator('button[data-page="islamicAssistant"]').click();
+    await page.locator('#islamic-chat-form').waitFor();
+    await page.locator('#islamic-chat-input').fill('Comment faire les ablutions ?');
+    await page.locator('#islamic-chat-form button[type="submit"]').click();
+    await page.getByText('Les ablutions comprennent des étapes précises.').waitFor();
+    await page.getByRole('link', {name:'Coran'}).waitFor();
     await page.locator('button[data-page="dashboard"]').click();
     await page.locator('[data-open-quran]').click();
     await page.getByText('Le Coran virtuel').waitFor();
