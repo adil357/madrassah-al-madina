@@ -569,3 +569,32 @@ p,li,.muted,.section-sub,.notice,.list-row,.empty{font-size:calc(1em + 1px)}
  .class1-arabic{font-size:40px}
  .class1-letter-card .action{font-size:13px;padding:8px 7px}
 }
+
+/* Classe 1 — réglages audio lisibles sur fond vert foncé */
+.class1-audio-settings{
+  background:#123b30!important;
+  border-color:#286b55!important;
+  color:#f2faf5!important;
+  box-shadow:0 4px 16px rgba(0,0,0,.18);
+}
+.class1-audio-settings h3,
+.class1-audio-settings label,
+.class1-audio-settings .class1-audio-help{
+  color:#f2faf5!important;
+}
+.class1-audio-settings .field,
+.class1-audio-settings select{
+  background:#1b5141!important;
+  color:#ffffff!important;
+  border-color:#43836b!important;
+}
+.class1-audio-settings select option{
+  background:#123b30;
+  color:#ffffff;
+}
+.class1-audio-settings input[type=range]{
+  accent-color:#70d7a5;
+}
+.class1-loop-label input{
+  accent-color:#70d7a5!important;
+}
