@@ -355,3 +355,13 @@ h1,h2,h3,.section-title,.card h3{font-family:'DM Sans',Arial,sans-serif!importan
 .quran-audio-controls label{display:grid;gap:6px;font-size:13px;font-weight:600}
 .quran-audio-controls .field{min-width:105px}
 .quran-audio-controls button{min-height:42px}
+
+
+/* Réglages du lecteur du Coran : regroupés sous le texte */
+.quran-settings-bottom{margin:24px 0 16px;padding:20px;border:1px solid #315347;border-radius:18px;background:linear-gradient(145deg,rgba(21,58,48,.96),rgba(16,39,31,.96))}
+.quran-settings-bottom>h3{margin:0 0 6px;color:#f7f1df;font-size:19px}
+.quran-settings-bottom>p{margin:0 0 14px}
+.quran-settings-bottom .quran-audio-controls{margin:0 0 12px;background:rgba(5,20,16,.48)}
+.quran-settings-bottom .quran-reader-toolbar{margin:0}
+.quran-settings-bottom .quran-audio-controls label,.quran-settings-bottom .quran-reader-toolbar label{min-width:0}
+@media(max-width:640px){.quran-settings-bottom{padding:14px}.quran-settings-bottom .quran-reader-toolbar{grid-template-columns:1fr}.quran-settings-bottom .quran-audio-controls{align-items:stretch}.quran-settings-bottom .quran-audio-controls>*{max-width:100%}.quran-settings-bottom .quran-audio-controls button{flex:1}}
