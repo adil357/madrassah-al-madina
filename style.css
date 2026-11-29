@@ -375,3 +375,12 @@ h1,h2,h3,.section-title,.card h3{font-family:'DM Sans',Arial,sans-serif!importan
 .quran-reader-page #quran-verses .quran-ayah-marker{
   font-size:.58em!important;
 }
+
+/* Assistant IA réservé aux équipes pédagogiques */
+.teacher-ai-card{border-color:rgba(211,181,108,.42);background:linear-gradient(145deg,rgba(18,48,39,.96),rgba(12,31,25,.96))}
+.teacher-ai-card>h3{margin:8px 0}
+.teacher-ai-output-label{display:block;margin:18px 0 8px;font-weight:700;font-size:13px}
+.teacher-ai-output{width:100%;min-height:260px;resize:vertical;line-height:1.6}
+.teacher-ai-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:12px}
+.teacher-ai-actions .muted{font-size:12px}
+.teacher-ai-card .teacher-status{margin-left:0}
