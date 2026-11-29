@@ -94,8 +94,9 @@ const server = http.createServer((req, res) => {
     await page.goto('http://127.0.0.1:4173/', { waitUntil: 'domcontentloaded' });
     await page.evaluate(() => {
       window.lastClass1Utterance = null;
+      window.class1SpeechLog = [];
       Object.defineProperty(window, 'SpeechSynthesisUtterance', { configurable:true, value:class { constructor(text){ this.text=text; window.lastClass1Utterance=text; } } });
-      Object.defineProperty(window, 'speechSynthesis', { configurable:true, value:{ speak(utterance){ setTimeout(() => utterance.onend && utterance.onend(), 0); }, cancel(){}, get speaking(){return false;} } });
+      Object.defineProperty(window, 'speechSynthesis', { configurable:true, value:{ speak(utterance){ window.class1SpeechLog.push(utterance.text); setTimeout(() => utterance.onend && utterance.onend(), 0); }, cancel(){}, get speaking(){return false;} } });
     });
     
     await page.locator('.app-shell').waitFor({ state: 'visible', timeout: 10000 });
@@ -128,6 +129,11 @@ const server = http.createServer((req, res) => {
     await page.locator('[data-class1-speak="1"]').click();
     await page.waitForFunction(() => window.lastClass1Utterance === 'bine');
     if (await page.locator('#class1-speed').inputValue() !== '0.5' || await page.locator('#class1-repeat').inputValue() !== '3') throw new Error('Class 1 audio speed/repeat controls failed');
+    await page.locator('#class1-stop').click();
+    await page.locator('#class1-test-three').click();
+    await page.waitForFunction(() => window.class1SpeechLog.length >= 4, { timeout: 12000 });
+    const pronunciation = await page.evaluate(() => window.class1SpeechLog.slice(-3));
+    if (pronunciation.join('|') !== 'bine|mine|tine') throw new Error('Bin/Min/Tin audio sequence is mixed or incorrect: ' + pronunciation.join('|'));
     await page.locator('#class1-stop').click();
     await page.locator('button[data-page="islamicAssistant"]').click();
     await page.locator('#islamic-chat-form').waitFor();
