@@ -269,6 +269,7 @@ const server = http.createServer((req, res) => {
       const diagnostic = await page.evaluate(() => ({
         status: document.querySelector('#admin-invite-status')?.textContent || 'status absent',
         submitEventSeen: !!window.__adminSubmitEventSeen,
+        accountClickSeen: !!window.__madinaAdminCreateClickSeen,
         documentSubmitSeen: !!window.__madinaAdminSubmitSeen,
         documentSubmitTarget: window.__madinaAdminSubmitTargetId || null,
         delegatedHandlerBound: !!window.madinaAdminInviteSubmitBound,
