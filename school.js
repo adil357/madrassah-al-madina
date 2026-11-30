@@ -219,7 +219,7 @@ async function wireAdminSecurityScan(){
   if(!htmlResponse.ok){failed++;add('warning','Page principale inaccessible','Impossible de récupérer le HTML pour inspection.');}
   else{
    const html=await htmlResponse.text();checked.push('index.html');
-   if(/<iframe\\b/i.test(html))add('warning','Iframe détectée','Une iframe est présente dans le HTML. Vérifie qu’elle est voulue.');
+   if(/<iframe\b/i.test(html))add('warning','Iframe détectée','Une iframe est présente dans le HTML. Vérifie qu’elle est voulue.');
    const doc=new DOMParser().parseFromString(html,'text/html');
    const assets=[...doc.querySelectorAll('script[src],link[rel="stylesheet"][href]')].map(el=>el.getAttribute(el.tagName==='SCRIPT'?'src':'href')).filter(Boolean);
    const external=[...new Set(assets.map(src=>new URL(src,location.href)).filter(url=>url.origin!==location.origin).map(url=>url.origin))];
@@ -230,10 +230,10 @@ async function wireAdminSecurityScan(){
      const response=await fetch(url.href,{cache:'no-store'});if(!response.ok){failed++;add('warning','Fichier non inspecté',url.pathname+' (HTTP '+response.status+')');continue;}
      const source=await response.text();checked.push(url.pathname);
      const signatures=[
-      [/\\beval\\s*\\(/i,'Appel à eval()','Peut exécuter du code dynamique.'],
-      [/\\bnew\\s+Function\\s*\\(/i,'Constructeur Function()','Peut exécuter du code dynamique.'],
-      [/document\\s*\\.\\s*write\\s*\\(/i,'document.write()','Peut injecter du contenu dans la page.'],
-      [/<iframe\\b/i,'Balise iframe','Vérifie que cette intégration est attendue.']
+      [/\beval\s*\(/i,'Appel à eval()','Peut exécuter du code dynamique.'],
+      [/\bnew\s+Function\s*\(/i,'Constructeur Function()','Peut exécuter du code dynamique.'],
+      [/document\s*\.\s*write\s*\(/i,'document.write()','Peut injecter du contenu dans la page.'],
+      [/<iframe\b/i,'Balise iframe','Vérifie que cette intégration est attendue.']
      ];
      for(const [pattern,title,detail] of signatures)if(pattern.test(source))add('warning',title,url.pathname+' — '+detail);
     }catch(error){failed++;add('warning','Fichier non inspecté',url.pathname+' — '+String(error.message||error));}
