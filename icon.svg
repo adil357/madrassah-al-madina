@@ -1,1 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#103f34"/><path d="M256 72c-88 0-160 72-160 160 0 91 76 166 169 160-72-23-119-91-119-169 0-70 42-130 103-155-0.0 0 5 4 7 4z" fill="#e5cc8d"/><text x="256" y="350" text-anchor="middle" font-family="serif" font-size="190" fill="#e5cc8d">م</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#064b3c"/><stop offset="1" stop-color="#002e27"/></linearGradient><linearGradient id="gold" x2="0" y2="1"><stop stop-color="#ffe39a"/><stop offset="1" stop-color="#c99a3c"/></linearGradient></defs>
+<rect width="512" height="512" rx="108" fill="url(#g)"/>
+<path d="M256 48a154 154 0 1 0 139 220A132 132 0 0 1 256 48Z" fill="url(#gold)"/>
+<path d="M181 270v-25q0-34 34-48 34 14 34 48v25h-68Zm-12 0h94v20h-94z" fill="url(#gold)"/>
+<path d="M316 284V177h13v107zm-9-107 15-24 15 24zm7 24h17v8h-17zm-6 28h29v8h-29z" fill="url(#gold)"/>
+<path d="M325 181c0-15 11-27 25-27-8 7-11 17-8 27 3 10 10 16 19 18-17 8-36-2-36-18Z" fill="url(#gold)"/>
+<path d="M80 326h352v186H80z" fill="#f7f0dc"/>
+<text x="256" y="365" text-anchor="middle" font-family="Georgia,serif" font-size="23" letter-spacing="3" fill="#073d32">MADRASSAH</text>
+<text x="256" y="423" text-anchor="middle" font-family="Georgia,serif" font-size="52" fill="#073d32">AL MADINA</text>
+<path d="M137 448h83m72 0h83" stroke="#c69b42" stroke-width="2"/><path d="M256 438l5 8 9 2-9 4-5 8-5-8-9-4 9-2z" fill="#c69b42"/>
+<text x="256" y="487" text-anchor="middle" font-family="serif" font-size="24" fill="#073d32">مدرسة المدينة</text></svg>
