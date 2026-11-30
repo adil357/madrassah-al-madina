@@ -301,11 +301,13 @@ async function wireAdminAccounts(){
    try{
     const {data,error}=await currentDb.functions.invoke('admin-invite-user',{body});
     if(error||data?.error){currentStatus.textContent='Création impossible : '+(data?.error||error.message);return;}
-    currentStatus.textContent=data.message||'Compte créé.';
+    const successMessage=data.message||'Compte créé.';
     currentForm.reset();
     const resetRole=currentForm.querySelector('#admin-account-role');
     resetRole.dispatchEvent(new Event('change',{bubbles:true}));
     await wireAdminAccounts();
+    const finalStatus=currentForm.querySelector('#admin-invite-status');
+    if(finalStatus)finalStatus.textContent=successMessage;
    }catch(error){
     currentStatus.textContent='Création impossible : '+String(error?.message||error);
     console.error('[Madrassah] Création de compte impossible:',error);
