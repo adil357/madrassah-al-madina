@@ -68,34 +68,37 @@ try {
       if (!title || !content.trim()) throw new Error('La page ne s’affiche pas ou reste vide.');
       report.navigation.push({ label, selector, status: 'PASS', pageTitle: title });
       report.summary.passed++;
+      await inventoryCurrentPageButtons();
     } catch (error) {
       report.navigation.push({ label, selector, status: 'FAIL', reason: error.message });
       report.summary.failed++;
     }
   }
 
-  const allButtons = await page.locator('button:visible').evaluateAll(elements => elements.map((el, index) => ({
-    label: (el.innerText || el.getAttribute('aria-label') || el.title || 'Bouton sans texte').replace(/\s+/g, ' ').trim(),
-    id: el.id || '',
-    type: el.getAttribute('type') || 'button',
-    disabled: el.disabled,
-    page: document.querySelector('#page-title')?.textContent?.trim() || ''
-  })));
-
-  const seen = new Set();
-  for (const item of allButtons) {
-    const key = [item.page, item.id, item.label].join('|');
-    if (seen.has(key)) continue;
-    seen.add(key);
-    const label = item.label.toLowerCase();
-    const risky = item.type === 'submit' || /supprimer|effacer|retirer|ajouter|créer|creer|enregistrer|sauvegarder|publier|envoyer|valider|confirmer|déconnexion|logout|payer|inscrire|affecter/.test(label);
-    report.buttons.push({
-      ...item,
-      status: risky ? 'NOT_AUTO_CLICKED' : 'INVENTORIED',
-      reason: risky ? 'Action potentiellement modificatrice : non cliquée automatiquement pour protéger les données.' : 'Bouton répertorié ; action métier non simulée automatiquement.'
-    });
-    if (risky) report.summary.skipped++;
+  const seenButtons = new Set();
+  async function inventoryCurrentPageButtons() {
+    const currentButtons = await page.locator('#page-content button:visible, .topbar button:visible').evaluateAll(elements => elements.map(el => ({
+      label: (el.innerText || el.getAttribute('aria-label') || el.title || 'Bouton sans texte').replace(/\s+/g, ' ').trim(),
+      id: el.id || '',
+      type: el.getAttribute('type') || 'button',
+      disabled: el.disabled,
+      page: document.querySelector('#page-title')?.textContent?.trim() || 'Connexion'
+    })));
+    for (const item of currentButtons) {
+      const key = [item.page, item.id, item.label].join('|');
+      if (seenButtons.has(key)) continue;
+      seenButtons.add(key);
+      const risky = item.type === 'submit' || /supprimer|effacer|retirer|ajouter|créer|creer|enregistrer|sauvegarder|publier|envoyer|valider|confirmer|déconnexion|logout|payer|inscrire|affecter/.test(item.label.toLowerCase());
+      report.buttons.push({
+        ...item,
+        status: risky ? 'NOT_AUTO_CLICKED' : 'INVENTORIED',
+        reason: risky ? 'Action potentiellement modificatrice : non cliquée automatiquement pour protéger les données.' : 'Bouton repéré ; son action métier doit être vérifiée avec un scénario de test dédié.'
+      });
+      if (risky) report.summary.skipped++;
+    }
   }
+
+  await inventoryCurrentPageButtons();
 
   if (report.consoleErrors.length || report.pageErrors.length) {
     report.summary.failed += report.consoleErrors.length + report.pageErrors.length;
