@@ -280,30 +280,40 @@ async function wireAdminAccounts(){
    status.textContent='Rôle mis à jour.';await render();
   }));
  }
- let accountSubmitting=false;
- async function createAccount(event){
-  event.preventDefault();
-  if(accountSubmitting)return;
-  if(!form.reportValidity())return;
-  if(passwordInput.value.length<8){status.textContent='Le mot de passe doit contenir au moins 8 caractères.';return;}
-  accountSubmitting=true;submitButton.disabled=true;submitButton.textContent='Création…';
-  const noEmail=['eleve','parent'].includes(roleField.value);
-  status.textContent=noEmail?'Création du compte sans e-mail…':'Création directe du compte avec e-mail…';
-  const fd=new FormData(form),body={full_name:fd.get('full_name'),email:fd.get('email'),username:fd.get('username'),role:fd.get('role'),password:fd.get('password')};
-  try{
-   const {data,error}=await db.functions.invoke('admin-invite-user',{body});
-   if(error||data?.error){status.textContent='Création impossible : '+(data?.error||error.message);return;}
-   status.textContent=data.message||'Compte créé.';
-   form.reset();syncAccountMode();await render();
-  }catch(error){
-   status.textContent='Création impossible : '+String(error?.message||error);
-   console.error('[Madrassah] Création de compte impossible:',error);
-  }finally{
-   accountSubmitting=false;submitButton.disabled=false;syncAccountMode();
-  }
+ if(!window.madinaAdminCreateClickBound){
+  window.madinaAdminCreateClickBound=true;
+  document.addEventListener('click',async event=>{
+   const button=event.target.closest('#admin-invite-form button[type="submit"]');
+   if(!button)return;
+   window.__madinaAdminCreateClickSeen=true;
+   event.preventDefault();
+   const currentForm=button.closest('form');
+   if(!currentForm||!currentForm.reportValidity())return;
+   const currentRole=currentForm.querySelector('#admin-account-role');
+   const currentPassword=currentForm.querySelector('[name="password"]');
+   const currentStatus=currentForm.querySelector('#admin-invite-status');
+   const currentDb=window.madinaSupabase;
+   if(currentPassword.value.length<8){currentStatus.textContent='Le mot de passe doit contenir au moins 8 caractères.';return;}
+   button.disabled=true;button.textContent='Création…';
+   const noEmail=['eleve','parent'].includes(currentRole.value);
+   currentStatus.textContent=noEmail?'Création du compte sans e-mail…':'Création directe du compte avec e-mail…';
+   const fd=new FormData(currentForm),body={full_name:fd.get('full_name'),email:fd.get('email'),username:fd.get('username'),role:fd.get('role'),password:fd.get('password')};
+   try{
+    const {data,error}=await currentDb.functions.invoke('admin-invite-user',{body});
+    if(error||data?.error){currentStatus.textContent='Création impossible : '+(data?.error||error.message);return;}
+    currentStatus.textContent=data.message||'Compte créé.';
+    currentForm.reset();
+    const resetRole=currentForm.querySelector('#admin-account-role');
+    resetRole.dispatchEvent(new Event('change',{bubbles:true}));
+    await wireAdminAccounts();
+   }catch(error){
+    currentStatus.textContent='Création impossible : '+String(error?.message||error);
+    console.error('[Madrassah] Création de compte impossible:',error);
+   }finally{
+    button.disabled=false;
+   }
+  },true);
  }
- submitButton.addEventListener('click',createAccount);
- form.addEventListener('submit',createAccount);
  form.dataset.submitHandlerBound='1';
  await render();
 }
