@@ -172,14 +172,23 @@ async function accountPage(){
  box.innerHTML='<div class="admin-setting"><div><b>Professeurs ('+teachers.length+')</b><p>'+(teachers.length?teachers.map(name).join(' · '):'Aucun professeur affecté pour le moment.')+'</p></div></div><div class="admin-setting"><div><b>Élèves ('+students.length+')</b><p>'+(students.length?students.map(name).join(' · '):'Aucun élève affecté pour le moment.')+'</p></div></div>';};
  select.addEventListener('change',renderRoster);if(classes.length)renderRoster();else box.textContent='Aucune classe enregistrée.';
 }
-const adminButton=nav.querySelector('[data-school-page="admin"]');
-const accountButton=nav.querySelector('[data-school-page="account"]');
-const spacesButton=nav.querySelector('[data-school-page="spaces"]');
-const quizButton=nav.querySelector('[data-school-page="quizzes"]');
-adminButton?.addEventListener('click',()=>adminPage());
-accountButton?.addEventListener('click',()=>accountPage());
-spacesButton?.addEventListener('click',()=>rolePage('Super administrateur'));
-quizButton?.addEventListener('click',quizPage);
+// Navigation déléguée : fonctionne aussi lorsque le texte ou l’icône du bouton est cliqué.
+document.addEventListener('click',event=>{
+ const button=event.target.closest('#navigation [data-school-page]');
+ if(!button||button.disabled||button.hidden)return;
+ event.preventDefault();
+ const action=button.dataset.schoolPage;
+ try{
+  if(action==='admin')adminPage();
+  else if(action==='account')accountPage().catch(error=>{console.error('[Madrassah] Ouverture de Mon compte impossible:',error);page('account','Mon compte','<div class="card notice">Impossible d’ouvrir Mon compte. Réessaie après actualisation.</div>');});
+  else if(action==='spaces')rolePage('Super administrateur');
+  else if(action==='quizzes')quizPage();
+  else if(action==='teacher')teacherPage('grades').catch(error=>{console.error('[Madrassah] Ouverture de l’espace enseignant impossible:',error);page('teacher','Espace enseignant','<div class="card notice">Impossible d’ouvrir cet espace. Vérifie les accès et réessaie.</div>');});
+ }catch(error){
+  console.error('[Madrassah] Navigation école impossible:',action,error);
+  page(action,'Erreur','<div class="card notice">Une erreur empêche cette rubrique de s’ouvrir. Consulte la console ou contacte le Super administrateur.</div>');
+ }
+});
 
 
 
