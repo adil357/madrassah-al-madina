@@ -28,8 +28,8 @@ jobs:
       - name: Tester le site
         env:
           MADINA_TEST_URL: https://madrassah-al-madina.github.io/madrassah-al-madina/
-          MADINA_TEST_IDENTIFIER: \${{ secrets.MADINA_TEST_IDENTIFIER }}
-          MADINA_TEST_PASSWORD: \${{ secrets.MADINA_TEST_PASSWORD }}
+          MADINA_TEST_IDENTIFIER: ${{ secrets.MADINA_TEST_IDENTIFIER }}
+          MADINA_TEST_PASSWORD: ${{ secrets.MADINA_TEST_PASSWORD }}
         run: npm run test:audit
       - name: Publier le rapport
         if: always()
