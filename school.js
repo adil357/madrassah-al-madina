@@ -283,6 +283,7 @@ async function wireAdminAccounts(){
  if(!window.madinaAdminInviteSubmitBound){
   window.madinaAdminInviteSubmitBound=true;
   document.addEventListener('submit',async event=>{
+   window.__madinaAdminSubmitSeen=true;
    const currentForm=event.target;
    if(currentForm?.id!=='admin-invite-form')return;
    event.preventDefault();
@@ -310,7 +311,7 @@ async function wireAdminAccounts(){
     currentStatus.textContent='Création impossible : '+String(error?.message||error);
     console.error('[Madrassah] Création de compte impossible:',error);
    }
-  });
+  },true);
  }
  form.dataset.submitHandlerBound='1';
  await render();
