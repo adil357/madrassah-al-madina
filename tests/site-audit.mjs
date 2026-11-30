@@ -20,7 +20,9 @@ const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
 page.on('console', message => {
   if (message.type() === 'error') report.consoleErrors.push(message.text());
 });
-page.on('pageerror', error => report.pageErrors.push(error.message));
+page.on('pageerror', error => report.pageErrors.push(error.stack || error.message));
+page.on('console', message => { if (message.type() === 'error') report.consoleErrors.push(message.text()); });
+page.on('requestfailed', request => report.notes.push('Requête échouée : ' + request.url() + ' — ' + (request.failure()?.errorText || 'inconnue')));
 
 try {
   const response = await page.goto(BASE_URL, { waitUntil: 'domcontentloaded', timeout: 45000 });
