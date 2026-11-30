@@ -270,6 +270,7 @@ const server = http.createServer((req, res) => {
         status: document.querySelector('#admin-invite-status')?.textContent || 'status absent',
         submitEventSeen: !!window.__adminSubmitEventSeen,
         documentSubmitSeen: !!window.__madinaAdminSubmitSeen,
+        documentSubmitTarget: window.__madinaAdminSubmitTargetId || null,
         delegatedHandlerBound: !!window.madinaAdminInviteSubmitBound,
         formHandlerBound: document.querySelector('#admin-invite-form')?.dataset.submitHandlerBound || null,
         buttonDisabled: document.querySelector('#admin-invite-form button[type="submit"]')?.disabled,
