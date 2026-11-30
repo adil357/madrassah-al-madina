@@ -26,6 +26,8 @@ const server = http.createServer((req, res) => {
   const page = await browser.newPage();
   const errors = [];
   page.on('pageerror', error => errors.push(error.stack || error.message));
+  page.on('console', message => { if (message.type() === 'error') errors.push('CONSOLE: ' + message.text()); });
+  page.on('requestfailed', request => errors.push('REQUEST FAILED: ' + request.url() + ' — ' + (request.failure()?.errorText || 'unknown')));
   await page.route('**/supabase-js*', route => route.fulfill({
     status: 200, contentType: 'text/javascript',
     body: `window.supabase = { createClient: () => {
@@ -105,6 +107,7 @@ const server = http.createServer((req, res) => {
     });
     
     await page.locator('.app-shell').waitFor({ state: 'visible', timeout: 10000 });
+    if (await page.locator('html').getAttribute('data-auth') !== 'app') throw new Error('Authentication mock did not open the app shell; auth=' + await page.locator('html').getAttribute('data-auth') + '; errors=' + errors.join(' | '));
     await page.getByText('Bienvenue à la Madrassah').waitFor();
     const expected = {
       dashboard:'Tableau de bord', class1:'Classe 1 · Apprendre l’arabe', quran:'Coran virtuel', duas:'Douas & Kalimas', islamicAssistant:'Assistant islamique IA',
