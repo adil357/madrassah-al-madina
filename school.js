@@ -285,6 +285,7 @@ async function wireAdminAccounts(){
   document.addEventListener('submit',async event=>{
    window.__madinaAdminSubmitSeen=true;
    const currentForm=event.target;
+   window.__madinaAdminSubmitTargetId=currentForm?.id||currentForm?.tagName||'unknown';
    if(currentForm?.id!=='admin-invite-form')return;
    event.preventDefault();
    const currentRole=currentForm.querySelector('#admin-account-role');
