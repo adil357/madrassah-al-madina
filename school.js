@@ -81,7 +81,8 @@ content.querySelectorAll('[data-admin-go]').forEach(b=>b.addEventListener('click
 content.querySelectorAll('[data-admin-preview]').forEach(b=>b.addEventListener('click',()=>openAdminPreview(b.dataset.adminPreview)));
 if(section==='overview')wireAdminOverview();
 if(section==='classes')wireAdminClassManager();
-if(section==='maintenance')wireAdminMaintenance();\nif(section==='security')wireAdminSecurityScan();
+if(section==='maintenance')wireAdminMaintenance();
+if(section==='security')wireAdminSecurityScan();
 if(section==='accounts')wireAdminAccounts();
 if(section==='teachers')loadAdminClassAssignments('teachers');
 if(section==='students'){loadAdminClassAssignments('students');wireAdminParentLinks();}
