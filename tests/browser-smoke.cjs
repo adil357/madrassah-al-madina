@@ -230,6 +230,7 @@ const server = http.createServer((req, res) => {
     if (!(await page.locator('#admin-invite-form [name="password"]').evaluate(el => el.required))) throw new Error('Teacher password should be required for direct account creation');
     await page.locator('#admin-invite-form [name="full_name"]').fill('Professeur Test');
     await page.locator('#admin-invite-form [name="email"]').fill('prof@test.fr');
+    await page.locator('#admin-invite-form [name="username"]').fill('prof.test');
     await page.locator('#admin-invite-form [name="password"]').fill('TestPass123!');
     await page.locator('#admin-invite-form [name="role"]').selectOption('enseignant');
     await page.locator('#admin-invite-form button[type="submit"]').click();
