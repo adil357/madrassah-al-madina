@@ -233,8 +233,17 @@ const server = http.createServer((req, res) => {
     await page.locator('#admin-invite-form [name="username"]').fill('prof.test');
     await page.locator('#admin-invite-form [name="password"]').fill('TestPass123!');
     await page.locator('#admin-invite-form [name="role"]').selectOption('enseignant');
+    const accountFormState = await page.locator('#admin-invite-form').evaluate(form => ({
+      valid: form.checkValidity(),
+      invalid: [...form.elements].filter(el => !el.checkValidity()).map(el => ({name:el.name,value:el.value,required:el.required,type:el.type,validationMessage:el.validationMessage}))
+    }));
+    if (!accountFormState.valid) throw new Error('Admin account test form is invalid: ' + JSON.stringify(accountFormState));
     await page.locator('#admin-invite-form button[type="submit"]').click();
-    await page.getByText('Compte créé et activé directement').waitFor();
+    try { await page.getByText('Compte créé et activé directement').waitFor({timeout:8000}); }
+    catch (error) {
+      const diagnostic = await page.locator('#admin-invite-status').textContent().catch(() => 'status absent');
+      throw new Error('Admin account creation did not finish. Status: ' + diagnostic + '. Form: ' + JSON.stringify(accountFormState));
+    }
     await page.locator('[data-admin-go="teachers"]').click();
     await page.locator('#admin-teacher-assignments').waitFor();
     await page.locator('#admin-assignment-form').waitFor();
