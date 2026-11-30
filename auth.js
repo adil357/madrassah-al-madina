@@ -278,7 +278,7 @@
     status.textContent = '';
     try {
       const { error } = await client.auth.resetPasswordForEmail(address, {
-        redirectTo: `${window.location.origin}${window.location.pathname.endsWith('/') ? window.location.pathname : `${window.location.pathname}/`}`
+        redirectTo: 'https://madrassah-al-madina.github.io/madrassah-al-madina/'
       });
       status.textContent = error
         ? "Impossible d'envoyer le lien. Vérifie la configuration e-mail Supabase."
@@ -297,7 +297,7 @@
     if (!address || !address.trim()) return;
     showError("Envoi du lien de réinitialisation…");
     try {
-      const redirectTo = `${window.location.origin}${window.location.pathname.endsWith('/') ? window.location.pathname : `${window.location.pathname}/`}`;
+      const redirectTo = 'https://madrassah-al-madina.github.io/madrassah-al-madina/';
       const { error } = await client.auth.resetPasswordForEmail(address.trim(), { redirectTo });
       if (error) {
         console.error('[Madrassah] Password reset request failed:', error);
