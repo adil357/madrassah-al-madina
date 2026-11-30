@@ -1,0 +1,40 @@
+name: Test automatique du site
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '0 6 * * 1'
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Récupérer le projet
+        uses: actions/checkout@v4
+      - name: Installer Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Installer Playwright
+        run: |
+          npm install
+          npx playwright install --with-deps chromium
+      - name: Tester le site
+        env:
+          MADINA_TEST_URL: https://madrassah-al-madina.github.io/madrassah-al-madina/
+          MADINA_TEST_IDENTIFIER: \${{ secrets.MADINA_TEST_IDENTIFIER }}
+          MADINA_TEST_PASSWORD: \${{ secrets.MADINA_TEST_PASSWORD }}
+        run: npm run test:audit
+      - name: Publier le rapport
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rapport-test-madrassah
+          path: test-results/
+          if-no-files-found: warn
