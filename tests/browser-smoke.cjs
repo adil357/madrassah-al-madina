@@ -119,6 +119,30 @@ const server = http.createServer((req, res) => {
       await page.locator('button[data-page="' + key + '"]').click();
       await page.waitForFunction(expectedTitle => document.getElementById('page-title')?.textContent === expectedTitle, title);
     }
+
+    // Test the school-specific navigation before unrelated content tests can stop the run.
+    await page.locator('[data-school-page="teacher"]').click();
+    await page.locator('#teacher-grade-form').waitFor();
+    console.log('PASS: Espace enseignant opens and displays the grade form.');
+    await page.locator('[data-school-page="quizzes"]').click();
+    await page.waitForFunction(() => document.getElementById('page-title')?.textContent === 'Quiz & apprentissage');
+    console.log('PASS: Quiz & apprentissage navigation opens.');
+    await page.evaluate(() => {
+      window.madinaProfile.role='super_admin';
+      const account=document.querySelector('[data-school-page="account"]');
+      const admin=document.querySelector('[data-school-page="admin"]');
+      if(account)account.hidden=false;
+      if(admin)admin.hidden=false;
+    });
+    await page.locator('[data-school-page="account"]').click();
+    await page.locator('#account-class-roster').waitFor();
+    console.log('PASS: Mon compte navigation opens.');
+    await page.locator('[data-school-page="admin"]').click();
+    await page.locator('.admin-title-row').waitFor();
+    console.log('PASS: Super administrateur navigation opens.');
+    await page.locator('[data-school-page="spaces"]').click();
+    await page.locator('.admin-title-row').waitFor();
+    console.log('PASS: Espaces navigation responds for Super administrateur.');
     await page.locator('button[data-page="class1"]').click();
     await page.locator('#class1-lesson').waitFor();
     if (!(await page.locator('.class1-letter-card').count()) || !(await page.locator('.class1-arabic').first().textContent()).includes('ا')) throw new Error('Class 1 Arabic alphabet page did not render');
