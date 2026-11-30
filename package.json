@@ -1,0 +1,11 @@
+{
+  "name": "madrassah-al-madina",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:audit": "node tests/site-audit.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.55.0"
+  }
+}
