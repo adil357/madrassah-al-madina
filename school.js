@@ -183,7 +183,6 @@ document.addEventListener('click',event=>{
   else if(action==='account')accountPage().catch(error=>{console.error('[Madrassah] Ouverture de Mon compte impossible:',error);page('account','Mon compte','<div class="card notice">Impossible d’ouvrir Mon compte. Réessaie après actualisation.</div>');});
   else if(action==='spaces')rolePage('Super administrateur');
   else if(action==='quizzes')quizPage();
-  else if(action==='teacher')teacherPage('grades').catch(error=>{console.error('[Madrassah] Ouverture de l’espace enseignant impossible:',error);page('teacher','Espace enseignant','<div class="card notice">Impossible d’ouvrir cet espace. Vérifie les accès et réessaie.</div>');});
  }catch(error){
   console.error('[Madrassah] Navigation école impossible:',action,error);
   page(action,'Erreur','<div class="card notice">Une erreur empêche cette rubrique de s’ouvrir. Consulte la console ou contacte le Super administrateur.</div>');
@@ -509,5 +508,10 @@ async function teacherPage(tab='grades'){
 }
 
 const teacherButton=nav.querySelector('[data-school-page="teacher"]');
-teacherButton?.addEventListener('click',()=>teacherPage('grades'));
+teacherButton?.addEventListener('click',()=>{
+ teacherPage('grades').catch(error=>{
+  console.error('[Madrassah] Espace enseignant :',error);
+  page('teacher','Espace enseignant','<div class="card notice">Une erreur empêche le chargement de ton espace enseignant. Réessaie ou contacte le Super administrateur.</div>');
+ });
+});
 })();
