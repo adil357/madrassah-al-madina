@@ -185,7 +185,12 @@
       const accountNav = document.querySelector('[data-school-page="account"]');
       if (accountNav) accountNav.hidden = profile.role !== 'super_admin';
       const adminNav = document.querySelector('[data-school-page="admin"]');
-      if (adminNav) adminNav.hidden = profile.role !== 'super_admin';
+      if (adminNav) {
+        const role = String(profile.role || '').toLowerCase();
+        adminNav.hidden = !['super_admin', 'directeur'].includes(role);
+        const label = adminNav.querySelector('span');
+        if (label) label.textContent = role === 'directeur' ? 'Espace directeur' : 'Super administrateur';
+      }
       const teacherNav = document.querySelector('[data-school-page="teacher"]');
       if (teacherNav) teacherNav.hidden = !['enseignant','teacher','professeur','administration','directeur','super_admin'].includes(String(profile.role || '').toLowerCase());
       const parentContactsNav = document.getElementById('parent-contacts-nav');
