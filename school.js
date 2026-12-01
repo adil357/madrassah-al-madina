@@ -72,6 +72,13 @@ const quizData=[
 ['Comment Soulayman réagit-il aux paroles de la fourmi ?',['Il sourit et remercie Allah','Il se met en colère','Il quitte immédiatement la vallée'],0,'Il sourit à ses paroles et demande à Allah de lui inspirer la gratitude. Coran, sourate An-Naml, 27:19.'],
 ['Quelle épreuve touche le prophète Ayoub ?',['Une grande souffrance','Une longue traversée en bateau','La perte de son royaume au profit de son frère'],0,'Ayoub invoque Allah au sujet de la souffrance qui le touche. Coran, sourate Al-Anbiya, 21:83.'],
 ['Comment Allah répond-Il à l’invocation d’Ayoub ?',['Il éloigne son mal et lui rend sa famille','Il lui demande de quitter son pays','Il le charge de construire une arche'],0,'Allah répond à son invocation et éloigne le mal qui le touchait. Coran, sourate Al-Anbiya, 21:84.']]}
+,
+{title:'Ramadan et le jeûne',level:'Débutant',questions:[
+['Quel est le mois du jeûne obligatoire ?',['Rajab','Ramadan','Chawwal'],1,'Le jeûne obligatoire a lieu pendant le mois de Ramadan.'],
+['Quel repas prend-on avant l’aube ?',['Iftar','Souhour','Walima'],1,'Le souhour est le repas pris avant l’aube.'],
+['À quel moment rompt-on le jeûne ?',['Au coucher du soleil','À midi','Après Fajr'],0,'Le jeûne du jour se termine au coucher du soleil, à l’entrée de Maghrib.'],
+['Quelle prière nocturne est particulièrement pratiquée pendant Ramadan ?',['Tarawih','Duha','Janaza'],0,'La prière de Tarawih est une prière nocturne associée à Ramadan.'],
+['Quelle nuit est décrite comme meilleure que mille mois ?',['Laylat al-Qadr','La nuit du vendredi','La nuit du Mi’raj'],0,'Laylat al-Qadr est décrite comme meilleure que mille mois dans la sourate Al-Qadr.']] }
 ];
 let currentQuiz=0,index=0,score=0,answered=false;
 function page(key,title,html){document.getElementById('page-title').textContent=title;document.getElementById('crumb').textContent=title;content.innerHTML=html;document.querySelectorAll('.nav-item[data-page],.nav-item[data-school-page]').forEach(b=>b.classList.toggle('active',(b.dataset.page||b.dataset.schoolPage)===key));}
