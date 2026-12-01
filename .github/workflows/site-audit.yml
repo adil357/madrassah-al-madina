@@ -25,6 +25,10 @@ jobs:
         run: |
           npm install
           npx playwright install --with-deps chromium
+      - name: Vérifier la syntaxe JavaScript
+        run: |
+          node --check app.js
+          node --check school.js
       - name: Tester le site
         env:
           MADINA_TEST_URL: https://madrassah-al-madina.github.io/madrassah-al-madina/
