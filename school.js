@@ -158,8 +158,23 @@ stage.querySelectorAll('[data-answer]').forEach(b=>b.onclick=()=>{if(answered)re
 document.getElementById('quiz-next').onclick=()=>{if(index<quizData[currentQuiz].questions.length-1){index++;answered=false;renderQuestion();}else{const p=JSON.parse(localStorage.getItem('madinaQuizProgress')||'{}');p[currentQuiz]={best:Math.max(p[currentQuiz]?.best||0,score),last:score};localStorage.setItem('madinaQuizProgress',JSON.stringify(p));stage.innerHTML='<h3>Quiz terminé !</h3><div class="stat">'+score+' / '+quizData[currentQuiz].questions.length+'</div><button class="primary" id="again">Recommencer</button>';document.getElementById('again').onclick=()=>startQuiz(currentQuiz);}};
 }
 async function accountPage(){
- if(window.madinaProfile?.role!=='super_admin'){page('account','Mon compte','<div class="card"><h3>Accès réservé</h3></div>');return;}
  const profile=window.madinaProfile||{},db=window.madinaSupabase;
+ if(profile.role!=='super_admin'){
+  page('account','Mon compte',`<section class="card"><h3>Mon adresse e-mail</h3><p class="section-sub">Une adresse vérifiée permet de récupérer ton mot de passe si tu l’oublies.</p><label for="account-contact-email">Adresse e-mail enregistrée</label><input class="field" id="account-contact-email" type="email" value="${escapeTeacher(profile.contact_email||'')}" readonly><p class="notice">Si l’administration vient d’ajouter ton adresse, appuie sur le bouton pour recevoir un e-mail de vérification. Elle ne sera utilisable pour récupérer ton mot de passe qu’après confirmation.</p><button class="primary" id="account-verify-email" type="button" ${profile.contact_email?'':'disabled'}>Envoyer le lien de vérification</button><p id="account-email-status" class="teacher-status" role="status"></p></section>`);
+  const verify=document.getElementById('account-verify-email'),status=document.getElementById('account-email-status');
+  verify?.addEventListener('click',async()=>{
+   verify.disabled=true;status.textContent='Envoi de la demande de vérification…';
+   try{
+    const {data:{user},error:userError}=await db.auth.getUser();if(userError||!user)throw userError||new Error('Session introuvable.');
+    const email=String(profile.contact_email||'').trim().toLowerCase();if(!email)throw new Error('Aucune adresse e-mail enregistrée. Contacte l’administration.');
+    if(user.email?.toLowerCase()===email&&user.email_confirmed_at){status.textContent='Cette adresse est déjà vérifiée.';return;}
+    const {error}=await db.auth.updateUser({email});if(error)throw error;
+    status.textContent='Demande envoyée. Ouvre ta boîte mail et clique sur le lien de confirmation pour associer cette adresse à ton compte.';
+   }catch(error){status.textContent='Impossible de lancer la vérification : '+(error?.message||String(error));}
+   finally{verify.disabled=false;}
+  });
+  return;
+ }
  page('account','Mon compte',`<div class="card"><div class="admin-head"><div><h3>${escapeTeacher(profile.full_name||profile.username||'Administrateur')}</h3><p>Compte Super administrateur · Vue de l’organisation des classes</p></div><span class="pill">Mon compte</span></div><div class="admin-module-grid"><article class="card"><h3>Élèves et classes</h3><p>Consulte les élèves affectés à chaque classe et ajoute ou retire leurs affectations.</p><button class="primary" id="account-manage-students">Gérer les élèves</button></article><article class="card"><h3>Enseignants</h3><p>Vérifie quels professeurs sont responsables de chaque classe.</p><button class="primary" id="account-manage-teachers">Gérer les professeurs</button></article></div><section class="card"><h3>Qui est dans chaque classe ?</h3><label for="account-class-select">Choisir une classe</label><select class="field" id="account-class-select"><option value="">Chargement des classes…</option></select><div id="account-class-roster" class="admin-assignment-list"><p class="muted">Chargement des élèves et des professeurs…</p></div></section></div>`);
  document.getElementById('account-manage-students')?.addEventListener('click',()=>adminPage('students'));
  document.getElementById('account-manage-teachers')?.addEventListener('click',()=>adminPage('teachers'));
@@ -272,7 +287,14 @@ async function wireAdminAccounts(){
   const {data,error}=await db.from('profiles').select('id,full_name,username,role,contact_email').order('full_name');
   if(error){list.textContent='Impossible de charger les comptes : '+error.message;return;}
   if(!data?.length){list.textContent='Aucun compte.';return;}
-  list.innerHTML=data.map(p=>'<div class="admin-account-row"><div><b>'+escapeTeacher(p.full_name||p.username||'Compte')+'</b><small>'+escapeTeacher(p.contact_email||p.username||'Identifiant sans e-mail')+'</small></div><select class="field" data-account-role="'+escapeTeacher(p.id)+'" '+(p.role==='super_admin'?'disabled':'')+'>'+(p.role==='super_admin'?'<option value="super_admin" selected>Super administrateur</option>':adminRoleOptions.map(([v,l])=>'<option value="'+v+'" '+(p.role===v?'selected':'')+'>'+l+'</option>').join(''))+'</select><button class="action" data-save-account-role="'+escapeTeacher(p.id)+'" '+(p.role==='super_admin'?'disabled':'')+'>Enregistrer</button></div>').join('');
+  list.innerHTML=data.map(p=>'<div class="admin-account-row"><div><b>'+escapeTeacher(p.full_name||p.username||'Compte')+'</b><small>'+escapeTeacher(p.username||'Identifiant')+' · '+escapeTeacher(p.contact_email||'Aucune adresse e-mail')+'</small><label>Adresse e-mail à associer<input class="field" type="email" data-account-email="'+escapeTeacher(p.id)+'" value="'+escapeTeacher(p.contact_email||'')+'" placeholder="nom@exemple.fr"></label><button class="action" data-save-account-email="'+escapeTeacher(p.id)+'" '+(p.id===window.madinaUserId?'disabled':'')+'>Enregistrer l’adresse</button><small>Le membre devra confirmer cette adresse depuis « Mon compte ».</small></div><select class="field" data-account-role="'+escapeTeacher(p.id)+'" '+(p.role==='super_admin'?'disabled':'')+'>'+(p.role==='super_admin'?'<option value="super_admin" selected>Super administrateur</option>':adminRoleOptions.map(([v,l])=>'<option value="'+v+'" '+(p.role===v?'selected':'')+'>'+l+'</option>').join(''))+'</select><button class="action" data-save-account-role="'+escapeTeacher(p.id)+'" '+(p.role==='super_admin'?'disabled':'')+'>Enregistrer le rôle</button></div>').join('');
+  list.querySelectorAll('[data-save-account-email]').forEach(button=>button.addEventListener('click',async()=>{
+   const userId=button.dataset.saveAccountEmail,email=list.querySelector('[data-account-email="'+userId+'"]').value.trim();
+   if(!email){status.textContent='Saisis une adresse e-mail valide.';return;}
+   button.disabled=true;const {data:result,error:invokeError}=await db.functions.invoke('admin-invite-user',{body:{action:'set_contact_email',user_id:userId,email}});
+   button.disabled=false;if(invokeError||result?.error){status.textContent='Erreur : '+(result?.error||invokeError.message);return;}
+   status.textContent=result.message||'Adresse enregistrée.';await render();
+  }));
   list.querySelectorAll('[data-save-account-role]').forEach(button=>button.addEventListener('click',async()=>{
    const userId=button.dataset.saveAccountRole,role=list.querySelector('[data-account-role="'+userId+'"]').value;
    button.disabled=true;const {data:result,error:invokeError}=await db.functions.invoke('admin-invite-user',{body:{action:'set_role',user_id:userId,role}});
