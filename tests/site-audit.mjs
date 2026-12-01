@@ -49,12 +49,12 @@ try {
 
   const seenButtons = new Set();
   async function inventoryCurrentPageButtons() {
-    const currentButtons = await page.locator('#page-content button:visible, .topbar button:visible').evaluateAll(elements => elements.map(el => ({
+    const currentButtons = await page.locator('button:visible, [role="button"]:visible').evaluateAll(elements => elements.map(el => ({
       label: (el.innerText || el.getAttribute('aria-label') || el.title || 'Bouton sans texte').replace(/\s+/g, ' ').trim(),
       id: el.id || '',
       type: el.getAttribute('type') || 'button',
       disabled: el.disabled,
-      page: document.querySelector('#page-title')?.textContent?.trim() || 'Connexion'
+      page: document.querySelector('#page-title')?.textContent?.trim() || document.querySelector('.auth-card h1')?.textContent?.trim() || 'Page publique'
     })));
     for (const item of currentButtons) {
       const key = [item.page, item.id, item.label].join('|');
@@ -72,8 +72,31 @@ try {
 
   await inventoryCurrentPageButtons();
 
+  if (report.mode === 'public') {
+    const loginButton = page.locator('#madina-submit');
+    const forgotButton = page.locator('#madina-forgot');
+    if (await loginButton.isVisible().catch(() => false) && await loginButton.isEnabled().catch(() => false)) {
+      report.navigation.push({ label: 'Connexion', selector: '#madina-submit', status: 'PASS', pageTitle: 'Connexion' });
+      report.summary.passed++;
+    } else {
+      report.navigation.push({ label: 'Connexion', selector: '#madina-submit', status: 'FAIL', reason: 'Le bouton de connexion est absent, masqué ou désactivé.' });
+      report.summary.failed++;
+    }
+    if (await forgotButton.isVisible().catch(() => false) && await forgotButton.isEnabled().catch(() => false)) {
+      await forgotButton.click();
+      await page.waitForTimeout(300);
+      report.navigation.push({ label: 'Mot de passe oublié', selector: '#madina-forgot', status: 'PASS', pageTitle: 'Récupération du compte' });
+      report.summary.passed++;
+    } else {
+      report.navigation.push({ label: 'Mot de passe oublié', selector: '#madina-forgot', status: 'FAIL', reason: 'Le bouton de récupération est absent, masqué ou désactivé.' });
+      report.summary.failed++;
+    }
+    report.notes.push('Mode public : les espaces après connexion ne sont pas testés ici. Le test navigateur avec session Supabase simulée couvre les fonctions internes ; ajoute des identifiants de test dans les secrets GitHub pour un test réel des rôles et des données.');
+  }
+
   const navButtons = page.locator('#navigation button[data-page], #navigation button[data-school-page]');
-  const navCount = await navButtons.count();
+  const navCount = report.mode === 'authenticated' ? await navButtons.count() : 0;
+  if (report.mode !== 'authenticated') report.notes.push('Navigation privée ignorée dans ce rapport public : aucun faux résultat de clic n’est comptabilisé.');
 
   for (let i = 0; i < navCount; i++) {
     const button = navButtons.nth(i);
