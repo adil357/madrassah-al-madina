@@ -171,6 +171,7 @@
         return;
       }
       window.madinaProfile = profile;
+      window.madinaUserId = user.id;
       window.madinaSupabase = client;
       const maintenance = await getMaintenanceSettings();
       const role = String(profile.role || '').toLowerCase();
@@ -183,7 +184,7 @@
       }
       setAuthState('app');
       const accountNav = document.querySelector('[data-school-page="account"]');
-      if (accountNav) accountNav.hidden = profile.role !== 'super_admin';
+      if (accountNav) accountNav.hidden = false;
       const adminNav = document.querySelector('[data-school-page="admin"]');
       if (adminNav) {
         const role = String(profile.role || '').toLowerCase();
