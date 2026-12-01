@@ -133,14 +133,14 @@ const shortcuts={
 'Élève':[['📖 Coran virtuel','quran'],['Douas & Kalimas','duas'],['Apprendre l’arabe · Classe 1','class1'],['Quiz & apprentissage','quizzes'],['Cours & devoirs','courses'],['Présences & suivi','attendance'],['Messagerie','messages']],
 'Parent':[['Tableau de bord','dashboard'],['Suivi scolaire','attendance'],['Messagerie avec les professeurs','messages'],['Cours & devoirs','courses']],
 'Administration':[['Tableau de bord','dashboard'],['Messagerie','messages'],['Suivi scolaire','attendance']],
-'Directeur':[['Tableau de bord','dashboard'],['Messagerie','messages'],['Espace enseignant · toutes les classes','__teacher']]
+'Directeur':[['Tableau de bord','dashboard'],['Espace enseignant · toutes les classes','__teacher'],['Notes','__teacher-grades'],['Leçons','__teacher-lessons'],['Sanctions','__teacher-sanctions'],['Présences & retards','__teacher-attendance'],['Assistant pédagogique IA','__teacher-assistant'],['Messagerie','messages']]
 };
 const links=shortcuts[role]||[];
 page('spaces','Espaces de la madrassah',`<div class="card"><label for="role-select">Choisir un espace à prévisualiser</label><select id="role-select" class="field">${roles.filter(r=>r!=='Super administrateur').map(r=>'<option '+(r===role?'selected':'')+'>'+r+'</option>').join('')}</select><div class="role-preview-description">${data[role]||''}</div><h3>Accès rapides de cet espace</h3><div class="role-preview-links">${links.map(([label,key])=>'<button type="button" class="action" data-preview-page="'+key+'">'+label+'</button>').join('')}</div><p class="notice">Aperçu uniquement : ton compte conserve les droits Super administrateur. Pour vérifier les vraies restrictions Supabase d’un élève ou d’un parent, il faut ouvrir une session avec un compte de test de ce rôle.</p></div>`);
 document.getElementById('role-select').onchange=e=>rolePage(e.target.value);
 content.querySelectorAll('[data-preview-page]').forEach(button=>button.addEventListener('click',()=>{
  const key=button.dataset.previewPage;
- if(key==='__teacher'){teacherPage('grades');return;}
+ if(key==='__teacher'||key.startsWith('__teacher-')){const tab=key==='__teacher'?'grades':key.replace('__teacher-','');teacherPage(tab);return;}
  window.madinaShowPage?.(key);
  if(window.madinaAdminPreviewActive)addAdminPreviewBar(role);
 }));
