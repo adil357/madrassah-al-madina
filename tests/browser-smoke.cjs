@@ -240,7 +240,7 @@ const server = http.createServer((req, res) => {
     await page.locator('#security-scan-button').click();
     await page.getByText(/fichier\(s\) inspecté\(s\)/).waitFor();
     if (!(await page.locator('#security-scan-results').textContent()).includes('fichier')) throw new Error('Security scan did not report inspected files');
-    await page.locator('[data-admin-go="accounts"]').click();
+    await page.getByRole('button', { name: '＋ Créer un compte' }).click();
     await page.locator('#admin-invite-form').waitFor();
     await page.locator('#admin-invite-form [name="role"]').selectOption('eleve');
     if (!(await page.locator('#admin-account-password-wrap').isVisible())) throw new Error('Student account password field should be visible');
