@@ -9,8 +9,7 @@ const APP_SHELL = [
   './auth.js',
   './manifest.webmanifest',
   './apple-touch-icon.png?v=20261201-logo-vector-v2',
-  './icon.svg?v=20261201-logo-vector-v2',
-  './icon-192.png?v=20261201-logo-vector-v2'
+  './icon.svg?v=20261201-logo-vector-v2'
 ];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()));
