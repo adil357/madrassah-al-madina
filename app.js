@@ -1,5 +1,5 @@
 const pages={
-dashboard:{title:"Tableau de bord",html:`<h2 class="section-title">Bienvenue à la Madrassah</h2><p class="section-sub">Retrouvez ici les informations principales de votre espace.</p><section class="general-prayer prayer-dashboard card" aria-label="Horaires généraux de prière">
+dashboard:{title:"Tableau de bord",html:`<section class="card update-app-card" aria-labelledby="update-app-title"><h2 id="update-app-title">Mise à jour de l’application</h2><p class="section-sub">Récupère la dernière version de Madrassah Al Madina sans désinstaller l’application.</p><button class="primary" id="dashboard-update-app" type="button">↻ Mettre à jour l’application</button><p id="dashboard-update-status" class="notice" role="status" aria-live="polite">Appuie ici pour rechercher les nouveautés.</p></section><h2 class="section-title">Bienvenue à la Madrassah</h2><p class="section-sub">Retrouvez ici les informations principales de votre espace.</p><section class="general-prayer prayer-dashboard card" aria-label="Horaires généraux de prière">
 <div class="general-prayer-toolbar"><div class="prayer-mosque-select"><label for="prayer-mosque-choice">Afficher les horaires</label><select id="prayer-mosque-choice" class="field"><option value="">Horaires généraux · Saint-Denis</option></select></div><button class="action" id="general-prayer-settings" type="button">⚙ Réglages</button><input id="general-prayer-date" type="hidden"></div>
 <div id="general-prayer-settings-panel" class="general-prayer-settings" hidden>
 <label for="general-prayer-method">Méthode de calcul</label><select id="general-prayer-method" class="field"><option value="3">Ligue islamique mondiale</option><option value="2">ISNA</option><option value="4">Umm al-Qura (La Mecque)</option><option value="5">Autorité générale égyptienne</option><option value="1">Université des sciences islamiques de Karachi</option></select>
@@ -102,7 +102,37 @@ function wireClass1(){
  class1Lessons.forEach((data,i)=>{const b=document.createElement('button');b.type='button';b.className='action';b.textContent=(i+1)+'. '+data.title;b.addEventListener('click',()=>{stopAudio();current=i;render();});tabs.appendChild(b);});
  prev.addEventListener('click',()=>{if(current>0){stopAudio();current--;render();}});next.addEventListener('click',()=>{if(current<class1Lessons.length-1){stopAudio();current++;render();}});playAll.addEventListener('click',playPage);stop.addEventListener('click',stopAudio);speed.addEventListener('change',()=>{if(playing)stopAudio();status.textContent='Vitesse réglée. Relance la lecture pour appliquer le changement.';});render();
 }
-function showPage(key){const page=pages[key]||pages.dashboard;document.getElementById('page-title').textContent=page.title;document.getElementById('crumb').textContent=page.title;content.innerHTML=page.html;document.querySelectorAll('.nav-item[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===key));if(key==='install')wireInstallPage();if(key==='messages'&&typeof window.madinaWireMessaging==='function')window.madinaWireMessaging();if(key==='class1')wireClass1();if(key==='quran')wireQuran();if(key==='islamicAssistant')wireIslamicAssistant();if(key==='duas')wireDuaAudio();if(key==='courses')loadStudentLessons();if(key==='attendance')loadStudentRecords();if(key==='dashboard')loadParentContactForm();if(key==='dashboard')initGeneralPrayerTimes();if(key==='prayer-times')initGeneralPrayerTimes();if(key==='qibla')initQiblaPage();if(key==='parent-contacts')loadTeacherParentContacts();if(key==='messages')loadContactNotifications();if(window.madinaAdminPreviewActive)window.madinaAddAdminPreviewBar?.();content.querySelector('[data-open-password-help]')?.addEventListener('click',()=>showPage('password-help'));content.querySelector('[data-open-quran]')?.addEventListener('click',()=>showPage('quran'));}
+async function refreshInstalledApp(button,status){
+ if(button.disabled)return;
+ button.disabled=true;button.textContent='⏳ Vérification…';
+ status.textContent='Recherche des nouveautés et nettoyage de l’ancienne version…';
+ try{
+  if('serviceWorker' in navigator){
+   let registration=await navigator.serviceWorker.getRegistration('./');
+   if(!registration)registration=await navigator.serviceWorker.register('./service-worker.js',{scope:'./'});
+   try{await registration.update();}catch(updateError){console.warn('[Madrassah] Vérification de mise à jour',updateError);}
+   if(registration.waiting)registration.waiting.postMessage({type:'SKIP_WAITING'});
+  }
+  if('caches' in window){
+   const keys=await caches.keys();
+   await Promise.all(keys.filter(name=>name.startsWith('madina-shell-')).map(name=>caches.delete(name)));
+  }
+  status.textContent='Mise à jour vérifiée. Rechargement de l’application…';
+  button.textContent='✓ Rechargement…';
+  window.location.reload();
+ }catch(error){
+  console.error('[Madrassah] Actualisation manuelle impossible',error);
+  status.textContent='La mise à jour automatique a échoué. Vérifie ta connexion puis réessaie.';
+  button.disabled=false;button.textContent='↻ Réessayer la mise à jour';
+ }
+}
+function wireDashboardUpdate(){
+ const button=document.getElementById('dashboard-update-app');
+ const status=document.getElementById('dashboard-update-status');
+ if(!button||!status)return;
+ button.addEventListener('click',()=>refreshInstalledApp(button,status));
+}
+function showPage(key){const page=pages[key]||pages.dashboard;document.getElementById('page-title').textContent=page.title;document.getElementById('crumb').textContent=page.title;content.innerHTML=page.html;document.querySelectorAll('.nav-item[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===key));if(key==='install')wireInstallPage();if(key==='messages'&&typeof window.madinaWireMessaging==='function')window.madinaWireMessaging();if(key==='class1')wireClass1();if(key==='quran')wireQuran();if(key==='islamicAssistant')wireIslamicAssistant();if(key==='duas')wireDuaAudio();if(key==='courses')loadStudentLessons();if(key==='attendance')loadStudentRecords();if(key==='dashboard')wireDashboardUpdate();if(key==='dashboard')loadParentContactForm();if(key==='dashboard')initGeneralPrayerTimes();if(key==='prayer-times')initGeneralPrayerTimes();if(key==='qibla')initQiblaPage();if(key==='parent-contacts')loadTeacherParentContacts();if(key==='messages')loadContactNotifications();if(window.madinaAdminPreviewActive)window.madinaAddAdminPreviewBar?.();content.querySelector('[data-open-password-help]')?.addEventListener('click',()=>showPage('password-help'));content.querySelector('[data-open-quran]')?.addEventListener('click',()=>showPage('quran'));}
 function escapeSchoolText(value){return String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
 async function loadStudentLessons(){
  const box=content.querySelector('#student-lessons-list');if(!box)return;
