@@ -620,3 +620,11 @@ function wireQuran(){
  api('surah').then(data=>{surahs=data;fillSurahSelect(surahSelect);surahSelect.value=String(currentSurah);openPage(currentPage);}).catch(showError);
 }
 showPage('dashboard');
+
+// Active le mode application installable et les mises à jour hors ligne sur GitHub Pages.
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./service-worker.js', { scope: './' })
+      .catch(error => console.warn('Installation hors ligne indisponible :', error));
+  }, { once: true });
+}
