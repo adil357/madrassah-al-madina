@@ -83,8 +83,11 @@ try {
       report.summary.failed++;
     }
     if (await forgotButton.isVisible().catch(() => false) && await forgotButton.isEnabled().catch(() => false)) {
+      let recoveryPromptSeen = false;
+      page.once('dialog', async dialog => { recoveryPromptSeen = true; await dialog.dismiss(); });
       await forgotButton.click();
       await page.waitForTimeout(300);
+      if (!recoveryPromptSeen) throw new Error('Le bouton n’a pas ouvert la demande d’adresse e-mail.');
       report.navigation.push({ label: 'Mot de passe oublié', selector: '#madina-forgot', status: 'PASS', pageTitle: 'Récupération du compte' });
       report.summary.passed++;
     } else {
