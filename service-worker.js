@@ -1,4 +1,4 @@
-const CACHE_NAME = 'madina-shell-v27';
+const CACHE_NAME = 'madina-shell-v28';
 const APP_SHELL = [
   './',
   './index.html',
@@ -8,8 +8,9 @@ const APP_SHELL = [
   './school.js',
   './auth.js',
   './manifest.webmanifest',
-  './apple-touch-icon.png?v=20261201-logo-vector-v2',
-  './icon.svg?v=20261201-logo-vector-v2'
+  './apple-touch-icon.png?v=20261201-pwa-install-v2',
+  './icon-192.png?v=20261201-pwa-install-v2',
+  './icon.svg?v=20261201-pwa-install-v2'
 ];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()));
