@@ -180,7 +180,7 @@ document.addEventListener('click',event=>{
  event.preventDefault();
  const action=button.dataset.schoolPage;
  try{
-  if(action==='admin')adminPage();
+  if(action==='admin'){if(String(window.madinaProfile?.role||'').toLowerCase()==='directeur')rolePage('Directeur');else adminPage();}
   else if(action==='account')accountPage().catch(error=>{console.error('[Madrassah] Ouverture de Mon compte impossible:',error);page('account','Mon compte','<div class="card notice">Impossible d’ouvrir Mon compte. Réessaie après actualisation.</div>');});
   else if(action==='spaces')rolePage('Super administrateur');
   else if(action==='quizzes')quizPage();
