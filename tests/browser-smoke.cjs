@@ -127,6 +127,58 @@ const server = http.createServer((req, res) => {
     await page.locator('[data-school-page="quizzes"]').click();
     await page.waitForFunction(() => document.getElementById('page-title')?.textContent === 'Quiz & apprentissage');
     console.log('PASS: Quiz & apprentissage navigation opens.');
+
+    // Ramadan: verify the daily challenge, Quran pages, juz progress and quiz shortcut.
+    await page.locator('button[data-page="ramadan"]').click();
+    await page.locator('#ramadan-daily-challenge').waitFor();
+    await page.locator('#ramadan-quran-pages').fill('20');
+    await page.locator('#ramadan-quran-pages').dispatchEvent('change');
+    if (!(await page.locator('#ramadan-quran-progress').textContent()).includes('100 %')) throw new Error('Ramadan Quran daily progress did not reach 100% at 20 pages');
+    await page.locator('#ramadan-juz-grid input[data-juz="1"]').check();
+    if (!(await page.locator('#ramadan-juz-count').textContent()).includes('1 / 30')) throw new Error('Ramadan juz progress did not update after checking juz 1');
+    await page.locator('#ramadan-daily-challenge').check();
+    if (!(await page.locator('#ramadan-streak').textContent()).includes('1 jour')) throw new Error('Ramadan daily challenge did not record a one-day streak');
+    if (!(await page.locator('#ramadan-badges').textContent()).includes('3 jours')) throw new Error('Ramadan streak badges are missing');
+    console.log('PASS: Ramadan daily challenge, Quran progress, juz tracking and badges respond.');
+    await page.locator('[data-open-quiz-ramadan]').click();
+    await page.waitForFunction(() => document.getElementById('page-title')?.textContent === 'Quiz & apprentissage');
+    console.log('PASS: Ramadan quiz shortcut opens the quiz area.');
+
+    // Tasbih: increment, undo, target selection and persisted state.
+    await page.locator('button[data-page="tasbih"]').click();
+    await page.locator('#tasbih-increment').waitFor();
+    await page.locator('#tasbih-increment').click();
+    await page.locator('#tasbih-increment').click();
+    if ((await page.locator('#tasbih-count').textContent()).trim() !== '2') throw new Error('Tasbih counter did not increment twice');
+    await page.locator('#tasbih-undo').click();
+    if ((await page.locator('#tasbih-count').textContent()).trim() !== '1') throw new Error('Tasbih undo did not restore the previous count');
+    await page.locator('[data-tasbih-target="99"]').click();
+    if (!(await page.locator('#tasbih-target-label').textContent()).includes('99')) throw new Error('Tasbih target 99 button did not update the target');
+    const tasbihSaved = await page.evaluate(() => JSON.parse(localStorage.getItem('madinaTasbih') || '{}'));
+    if (tasbihSaved.count !== 1 || tasbihSaved.target !== 99) throw new Error('Tasbih state was not saved to local storage');
+    page.once('dialog', dialog => dialog.accept());
+    await page.locator('#tasbih-reset').click();
+    if ((await page.locator('#tasbih-count').textContent()).trim() !== '0') throw new Error('Tasbih reset did not clear the counter');
+    console.log('PASS: Tasbih increment, undo, target, save and reset work.');
+
+    // Stories: open a short story, answer the optional quiz and verify a download.
+    await page.locator('button[data-page="stories"]').click();
+    await page.locator('#short-stories-list [data-short-story]').first().waitFor();
+    const shortStoryCount = await page.locator('#short-stories-list [data-short-story]').count();
+    if (shortStoryCount !== 15) throw new Error('Expected 15 short prophet stories, found ' + shortStoryCount);
+    await page.locator('#short-stories-list [data-short-story="0"]').click();
+    await page.locator('#story-reader-modal:not([hidden])').waitFor();
+    await page.locator('[data-story-mini-quiz]').click();
+    await page.locator('[data-story-mini-answer="0"]').click();
+    if (!(await page.locator('#story-mini-feedback').textContent()).includes('Bonne réponse')) throw new Error('Optional story quiz did not accept the correct lesson');
+    const downloadPromise = page.waitForEvent('download');
+    await page.locator('#story-download').click();
+    const storyDownload = await downloadPromise;
+    if (!storyDownload.suggestedFilename().endsWith('.txt')) throw new Error('Story download did not produce a text file');
+    await page.locator('#story-reader-close').click();
+    await page.locator('[data-story-filter="long"]').click();
+    if (await page.locator('#long-stories-list').isHidden()) throw new Error('Long story collection filter did not open');
+    console.log('PASS: Prophet stories, optional mini-quiz, download and long-story filter work.');
     await page.evaluate(() => {
       window.madinaProfile.role='super_admin';
       const account=document.querySelector('[data-school-page="account"]');
