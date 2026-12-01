@@ -53,6 +53,25 @@ const quizData=[
 ['Que signifie « Bismillah » ?',['Au nom d’Allah','Louange à Allah','Allah est grand'],0,'Bismillah signifie au nom d’Allah.'],
 ['Que signifie « Alhamdulillah » ?',['Gloire à Allah','Louange à Allah','Pardon'],1,'Alhamdulillah signifie louange à Allah.'],
 ['Que signifie « Astaghfirullah » ?',['Je demande pardon à Allah','Je remercie Allah','Allah est le plus grand'],0,'Astaghfirullah est une demande de pardon à Allah.']]}
+,
+{title:'Histoires des prophètes · Ibrahim et Moussa',level:'Intermédiaire',questions:[
+['Que les gens ont-ils préparé pour le prophète Ibrahim ?',['Un grand bateau','Un feu','Une maison'],1,'Ils ont préparé un feu contre Ibrahim. Allah a ordonné au feu d’être fraîcheur et paix pour lui. Coran, sourate Al-Anbiya, 21:68-69.'],
+['Que s’est-il passé lorsque Moussa a jeté son bâton ?',['Il est devenu un serpent visible','Il est devenu un arbre','Il a disparu dans le sable'],0,'Le bâton est devenu un serpent manifeste. Coran, sourate Al-Araf, 7:107.'],
+['Quel signe Allah a-t-Il donné à Moussa avec sa main ?',['Elle est devenue lumineuse','Elle est devenue invisible','Elle s’est transformée en pierre'],0,'Sa main est ressortie blanche et lumineuse, sans maladie. Coran, sourate Al-Araf, 7:108.'],
+['Quel lien familial Ibrahim avait-il avec Ismaïl ?',['C’était son frère','C’était son fils','C’était son oncle'],1,'Ismaïl est le fils d’Ibrahim. Le récit de l’épreuve du sacrifice est évoqué dans la sourate As-Saffat, 37:102-107.'],
+['Quel peuple Moussa a-t-il appelé à adorer Allah ?',['Le peuple de Pharaon','Le peuple de Saba','Le peuple de Thamoud'],0,'Moussa a été envoyé à Pharaon et à son peuple. Voir notamment Coran, sourate Al-Araf, 7:103.']]},
+{title:'Histoires des prophètes · Youssouf et Younous',level:'Intermédiaire',questions:[
+['Que voit Youssouf dans son rêve lorsqu’il est jeune ?',['Onze étoiles, le soleil et la lune','Un grand bateau et une montagne','Un jardin et une rivière'],0,'Youssouf raconte avoir vu onze étoiles, le soleil et la lune se prosterner devant lui. Coran, sourate Youssouf, 12:4.'],
+['Dans quel endroit Youssouf a-t-il été emprisonné ?',['Dans une prison','Dans une grotte','Dans un palais fermé'],0,'Le récit de Youssouf comprend son séjour en prison et ses échanges avec deux compagnons. Coran, sourate Youssouf, 12:36.'],
+['Quel animal marin a avalé Younous ?',['Un grand poisson','Un crocodile','Une baleine nommée dans le verset'],0,'Le Coran raconte que le grand poisson l’a englouti. Coran, sourate As-Saffat, 37:142.'],
+['Que fait Younous dans les ténèbres ?',['Il invoque Allah','Il construit une maison','Il appelle son peuple à bord d’un navire'],0,'Younous invoque Allah et reconnaît qu’il a été parmi les injustes. Coran, sourate Al-Anbiya, 21:87.'],
+['Que fait Allah après l’invocation de Younous ?',['Il le délivre de son angoisse','Il le transforme en oiseau','Il le fait rester dans le poisson'],0,'Allah répond à son invocation et le délivre de son angoisse. Coran, sourate Al-Anbiya, 21:88.']]},
+{title:'Histoires des prophètes · Nouh, Soulayman et Ayoub',level:'Intermédiaire',questions:[
+['Que construit le prophète Nouh sur l’ordre d’Allah ?',['Une arche','Un palais','Un minaret'],0,'Allah lui ordonne de construire l’arche sous Sa révélation. Coran, sourate Houd, 11:37.'],
+['Quel animal Soulayman entend-il dans la vallée ?',['Une fourmi','Une abeille','Une gazelle'],0,'Soulayman entend une fourmi avertir les autres fourmis. Coran, sourate An-Naml, 27:18-19.'],
+['Comment Soulayman réagit-il aux paroles de la fourmi ?',['Il sourit et remercie Allah','Il se met en colère','Il quitte immédiatement la vallée'],0,'Il sourit à ses paroles et demande à Allah de lui inspirer la gratitude. Coran, sourate An-Naml, 27:19.'],
+['Quelle épreuve touche le prophète Ayoub ?',['Une grande souffrance','Une longue traversée en bateau','La perte de son royaume au profit de son frère'],0,'Ayoub invoque Allah au sujet de la souffrance qui le touche. Coran, sourate Al-Anbiya, 21:83.'],
+['Comment Allah répond-Il à l’invocation d’Ayoub ?',['Il éloigne son mal et lui rend sa famille','Il lui demande de quitter son pays','Il le charge de construire une arche'],0,'Allah répond à son invocation et éloigne le mal qui le touchait. Coran, sourate Al-Anbiya, 21:84.']]}
 ];
 let currentQuiz=0,index=0,score=0,answered=false;
 function page(key,title,html){document.getElementById('page-title').textContent=title;document.getElementById('crumb').textContent=title;content.innerHTML=html;document.querySelectorAll('.nav-item[data-page],.nav-item[data-school-page]').forEach(b=>b.classList.toggle('active',(b.dataset.page||b.dataset.schoolPage)===key));}
