@@ -4,6 +4,11 @@ const path = require('node:path');
 const { chromium, webkit } = require('playwright');
 
 const root = path.resolve(__dirname, '..');
+const serviceWorkerSource = fs.readFileSync(path.join(root, 'service-worker.js'), 'utf8');
+const htmlSource = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+if (!serviceWorkerSource.includes("event.data.type === 'SKIP_WAITING'")) throw new Error('Service worker cannot activate a waiting update');
+if (!htmlSource.includes('registration.update()') || !htmlSource.includes("registration.addEventListener('updatefound'")) throw new Error('Automatic update checks are not wired on page return');
+if (!serviceWorkerSource.includes("fetch(request).then(response =>")) throw new Error('Service worker must prefer the network when checking current app files');
 const mime = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.png': 'image/png' };
 const server = http.createServer((req, res) => {
   const pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
@@ -166,8 +171,25 @@ const server = http.createServer((req, res) => {
     await page.locator('#short-stories-list [data-short-story]').first().waitFor();
     const shortStoryCount = await page.locator('#short-stories-list [data-short-story]').count();
     if (shortStoryCount !== 15) throw new Error('Expected 15 short prophet stories, found ' + shortStoryCount);
+    await page.evaluate(() => {
+      window.__storyAudioCalls = [];
+      window.SpeechSynthesisUtterance = class { constructor(text) { this.text = text; } };
+      window.speechSynthesis = {
+        speak(utterance) { window.__storyAudioCalls.push(utterance); },
+        cancel() {}, pause() {}, resume() {}
+      };
+    });
     await page.locator('#short-stories-list [data-short-story="0"]').click();
     await page.locator('#story-reader-modal:not([hidden])').waitFor();
+    await page.locator('[data-story-audio-play]').click();
+    if (!(await page.locator('#story-audio-status').textContent()).includes('Lecture en cours')) throw new Error('Story audio did not start');
+    if (await page.evaluate(() => window.__storyAudioCalls.length) !== 1) throw new Error('Story audio did not speak the selected passage');
+    await page.locator('[data-story-audio-pause]').click();
+    if (!(await page.locator('#story-audio-status').textContent()).includes('pause')) throw new Error('Story audio pause did not work');
+    await page.locator('[data-story-audio-resume]').click();
+    if (!(await page.locator('#story-audio-status').textContent()).includes('reprise')) throw new Error('Story audio resume did not work');
+    await page.locator('[data-story-audio-stop]').click();
+    if (!(await page.locator('#story-audio-status').textContent()).includes('arrêtée')) throw new Error('Story audio stop did not work');
     await page.locator('[data-story-mini-quiz]').click();
     await page.locator('[data-story-mini-answer="0"]').click();
     if (!(await page.locator('#story-mini-feedback').textContent()).includes('Bonne réponse')) throw new Error('Optional story quiz did not accept the correct lesson');
