@@ -782,3 +782,8 @@ p,li,.muted,.section-sub,.notice,.list-row,.empty{font-size:calc(1em + 1px)}
 .teacher-grade-entry input{width:88px;text-align:center}
 .teacher-grade-denominator{white-space:nowrap;font-weight:600;opacity:.75}
 #teacher-coefficient-wrap{margin-top:.65rem}
+
+
+/* Repérage des comptes enseignants testeurs */
+.admin-tester-badge{display:inline-flex;align-items:center;margin-left:.45rem;padding:.15rem .5rem;border-radius:999px;background:#dbeafe;color:#1d4ed8;font-size:.7rem;font-weight:800;letter-spacing:.04em;vertical-align:middle}
+.admin-account-role-actions{display:flex;flex-direction:column;gap:.45rem;min-width:145px}
