@@ -274,8 +274,9 @@ const server = http.createServer((req, res) => {
     await page.waitForFunction(() => window.lastClass1Utterance === 'bine');
     if (await page.locator('#class1-speed').inputValue() !== '0.5' || await page.locator('#class1-repeat').inputValue() !== '3') throw new Error('Class 1 audio speed/repeat controls failed');
     await page.locator('#class1-stop').click();
+    await page.evaluate(() => { window.class1SpeechLog = []; });
     await page.locator('#class1-test-three').click();
-    await page.waitForFunction(() => window.class1SpeechLog.length >= 5, { timeout: 12000 });
+    await page.waitForFunction(() => window.class1SpeechLog.length >= 3, { timeout: 12000 });
     const pronunciation = await page.evaluate(() => window.class1SpeechLog.slice(-3));
     if (pronunciation.join('|') !== 'bine|mine|tine') throw new Error('Bin/Min/Tin audio sequence is mixed or incorrect: ' + pronunciation.join('|'));
     if (await page.evaluate(() => window.class1MaxConcurrentSpeech) > 1) throw new Error('Class 1 audio overlapped multiple syllables instead of playing sequentially');
