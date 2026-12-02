@@ -275,7 +275,7 @@ async function parentPage(tab='overview',selectedChild=''){
  if(memberships.error){page('parent','Espace parents','<div class="card notice">Impossible de charger la classe : '+escapeTeacher(memberships.error.message)+'</div>');return;}
  const classIds=(memberships.data||[]).map(x=>x.class_id);
  const classNames=(memberships.data||[]).map(x=>x.classes?.name).filter(Boolean);
- const [grades,attendance,sanctions,lessons,justifications,contacts]=await Promise.all([
+ const [grades,attendance,sanctions,lessons,justifications,attendanceJustifications,contacts]=await Promise.all([
   db.from('student_grades').select('id,subject,assessment,grade,coefficient,comment,graded_on').eq('student_id',child.id).order('graded_on',{ascending:false}).limit(30),
   db.from('student_attendance').select('id,attendance_date,session_label,status,delay_minutes,comment').eq('student_id',child.id).order('attendance_date',{ascending:false}).limit(30),
   db.from('student_sanctions').select('id,sanction_type,reason,sanction_date,duration,comment,parent_notified').eq('student_id',child.id).eq('parent_notified',true).order('sanction_date',{ascending:false}).limit(30),
