@@ -173,10 +173,23 @@ const server = http.createServer((req, res) => {
     if (shortStoryCount !== 15) throw new Error('Expected 15 short prophet stories, found ' + shortStoryCount);
     await page.evaluate(() => {
       window.__storyAudioCalls = [];
-      Object.defineProperty(window, 'SpeechSynthesisUtterance', { configurable:true, value:class { constructor(text) { this.text = text; } } });
+      Object.defineProperty(window, 'SpeechSynthesisUtterance', { configurable:true, value:class { constructor(text) { this.text = text; window.lastClass1Utterance = text; } } });
       Object.defineProperty(window, 'speechSynthesis', { configurable:true, value:{
-        speak(utterance) { window.__storyAudioCalls.push(utterance); },
-        cancel() {}, pause() {}, resume() {}, getVoices() { return []; }
+        speak(utterance) {
+          window.__storyAudioCalls.push(utterance);
+          window.class1SpeechLog.push(utterance.text);
+          const version=window.class1SpeechVersion;
+          window.class1ActiveSpeech++;
+          window.class1MaxConcurrentSpeech=Math.max(window.class1MaxConcurrentSpeech,window.class1ActiveSpeech);
+          setTimeout(() => {
+            if(version!==window.class1SpeechVersion)return;
+            utterance.onend && utterance.onend();
+            window.class1ActiveSpeech=Math.max(0,window.class1ActiveSpeech-1);
+          },0);
+        },
+        cancel() { window.class1SpeechVersion++; window.class1ActiveSpeech=0; },
+        pause() {}, resume() {}, getVoices() { return []; },
+        get speaking() { return false; }
       } });
     });
     await page.locator('#short-stories-list [data-short-story="0"]').click();
