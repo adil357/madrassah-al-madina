@@ -58,7 +58,7 @@ const server = http.createServer((req, res) => {
               if(table==='class_memberships' && filters.membership_role==='teacher') data=[{class_id:'class-1',classes:{id:'class-1',name:'Classe 1',sort_order:1}}];
               if(table==='class_memberships' && filters.membership_role==='student') data=[{profile_id:'student-1',profiles:{id:'student-1',full_name:'Élève test'}}];
               if(table==='classes') data=[{id:'class-1',name:'Classe 1',sort_order:1}];
-              if(table==='profiles') data=[{id:'test-user',full_name:'Test Professeur',username:'test-prof',role:'super_admin',contact_email:'admin@test.fr'},{id:'teacher-2',full_name:'Professeur test',username:'prof-test',role:'enseignant',contact_email:'prof@test.fr'}].filter(p=>p.id!==filters.neq_id);
+              if(table==='profiles') data=[{id:'test-user',full_name:'Test Professeur',username:'test-prof',role:'super_admin',contact_email:'admin@test.fr'},{id:'teacher-2',full_name:'Professeur test',username:'prof-test',role:'enseignant',contact_email:'prof@test.fr',is_tester:true}].filter(p=>p.id!==filters.neq_id);
               if(table==='class_memberships' && !filters.membership_role) data=[{id:'m1',class_id:'class-1',membership_role:'student',profiles:{full_name:'Élève test'}},{id:'m2',class_id:'class-1',membership_role:'teacher',profiles:{full_name:'Professeur test'}}];
               return Promise.resolve({ data, error:null }).then(resolve, reject);
             }
@@ -406,6 +406,7 @@ const server = http.createServer((req, res) => {
       throw new Error('Admin account creation did not finish. Diagnostic: ' + JSON.stringify(diagnostic) + '. Form: ' + JSON.stringify(accountFormState) + '. Browser errors: ' + errors.join(' | '));
     }
     await page.locator('#admin-accounts-search').waitFor();
+    if (!(await page.locator('#admin-accounts-list .admin-tester-badge').filter({hasText:'TESTEUR'}).isVisible())) throw new Error('Teacher tester badge is missing in accounts vault');
     await page.locator('#admin-accounts-search').fill('prof-test');
     if (await page.locator('#admin-accounts-list [data-account-search-row]:visible').count() !== 1) throw new Error('Accounts vault search did not filter by username');
     await page.locator('#admin-accounts-search').fill('aucun-resultat');
