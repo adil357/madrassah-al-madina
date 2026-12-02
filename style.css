@@ -753,3 +753,6 @@ p,li,.muted,.section-sub,.notice,.list-row,.empty{font-size:calc(1em + 1px)}
 .parent-justify-form{display:grid;gap:9px;margin-top:12px;padding:12px;border-radius:12px;background:var(--surface-2,#f4f7f5)}
 .parent-justify-form textarea{width:100%;margin-top:6px}
 @media(max-width:650px){.parent-welcome{align-items:stretch;flex-direction:column}.parent-child-select{min-width:0}.parent-tabs{display:grid;grid-template-columns:1fr 1fr}.parent-tabs button{min-width:0}}
+
+/* Les panneaux de création de comptes doivent respecter l'attribut hidden malgré display:grid. */
+#admin-invite-form[hidden],.admin-bulk-account-panel[hidden]{display:none!important}
