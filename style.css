@@ -767,3 +767,8 @@ p,li,.muted,.section-sub,.notice,.list-row,.empty{font-size:calc(1em + 1px)}
 .madina-arabic-keys{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-start}
 .madina-arabic-keys button{min-width:36px;min-height:40px;padding:6px;font-size:1.15rem;border:1px solid var(--line,#dce5df);border-radius:8px;background:var(--surface-2,#f4f7f5);cursor:pointer}
 .madina-arabic-panel[hidden]{display:none!important}
+
+
+/* Recherche du coffre des comptes */
+.admin-vault-search-label{display:block;font-weight:600;margin:.75rem 0 .35rem}
+#admin-accounts-list [data-account-search-row][hidden]{display:none!important}
