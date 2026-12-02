@@ -814,24 +814,4 @@ function wireQuran(){
 }
 showPage('dashboard');
 
-// Vérifie automatiquement les mises à jour à chaque ouverture et au retour dans l'application.
-if ('serviceWorker' in navigator && location.protocol === 'https:') {
-  let updateReloadStarted = false;
-  navigator.serviceWorker.addEventListener('controllerchange', () => {
-    if (updateReloadStarted) return;
-    updateReloadStarted = true;
-    window.location.reload();
-  });
-  const checkForAppUpdate = async () => {
-    try {
-      const registration = await navigator.serviceWorker.register('./service-worker.js', { scope: './', updateViaCache: 'none' });
-      await registration.update();
-    } catch (error) {
-      console.warn('[Madrassah] Vérification automatique indisponible :', error);
-    }
-  };
-  window.addEventListener('load', checkForAppUpdate, { once: true });
-  document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'visible') checkForAppUpdate();
-  });
-}
+// Les mises à jour du service worker sont vérifiées dès le chargement de index.html.
