@@ -727,3 +727,16 @@ p,li,.muted,.section-sub,.notice,.list-row,.empty{font-size:calc(1em + 1px)}
 .story-voice-picker label{display:block!important;font-weight:700;margin-bottom:7px}
 .story-voice-hint{font-size:13px;margin:6px 0 0!important}
 @media(max-width:600px){.story-audio-panel{padding:14px!important}.story-audio-controls{grid-template-columns:1fr 1fr}.story-audio-controls button{min-width:0;font-size:14px;padding:10px 8px}.story-audio-settings{align-items:stretch!important;flex-direction:column!important}}
+
+
+/* Super administration — création individuelle ou importation massive des comptes */
+.admin-account-mode-buttons{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.admin-account-mode-buttons button{min-height:44px}
+.admin-bulk-account-panel{display:grid;gap:12px;margin:16px 0;padding:18px;border:1px solid var(--border,#dfe7e1);border-radius:14px;background:var(--card,#fff)}
+.admin-bulk-account-panel>p{margin:0;line-height:1.6}
+#admin-bulk-accounts-input{width:100%;min-height:260px;resize:vertical;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;line-height:1.6;white-space:pre;tab-size:3}
+.admin-bulk-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#admin-bulk-errors{max-height:260px;overflow:auto;color:#9b332c}
+#admin-bulk-errors p{margin:7px 0;font-size:13px}
+.admin-account-mode-buttons [aria-pressed=true]{box-shadow:0 0 0 2px #d4b86e}
+@media(max-width:600px){.admin-account-mode-buttons{display:grid;grid-template-columns:1fr}.admin-bulk-actions{align-items:stretch}.admin-bulk-actions button{width:100%}}
