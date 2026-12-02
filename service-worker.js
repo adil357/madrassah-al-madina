@@ -1,4 +1,4 @@
-const CACHE_NAME = 'madina-shell-v34';
+const CACHE_NAME = 'madina-shell-v35';
 const APP_SHELL = [
   './', './index.html', './style.css', './app.js', './stories-content.js',
   './features.js', './school.js', './auth.js', './manifest.webmanifest',
@@ -6,6 +6,9 @@ const APP_SHELL = [
   './icon-192.png?v=20261201-pwa-install-v2',
   './icon.svg?v=20261201-pwa-install-v2'
 ];
+self.addEventListener('message', event => {
+  if (event.data && event.data.type === 'SKIP_WAITING') self.skipWaiting();
+});
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()));
 });
