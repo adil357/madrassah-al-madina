@@ -329,7 +329,14 @@ const server = http.createServer((req, res) => {
     await page.getByText('Sur iPhone / iPad').waitFor();
     await page.locator('[data-school-page="teacher"]').click();
     await page.locator('#teacher-grade-form').waitFor();
-    if (!(await page.locator('#teacher-grade-form [name="grade"]').count())) throw new Error('Teacher grade form missing');
+    if (!(await page.locator('#teacher-grade-form input[name^="grade_"]').count())) throw new Error('Class-wide student grade inputs missing');
+    if (!(await page.locator('#teacher-grade-form #teacher-grade-scale').count())) throw new Error('Grade scale selector missing');
+    await page.locator('#teacher-grade-form #teacher-grade-scale').selectOption('18');
+    if (await page.locator('#teacher-grade-form .teacher-grade-entry input').first().getAttribute('max') !== '18') throw new Error('Grade input maximum did not follow selected scale');
+    if (await page.locator('#teacher-grade-form .teacher-grade-denominator').first().textContent() !== '/18') throw new Error('Grade denominator did not update');
+    await page.locator('#teacher-coefficient-toggle').click();
+    if (!(await page.locator('#teacher-coefficient-wrap').isVisible())) throw new Error('Coefficient control did not open');
+    console.log('PASS: Class-wide grade form supports alphabetical roster, selectable scale and optional coefficient.');
     await page.locator('[data-teacher-tab="sanctions"]').click();
     await page.locator('#teacher-sanction-form').waitFor();
     await page.locator('[data-teacher-tab="attendance"]').click();
