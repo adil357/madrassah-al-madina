@@ -194,6 +194,8 @@
       }
       const teacherNav = document.querySelector('[data-school-page="teacher"]');
       if (teacherNav) teacherNav.hidden = !['enseignant','teacher','professeur','administration','directeur','super_admin'].includes(String(profile.role || '').toLowerCase());
+      const parentNav = document.querySelector('[data-school-page="parent"]');
+      if (parentNav) parentNav.hidden = role !== 'parent';
       const parentContactsNav = document.getElementById('parent-contacts-nav');
       if (parentContactsNav) parentContactsNav.hidden = !['teacher','enseignant','professeur','directeur'].includes((profile.role||'').toLowerCase());
       const spacesNav = document.querySelector('[data-school-page="spaces"]');
