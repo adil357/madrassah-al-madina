@@ -177,7 +177,12 @@ const server = http.createServer((req, res) => {
     if (!storyDownload.suggestedFilename().endsWith('.txt')) throw new Error('Story download did not produce a text file');
     await page.locator('#story-reader-close').click();
     await page.locator('[data-story-filter="long"]').click();
-    if (await page.locator('#long-stories-list').isHidden()) throw new Error('Long story collection filter did not open');
+    if (await page.locator('#long-stories-list').isHidden() || !(await page.locator('#short-stories-list').isHidden())) throw new Error('Long story filter must show only the long collection');
+    if (await page.locator('[data-story-filter="long"]').getAttribute('aria-pressed') !== 'true') throw new Error('Long story filter active state was not updated');
+    await page.locator('[data-story-filter="short"]').click();
+    if (await page.locator('#short-stories-list').isHidden() || !(await page.locator('#long-stories-list').isHidden())) throw new Error('Short story filter must show only the short collection');
+    await page.locator('[data-story-filter="long"]').click();
+    if (await page.locator('#long-stories-list').isHidden() || !(await page.locator('#short-stories-list').isHidden())) throw new Error('Long story collection filter did not open exclusively');
     const longStoryCount = await page.locator('#long-stories-list [data-long-story]').count();
     if (longStoryCount !== 79) throw new Error('Expected 79 researched long-story entries, found ' + longStoryCount);
     const expandedWordCounts = await page.evaluate(() => (window.madinaLongStoryTexts || []).map(story => (story.body || '').trim().split(/\\s+/).filter(Boolean).length));
