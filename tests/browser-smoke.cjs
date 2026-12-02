@@ -180,8 +180,10 @@ const server = http.createServer((req, res) => {
     if (await page.locator('#long-stories-list').isHidden()) throw new Error('Long story collection filter did not open');
     const longStoryCount = await page.locator('#long-stories-list [data-long-story]').count();
     if (longStoryCount !== 79) throw new Error('Expected 79 researched long-story entries, found ' + longStoryCount);
-    const expandedWordCounts = await page.evaluate(() => (window.madinaLongStoryTexts || []).slice(0, 15).map(story => (story.body || '').trim().split(/\s+/).filter(Boolean).length));
-    if (expandedWordCounts.length !== 15 || expandedWordCounts.some(count => count < 400)) throw new Error('The first 15 long stories must each contain at least 400 words: ' + expandedWordCounts.join(', '));
+    const expandedWordCounts = await page.evaluate(() => (window.madinaLongStoryTexts || []).map(story => (story.body || '').trim().split(/\\s+/).filter(Boolean).length));
+    if (expandedWordCounts.length !== 79) throw new Error('Expected 79 complete long-story texts, found ' + expandedWordCounts.length);
+    if (expandedWordCounts.some(count => count < 200)) throw new Error('Every long story must contain at least 200 words: ' + expandedWordCounts.join(', '));
+    if (expandedWordCounts.slice(0, 15).some(count => count < 400)) throw new Error('The first 15 long stories must each contain at least 400 words: ' + expandedWordCounts.slice(0, 15).join(', '));
     await page.locator('#long-stories-list [data-long-story="0"]').click();
     await page.locator('#story-reader-modal:not([hidden])').waitFor();
     if (!(await page.locator('#story-reader-title').textContent()).includes('Adam')) throw new Error('Long story reader did not open the selected story');
