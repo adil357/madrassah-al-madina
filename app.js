@@ -814,10 +814,24 @@ function wireQuran(){
 }
 showPage('dashboard');
 
-// Active le mode application installable et les mises à jour hors ligne sur GitHub Pages.
+// Vérifie automatiquement les mises à jour à chaque ouverture et au retour dans l'application.
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./service-worker.js', { scope: './' })
-      .catch(error => console.warn('Installation hors ligne indisponible :', error));
-  }, { once: true });
+  let updateReloadStarted = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (updateReloadStarted) return;
+    updateReloadStarted = true;
+    window.location.reload();
+  });
+  const checkForAppUpdate = async () => {
+    try {
+      const registration = await navigator.serviceWorker.register('./service-worker.js', { scope: './', updateViaCache: 'none' });
+      await registration.update();
+    } catch (error) {
+      console.warn('[Madrassah] Vérification automatique indisponible :', error);
+    }
+  };
+  window.addEventListener('load', checkForAppUpdate, { once: true });
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') checkForAppUpdate();
+  });
 }
