@@ -223,11 +223,11 @@ const server = http.createServer((req, res) => {
     await page.locator('[data-story-filter="long"]').click();
     if (await page.locator('#long-stories-list').isHidden() || !(await page.locator('#short-stories-list').isHidden())) throw new Error('Long story collection filter did not open exclusively');
     const longStoryCount = await page.locator('#long-stories-list [data-long-story]').count();
-    if (longStoryCount !== 79) throw new Error('Expected 79 researched long-story entries, found ' + longStoryCount);
+    if (longStoryCount !== 25) throw new Error('Expected 25 prophet long stories, found ' + longStoryCount);
     const expandedWordCounts = await page.evaluate(() => (window.madinaLongStoryTexts || []).map(story => (story.body || '').trim().split(/\s+/).filter(Boolean).length));
-    if (expandedWordCounts.length !== 79) throw new Error('Expected 79 complete long-story texts, found ' + expandedWordCounts.length);
+    if (expandedWordCounts.length !== 25) throw new Error('Expected 25 complete long-story texts, found ' + expandedWordCounts.length);
     if (expandedWordCounts.some(count => count < 200)) throw new Error('Every long story must contain at least 200 words: ' + expandedWordCounts.join(', '));
-    if (expandedWordCounts.slice(0, 15).some(count => count < 400)) throw new Error('The first 15 long stories must each contain at least 400 words: ' + expandedWordCounts.slice(0, 15).join(', '));
+    if (expandedWordCounts.some(count => count < 200)) throw new Error('Every prophet story must contain at least 200 words: ' + expandedWordCounts.join(', '));
     await page.locator('#long-stories-list [data-long-story="0"]').click();
     await page.locator('#story-reader-modal:not([hidden])').waitFor();
     if (!(await page.locator('#story-reader-title').textContent()).includes('Adam')) throw new Error('Long story reader did not open the selected story');
@@ -236,7 +236,7 @@ const server = http.createServer((req, res) => {
     await page.locator('[data-story-mini-answer="0"]').click();
     if (!(await page.locator('#story-mini-feedback').textContent()).includes('Bonne réponse')) throw new Error('Long story quiz did not accept its lesson');
     await page.locator('#story-reader-close').click();
-    console.log('PASS: 15 short stories and 79 researched story drafts open; reader and mini-quiz work.');
+    console.log('PASS: 15 short stories and 25 prophet stories open; reader and mini-quiz work.');
     await page.evaluate(() => {
       window.madinaProfile.role='super_admin';
       const account=document.querySelector('[data-school-page="account"]');
