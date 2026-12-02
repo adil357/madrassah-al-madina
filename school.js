@@ -548,10 +548,10 @@ async function wireAdminAccounts(){
 
  async function render(){
   list.innerHTML='<p class="muted">Chargement…</p>';
-  const {data,error}=await db.from('profiles').select('id,full_name,username,role,contact_email').order('full_name');
+  const {data,error}=await db.from('profiles').select('id,full_name,username,role,contact_email,is_tester').order('full_name');
   if(error){list.textContent='Impossible de charger les comptes : '+error.message;return;}
   if(!data?.length){list.textContent='Aucun compte.';return;}
-  list.innerHTML=data.map(p=>'<div class="admin-account-row" data-account-search-row><div><b>'+escapeTeacher(p.full_name||p.username||'Compte')+'</b><small>'+escapeTeacher(p.username||'Identifiant')+' · '+escapeTeacher(p.contact_email||'Aucune adresse e-mail')+'</small><label>Adresse e-mail à associer<input class="field" type="email" data-account-email="'+escapeTeacher(p.id)+'" value="'+escapeTeacher(p.contact_email||'')+'" placeholder="nom@exemple.fr"></label><button class="action" data-save-account-email="'+escapeTeacher(p.id)+'" '+(p.id===window.madinaUserId?'disabled':'')+'>Enregistrer l’adresse</button><small>Le membre devra confirmer cette adresse depuis « Mon compte ».</small></div><select class="field" data-account-role="'+escapeTeacher(p.id)+'" '+(p.role==='super_admin'?'disabled':'')+'>'+(p.role==='super_admin'?'<option value="super_admin" selected>Super administrateur</option>':adminRoleOptions.map(([v,l])=>'<option value="'+v+'" '+(p.role===v?'selected':'')+'>'+l+'</option>').join(''))+'</select><button class="action" data-save-account-role="'+escapeTeacher(p.id)+'" '+(p.role==='super_admin'?'disabled':'')+'>Enregistrer le rôle</button></div>').join('');
+  list.innerHTML=data.map(p=>'<div class="admin-account-row" data-account-search-row><div><b>'+escapeTeacher(p.full_name||p.username||'Compte')+(p.role==='enseignant'&&p.is_tester?' <span class="admin-tester-badge">TESTEUR</span>':'')+'</b><small>'+escapeTeacher(p.username||'Identifiant')+' · '+escapeTeacher(p.contact_email||'Aucune adresse e-mail')+'</small><label>Adresse e-mail à associer<input class="field" type="email" data-account-email="'+escapeTeacher(p.id)+'" value="'+escapeTeacher(p.contact_email||'')+'" placeholder="nom@exemple.fr"></label><button class="action" data-save-account-email="'+escapeTeacher(p.id)+'" '+(p.id===window.madinaUserId?'disabled':'')+'>Enregistrer l’adresse</button><small>Le membre devra confirmer cette adresse depuis « Mon compte ».</small></div><div class="admin-account-role-actions"><select class="field" data-account-role="'+escapeTeacher(p.id)+'" '+(p.role==='super_admin'?'disabled':'')+'>'+(p.role==='super_admin'?'<option value="super_admin" selected>Super administrateur</option>':adminRoleOptions.map(([v,l])=>'<option value="'+v+'" '+(p.role===v?'selected':'')+'>'+l+'</option>').join(''))+'</select><button class="action" data-save-account-role="'+escapeTeacher(p.id)+'" '+(p.role==='super_admin'?'disabled':'')+'>Enregistrer le rôle</button>'+(p.role==='enseignant'?'<button class="action" data-toggle-tester="'+escapeTeacher(p.id)+'" data-is-tester="'+(p.is_tester?'true':'false')+'">'+(p.is_tester?'Retirer le statut testeur':'Marquer comme testeur')+'</button>':'')+'</div></div>').join('');
    const searchInput=content.querySelector('#admin-accounts-search');
    const applyAccountSearch=()=>{const query=String(searchInput?.value||'').trim().toLocaleLowerCase('fr');list.querySelectorAll('[data-account-search-row]').forEach(row=>{row.hidden=!row.textContent.toLocaleLowerCase('fr').includes(query);});};
    if(searchInput&&!searchInput.dataset.bound){searchInput.dataset.bound='1';searchInput.addEventListener('input',applyAccountSearch);}
@@ -562,6 +562,13 @@ async function wireAdminAccounts(){
    button.disabled=true;const {data:result,error:invokeError}=await db.functions.invoke('admin-invite-user',{body:{action:'set_contact_email',user_id:userId,email}});
    button.disabled=false;if(invokeError||result?.error){status.textContent='Erreur : '+(result?.error||invokeError.message);return;}
    status.textContent=result.message||'Adresse enregistrée.';await render();
+  }));
+  list.querySelectorAll('[data-toggle-tester]').forEach(button=>button.addEventListener('click',async()=>{
+   const userId=button.dataset.toggleTester,isTester=button.dataset.isTester!=='true';
+   button.disabled=true;
+   const {data:result,error:invokeError}=await db.functions.invoke('admin-invite-user',{body:{action:'set_tester',user_id:userId,is_tester:isTester}});
+   if(invokeError||result?.error){button.disabled=false;status.textContent='Erreur : '+(result?.error||invokeError.message);return;}
+   status.textContent=result.message||'Statut testeur mis à jour.';await render();
   }));
   list.querySelectorAll('[data-save-account-role]').forEach(button=>button.addEventListener('click',async()=>{
    const userId=button.dataset.saveAccountRole,role=list.querySelector('[data-account-role="'+userId+'"]').value;
