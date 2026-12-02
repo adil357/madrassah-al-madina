@@ -129,6 +129,13 @@ const server = http.createServer((req, res) => {
     await page.locator('[data-school-page="teacher"]').click();
     await page.locator('#teacher-grade-form').waitFor();
     console.log('PASS: Espace enseignant opens and displays the grade form.');
+    if (!(await page.locator('#madina-global-arabic .madina-arabic-toggle').isVisible())) throw new Error('Global Arabic keyboard button is missing');
+    await page.locator('#madina-global-arabic .madina-arabic-toggle').click();
+    const arabicSubject = page.locator('#teacher-grade-form input[name="subject"]');
+    await arabicSubject.focus();
+    await page.locator('#madina-global-arabic [data-key="ض"]').click();
+    if (await arabicSubject.inputValue() !== 'ض') throw new Error('Global Arabic keyboard did not insert Arabic text in the teacher form');
+    console.log('PASS: Global Arabic keyboard is available and inserts text in teacher forms.');
     await page.locator('[data-school-page="quizzes"]').click();
     await page.waitForFunction(() => document.getElementById('page-title')?.textContent === 'Quiz & apprentissage');
     console.log('PASS: Quiz & apprentissage navigation opens.');
