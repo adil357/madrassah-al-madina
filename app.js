@@ -810,6 +810,18 @@ function wireQuran(){
  const lastPage=Number(localStorage.getItem('madinaQuranLastPage')||1);currentPage=Math.max(1,Math.min(604,lastPage));
  api('surah').then(data=>{surahs=data;fillSurahSelect(surahSelect);surahSelect.value=String(currentSurah);openPage(currentPage);}).catch(showError);
 }
+
+function installGlobalArabicKeyboard(){
+ if(document.getElementById('madina-global-arabic'))return;
+ const root=document.createElement('div');root.id='madina-global-arabic';root.innerHTML='<button type="button" class="madina-arabic-toggle" aria-expanded="false">⌨️ Clavier arabe</button><section class="madina-arabic-panel" hidden dir="rtl"><p>Choisis un champ de texte, puis appuie sur les lettres à insérer.</p><div class="madina-arabic-keys">'+['ض','ص','ث','ق','ف','غ','ع','ه','خ','ح','ج','د','ش','س','ي','ب','ل','ا','ت','ن','م','ك','ط','ئ','ء','ؤ','ر','لا','ى','ة','و','ز','ظ','ذ','أ','إ','آ','َ','ُ','ِ','ّ','ْ','ً','ٌ','ٍ','،','؟'].map(k=>'<button type="button" data-key="'+k+'">'+k+'</button>').join('')+'<button type="button" data-key=" ">␣</button><button type="button" data-key="BACKSPACE">⌫</button><button type="button" data-key="ENTER">↵</button></div></section>';
+ document.body.appendChild(root);let active=null;
+ document.addEventListener('focusin',e=>{const el=e.target;if(el instanceof HTMLTextAreaElement||(el instanceof HTMLInputElement&&['text','search'].includes((el.type||'text').toLowerCase())))active=el;});
+ const toggle=root.querySelector('.madina-arabic-toggle'),panel=root.querySelector('.madina-arabic-panel');
+ toggle.addEventListener('click',()=>{panel.hidden=!panel.hidden;toggle.setAttribute('aria-expanded',String(!panel.hidden));});
+ root.querySelector('.madina-arabic-keys').addEventListener('mousedown',e=>e.preventDefault());
+ root.querySelector('.madina-arabic-keys').addEventListener('click',e=>{const key=e.target.closest('[data-key]')?.dataset.key;if(key===undefined||!active||!active.isConnected)return;active.focus();const start=active.selectionStart??active.value.length,end=active.selectionEnd??active.value.length;let before=active.value.slice(0,start),after=active.value.slice(end),insert=key;if(key==='BACKSPACE'){if(start===end&&start>0)before=before.slice(0,-1);insert='';}else if(key==='ENTER')insert='\\n';active.value=before+insert+after;const pos=before.length+insert.length;active.setSelectionRange(pos,pos);active.dispatchEvent(new Event('input',{bubbles:true}));});
+}
+installGlobalArabicKeyboard();
 showPage('dashboard');
 
 // Les mises à jour du service worker sont vérifiées dès le chargement de index.html.
