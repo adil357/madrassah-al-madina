@@ -772,3 +772,13 @@ p,li,.muted,.section-sub,.notice,.list-row,.empty{font-size:calc(1em + 1px)}
 /* Recherche du coffre des comptes */
 .admin-vault-search-label{display:block;font-weight:600;margin:.75rem 0 .35rem}
 #admin-accounts-list [data-account-search-row][hidden]{display:none!important}
+
+
+/* Saisie des notes pour toute la classe */
+.teacher-grade-roster{display:flex;flex-direction:column;gap:.45rem}
+.teacher-grade-roster h4{margin:.25rem 0 .5rem}
+.teacher-grade-row{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.55rem .7rem;border:1px solid var(--border,#ddd);border-radius:10px;background:var(--surface,transparent)}
+.teacher-grade-entry{display:flex;align-items:center;gap:.35rem;min-width:110px}
+.teacher-grade-entry input{width:88px;text-align:center}
+.teacher-grade-denominator{white-space:nowrap;font-weight:600;opacity:.75}
+#teacher-coefficient-wrap{margin-top:.65rem}
