@@ -16,6 +16,42 @@
   <link rel="stylesheet" href="style.css?v=20261202-auto-update-v1">
   <script>document.documentElement.dataset.auth="loading"</script>
   <style>html:not([data-auth="app"]) .app-shell{display:none!important}</style>
+  <script>
+  // Enregistrement précoce : la vérification ne dépend pas du chargement d'app.js.
+  (() => {
+    if (!('serviceWorker' in navigator) || location.protocol !== 'https:') return;
+    let hadController = Boolean(navigator.serviceWorker.controller);
+    let reloadDone = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (!hadController || reloadDone) { hadController = true; return; }
+      reloadDone = true;
+      location.reload();
+    });
+    let registrationPromise;
+    const checkUpdate = async () => {
+      try {
+        if (!registrationPromise) {
+          registrationPromise = navigator.serviceWorker.register('./service-worker.js', {
+            scope: './',
+            updateViaCache: 'none'
+          });
+        }
+        const registration = await registrationPromise;
+        await registration.update();
+        if (registration.waiting && navigator.serviceWorker.controller) {
+          registration.waiting.postMessage({ type: 'SKIP_WAITING' });
+        }
+      } catch (error) {
+        console.warn('[Madrassah] Mise à jour automatique :', error);
+      }
+    };
+    window.addEventListener('load', checkUpdate, { once: true });
+    window.addEventListener('pageshow', checkUpdate);
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') checkUpdate();
+    });
+  })();
+  </script>
 </head>
 <body>
   <div class="app-shell">
@@ -61,8 +97,8 @@
       </section>
     </main>
   </div>
-  <script src="stories-content.js?v=20261202-stories-researched-v1"></script>
-  <script src="app.js?v=20261202-stories-researched-v1"></script>
+  <script src="stories-content.js?v=20261202-auto-update-v2"></script>
+  <script src="app.js?v=20261202-auto-update-v2"></script>
   <script src="features.js?v=20261129-account-rosters-v1"></script>
   <script src="school.js?v=20261201-ramadan-tasbih-stories-v1"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
