@@ -183,7 +183,7 @@ const server = http.createServer((req, res) => {
     await page.locator('#long-stories-list [data-long-story="0"]').click();
     await page.locator('#story-reader-modal:not([hidden])').waitFor();
     if (!(await page.locator('#story-reader-title').textContent()).includes('Adam')) throw new Error('Long story reader did not open the selected story');
-    if ((await page.locator('.story-reader-text').textContent()).trim().split(/\\s+/).length < 70) throw new Error('Long story body appears empty or truncated');
+    if ((await page.locator('.story-reader-text').textContent()).trim().split(/\s+/).length < 70) throw new Error('Long story body appears empty or truncated');
     await page.locator('[data-story-mini-quiz]').click();
     await page.locator('[data-story-mini-answer="0"]').click();
     if (!(await page.locator('#story-mini-feedback').textContent()).includes('Bonne réponse')) throw new Error('Long story quiz did not accept its lesson');
