@@ -188,16 +188,16 @@ const server = http.createServer((req, res) => {
           },0);
         },
         cancel() { window.class1SpeechVersion++; window.class1ActiveSpeech=0; },
-        pause() {}, resume() {}, getVoices() { return []; },
+        pause() {}, resume() {}, getVoices() { return [{voiceURI:'fr-voice-a',name:'Voix française A',lang:'fr-FR'},{voiceURI:'fr-voice-b',name:'Voix française B',lang:'fr-FR'}]; },
         get speaking() { return false; }
       } });
     });
     await page.locator('#short-stories-list [data-short-story="0"]').click();
     await page.locator('#story-reader-modal:not([hidden])').waitFor();
-    await page.locator('#story-audio-voice').selectOption('reciter');
-    if (await page.evaluate(() => localStorage.getItem('madina-story-voice-mode')) !== 'reciter') throw new Error('Story voice preference was not saved');
-    await page.locator('#story-audio-voice').selectOption('natural');
-    if (await page.evaluate(() => localStorage.getItem('madina-story-voice-mode')) !== 'natural') throw new Error('Natural story voice preference was not saved');
+    await page.locator('#story-audio-voice').selectOption('fr-voice-b');
+    if (await page.evaluate(() => localStorage.getItem('madina-story-voice-uri')) !== 'fr-voice-b') throw new Error('Selected story voice was not saved');
+    await page.locator('#story-audio-voice').selectOption('fr-voice-a');
+    if (await page.evaluate(() => localStorage.getItem('madina-story-voice-uri')) !== 'fr-voice-a') throw new Error('Changing the story voice did not save the new voice');
     await page.locator('[data-story-audio-play]').click();
     if (!(await page.locator('#story-audio-status').textContent()).includes('Lecture en cours')) throw new Error('Story audio did not start');
     if (await page.evaluate(() => window.__storyAudioCalls.length) !== 1) throw new Error('Story audio did not speak the selected passage');
