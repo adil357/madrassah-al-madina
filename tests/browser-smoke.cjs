@@ -194,6 +194,10 @@ const server = http.createServer((req, res) => {
     });
     await page.locator('#short-stories-list [data-short-story="0"]').click();
     await page.locator('#story-reader-modal:not([hidden])').waitFor();
+    await page.locator('#story-audio-voice').selectOption('reciter');
+    if (await page.evaluate(() => localStorage.getItem('madina-story-voice-mode')) !== 'reciter') throw new Error('Story voice preference was not saved');
+    await page.locator('#story-audio-voice').selectOption('natural');
+    if (await page.evaluate(() => localStorage.getItem('madina-story-voice-mode')) !== 'natural') throw new Error('Natural story voice preference was not saved');
     await page.locator('[data-story-audio-play]').click();
     if (!(await page.locator('#story-audio-status').textContent()).includes('Lecture en cours')) throw new Error('Story audio did not start');
     if (await page.evaluate(() => window.__storyAudioCalls.length) !== 1) throw new Error('Story audio did not speak the selected passage');
