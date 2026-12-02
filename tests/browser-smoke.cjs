@@ -173,11 +173,11 @@ const server = http.createServer((req, res) => {
     if (shortStoryCount !== 15) throw new Error('Expected 15 short prophet stories, found ' + shortStoryCount);
     await page.evaluate(() => {
       window.__storyAudioCalls = [];
-      window.SpeechSynthesisUtterance = class { constructor(text) { this.text = text; } };
-      window.speechSynthesis = {
+      Object.defineProperty(window, 'SpeechSynthesisUtterance', { configurable:true, value:class { constructor(text) { this.text = text; } } });
+      Object.defineProperty(window, 'speechSynthesis', { configurable:true, value:{
         speak(utterance) { window.__storyAudioCalls.push(utterance); },
-        cancel() {}, pause() {}, resume() {}
-      };
+        cancel() {}, pause() {}, resume() {}, getVoices() { return []; }
+      } });
     });
     await page.locator('#short-stories-list [data-short-story="0"]').click();
     await page.locator('#story-reader-modal:not([hidden])').waitFor();
