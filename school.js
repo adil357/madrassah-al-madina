@@ -204,7 +204,7 @@ if(section==='overview')panel=`
 <div class="admin-stats"><article class="card"><span class="admin-kicker">STRUCTURE</span><strong id="admin-stat-classes">…</strong><p>Classes enregistrées</p></article><article class="card"><span class="admin-kicker">PROFILS</span><strong id="admin-stat-profiles">…</strong><p>Comptes enregistrés</p></article><article class="card"><span class="admin-kicker">ACCÈS</span><strong>Protégé</strong><p>Connexion Super administrateur</p></article></div>
 <div class="grid admin-grid"><article class="card"><h3>Gestion des comptes</h3><p>Préparer les accès des élèves, parents, enseignants et équipes administratives.</p><button class="primary" data-admin-go="accounts">＋ Créer un compte</button></article><article class="card"><h3>Organisation des classes</h3><p>Retrouver les neuf classes et la classe Hafez.</p><button class="primary" data-admin-go="classes">Gérer les classes</button></article><article class="card"><h3>Contenus pédagogiques</h3><p>Organiser le Coran, les Douas, les Kalimas, les cours et les quiz.</p><button class="primary" data-admin-go="content">Gérer les contenus</button></article></div>
 <div class="notice admin-note"><b>Administration active :</b> invitations de comptes, rôles, affectations de classes, liens parents-enfants, notes, sanctions, présences et messagerie sont reliés à la base sécurisée. Les professeurs accèdent uniquement aux classes qui leur sont attribuées.</div>`;
-if(section==='accounts')panel=`<div class="card"><div class="admin-head"><div><h3>Comptes & autorisations</h3><p>Crée les accès individuels et attribue le bon rôle à chaque membre.</p></div><span class="pill">Super administrateur</span></div><form id="admin-invite-form" class="teacher-form-grid"><label>Nom complet<input class="field" name="full_name" required maxlength="120" placeholder="Nom et prénom"></label><label id="admin-account-email-wrap">Adresse e-mail<input class="field" type="email" name="email" placeholder="professeur@exemple.fr"></label><label>Identifiant de connexion<input class="field" name="username" required maxlength="60" pattern="[A-Za-z0-9._\\-]{3,60}" placeholder="prenom.nom"><small>Utilisé pour se connecter sans adresse e-mail.</small></label><label>Rôle<select class="field" name="role" id="admin-account-role"><option value="enseignant">Enseignant</option><option value="eleve">Élève</option><option value="parent">Parent</option><option value="administration">Administration</option><option value="directeur">Directeur</option></select></label><label id="admin-account-password-wrap" class="teacher-full" hidden>Mot de passe provisoire<input class="field" type="password" name="password" minlength="8" autocomplete="new-password" placeholder="Au moins 8 caractères"><small>À remettre directement à la personne. Elle pourra se connecter avec son identifiant.</small></label><div class="teacher-full"><button class="primary" type="submit">Créer le compte</button><span id="admin-invite-status" class="teacher-status" role="status">Élèves et parents : identifiant + mot de passe, sans e-mail. Personnel : invitation par e-mail.</span></div></form><hr><h3>Comptes existants et rôles</h3><div id="admin-accounts-list" class="admin-assignment-list"><p class="muted">Chargement des comptes…</p></div></div>`;
+if(section==='accounts')panel=`<div class="card"><div class="admin-head"><div><h3>Comptes & autorisations</h3><p>Crée les accès individuels et attribue le bon rôle à chaque membre.</p></div><span class="pill">Super administrateur</span></div><div class="admin-account-mode-buttons" role="group" aria-label="Mode de création"><button type="button" class="primary" data-account-mode="single" aria-pressed="true">＋ Créer un compte seul</button><button type="button" class="action" data-account-mode="bulk" aria-pressed="false">▦ Créer plusieurs comptes</button></div><form id="admin-invite-form" class="teacher-form-grid" data-account-panel="single"><label>Nom complet<input class="field" name="full_name" required maxlength="120" placeholder="Nom et prénom"></label><label id="admin-account-email-wrap">Adresse e-mail<input class="field" type="email" name="email" placeholder="professeur@exemple.fr"></label><label>Identifiant de connexion<input class="field" name="username" required maxlength="60" pattern="[A-Za-z0-9._\\-]{3,60}" placeholder="prenom.nom"><small>Utilisé pour se connecter sans adresse e-mail.</small></label><label>Rôle<select class="field" name="role" id="admin-account-role"><option value="enseignant">Enseignant</option><option value="eleve">Élève</option><option value="parent">Parent</option><option value="administration">Administration</option><option value="directeur">Directeur</option></select></label><label id="admin-account-password-wrap" class="teacher-full" hidden>Mot de passe défini par toi<input class="field" type="password" name="password" minlength="8" autocomplete="new-password" placeholder="Au moins 8 caractères"><small>À remettre directement à la personne. Elle pourra se connecter avec son identifiant.</small></label><div class="teacher-full"><button class="primary" type="submit">Créer le compte</button><span id="admin-invite-status" class="teacher-status" role="status">Élèves et parents : identifiant + mot de passe, sans e-mail. Personnel : invitation par e-mail.</span></div></form><section class="teacher-full admin-bulk-account-panel" data-account-panel="bulk" hidden><h3>Créer plusieurs comptes en même temps</h3><p>Colle ici les lignes copiées depuis Excel ou Google Sheets : <b>Identifiant</b>, <b>Mot de passe</b>, <b>Rôle</b>. Une ligne par personne, jusqu’à 1 500 comptes.</p><textarea id="admin-bulk-accounts-input" class="field" rows="12" spellcheck="false" placeholder="eleve001&#9;Madina12345&#9;Élève&#10;eleve002&#9;Madina67890&#9;Élève&#10;parent001&#9;Parent12345&#9;Parent"></textarea><div class="admin-bulk-actions"><span id="admin-bulk-count" class="muted">0 ligne</span><button type="button" class="primary" id="admin-bulk-create">Créer tous les comptes</button></div><p id="admin-bulk-status" class="teacher-status" role="status" aria-live="polite">Les mots de passe sont transmis directement à Supabase Auth et ne sont jamais enregistrés en clair.</p><div id="admin-bulk-errors" class="admin-assignment-list"></div></section><hr><h3>Coffre des comptes · Comptes existants et rôles</h3><div id="admin-accounts-list" class="admin-assignment-list"><p class="muted">Chargement des comptes…</p></div></div>`;
 if(section==='students')panel=`<div class="card"><h3>Affecter les élèves à une classe</h3><p>Choisis un compte élève existant et associe-le à sa classe. Les professeurs affectés à cette classe pourront ensuite saisir ses notes et son suivi.</p><div id="admin-student-assignments"><div class="empty">Chargement des élèves et classes…</div></div><hr><h3>Lier un parent à son enfant</h3><p>Cette liaison permet au parent de consulter le suivi de son enfant et de communiquer avec ses enseignants.</p><div id="admin-parent-links"><div class="empty">Chargement des familles…</div></div><div class="notice">Les comptes élèves doivent d’abord être créés par l’administration. Les affectations sont protégées par les droits Super administrateur.</div></div>`;
 if(section==='teachers')panel=`<div class="card"><h3>Affecter les enseignants à leurs classes</h3><p>Associe chaque compte enseignant aux classes dont il est responsable. Il verra uniquement ces classes dans son espace enseignant.</p><div id="admin-teacher-assignments"><div class="empty">Chargement des enseignants et classes…</div></div><div class="notice">Les comptes enseignants doivent d’abord être créés par l’administration. Les affectations sont protégées par les droits Super administrateur.</div></div>`;
 if(section==='classes')panel=`<div class="card"><h3>Organisation des classes</h3><p>Appuie directement sur une classe pour afficher ses élèves et en ajouter de nouveaux.</p><div id="admin-class-grid" class="admin-class-grid"><p class="muted">Chargement des classes…</p></div><section id="admin-class-roster" class="admin-class-roster" aria-live="polite"><div class="notice">Choisis une classe pour gérer ses élèves.</div></section></div>`;
@@ -414,11 +414,59 @@ async function wireAdminAccounts(){
   emailWrap.hidden=noEmail;emailInput.required=!noEmail;
   passwordWrap.hidden=false;passwordInput.required=true;
   const passwordLabel=passwordWrap.firstChild;
-  if(passwordLabel&&passwordLabel.nodeType===Node.TEXT_NODE)passwordLabel.textContent=noEmail?'Mot de passe provisoire':'Mot de passe initial';
+  if(passwordLabel&&passwordLabel.nodeType===Node.TEXT_NODE)passwordLabel.textContent='Mot de passe défini par toi';
   submitButton.textContent='Créer le compte directement';
-  status.textContent=noEmail?'Élève / Parent : identifiant et mot de passe, sans e-mail.':'Personnel : e-mail + identifiant + mot de passe. Le compte sera créé directement, sans invitation.';
+  status.textContent=noEmail?'Tu définis directement l’identifiant et le mot de passe.':'Personnel : e-mail + identifiant + mot de passe. Le compte sera créé directement, sans invitation.';
  }
  roleField.addEventListener('change',syncAccountMode);syncAccountMode();
+ const modeButtons=content.querySelectorAll('[data-account-mode]'),singlePanel=content.querySelector('[data-account-panel="single"]'),bulkPanel=content.querySelector('[data-account-panel="bulk"]'),bulkInput=content.querySelector('#admin-bulk-accounts-input'),bulkCount=content.querySelector('#admin-bulk-count'),bulkStatus=content.querySelector('#admin-bulk-status'),bulkErrors=content.querySelector('#admin-bulk-errors'),bulkButton=content.querySelector('#admin-bulk-create');
+ function setAccountMode(mode){singlePanel.hidden=mode!=='single';bulkPanel.hidden=mode!=='bulk';modeButtons.forEach(b=>{const active=b.dataset.accountMode===mode;b.classList.toggle('primary',active);b.classList.toggle('action',!active);b.setAttribute('aria-pressed',String(active));});}
+ modeButtons.forEach(b=>b.addEventListener('click',()=>setAccountMode(b.dataset.accountMode)));
+ const parseBulkRows=()=>{
+  const lines=String(bulkInput?.value||'').split(/\r?\n/).map((line,index)=>({line:line.trim(),number:index+1})).filter(x=>x.line);
+  const rows=[],errors=[];
+  for(const item of lines){
+   const parts=item.line.includes('\t')?item.line.split('\t'):item.line.includes(';')?item.line.split(';'):item.line.split(',');
+   const [rawUser,rawPassword,rawRole]=parts.map(x=>String(x||'').trim());
+   if(rows.length===0&&/^(identifiant|username|login)$/i.test(rawUser))continue;
+   const roleText=String(rawRole||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+   const roleMap={eleve:'eleve',student:'eleve',parent:'parent',parents:'parent',enseignant:'enseignant',enseignante:'enseignant',teacher:'enseignant',professeur:'enseignant',administration:'administration',admin:'administration',directeur:'directeur'};
+   const username=String(rawUser||'').toLowerCase();
+   if(parts.length<3||!username||!rawPassword||!roleMap[roleText]){errors.push({line:item.number,reason:'Il faut 3 colonnes : identifiant, mot de passe, rôle valide.'});continue;}
+   if(!/^[-a-z0-9._]{3,60}$/.test(username)){errors.push({line:item.number,reason:'Identifiant invalide (3 à 60 caractères : lettres, chiffres, point, tiret, souligné).'});continue;}
+   if(rawPassword.length<8||rawPassword.length>200){errors.push({line:item.number,reason:'Mot de passe : 8 à 200 caractères.'});continue;}
+   rows.push({username,password:rawPassword,role:roleMap[roleText],line:item.number});
+  }
+  return {rows,errors,total:lines.length};
+ };
+ const refreshBulkCount=()=>{if(!bulkInput)return;const parsed=parseBulkRows();bulkCount.textContent=parsed.rows.length+' compte(s) prêt(s) · '+parsed.errors.length+' ligne(s) à corriger';};
+ bulkInput?.addEventListener('input',refreshBulkCount);
+ if(bulkButton&&!bulkButton.dataset.bound){
+  bulkButton.dataset.bound='1';
+  bulkButton.addEventListener('click',async()=>{
+   const parsed=parseBulkRows();bulkErrors.innerHTML='';
+   if(parsed.total>1500){bulkStatus.textContent='Maximum : 1 500 comptes par importation.';return;}
+   if(!parsed.rows.length){bulkStatus.textContent='Aucun compte valide à créer. Vérifie les 3 colonnes.';return;}
+   if(parsed.errors.length){bulkErrors.innerHTML='<b>Corrige ces lignes avant de continuer :</b>'+parsed.errors.map(e=>'<p>Ligne '+e.line+' : '+escapeTeacher(e.reason)+'</p>').join('');bulkStatus.textContent=parsed.rows.length+' ligne(s) valide(s), mais aucune création lancée car certaines lignes sont incorrectes.';return;}
+   if(!confirm('Créer '+parsed.rows.length+' comptes ? Cette action ne peut pas être annulée automatiquement.'))return;
+   bulkButton.disabled=true;let created=0,failed=0;const failures=[];
+   try{
+    for(let start=0;start<parsed.rows.length;start+=50){
+     const chunk=parsed.rows.slice(start,start+50);
+     bulkStatus.textContent='Création en cours : '+created+' / '+parsed.rows.length+' comptes…';
+     const {data,error}=await db.functions.invoke('admin-invite-user',{body:{action:'bulk_create',rows:chunk}});
+     if(error||data?.error){failed+=chunk.length;failures.push({line:chunk[0]?.line||start+1,reason:data?.error||error.message});continue;}
+     created+=Number(data.created||0);failed+=Number(data.failed||0);
+     (data.results||[]).filter(x=>!x.ok).forEach(x=>failures.push({line:x.line,reason:x.username+': '+x.error}));
+    }
+    bulkStatus.textContent='Terminé : '+created+' compte(s) créé(s), '+failed+' échec(s).';
+    bulkErrors.innerHTML=failures.length?'<b>Comptes non créés :</b>'+failures.map(e=>'<p>Ligne '+e.line+' : '+escapeTeacher(e.reason)+'</p>').join(''):'Tous les comptes ont été créés correctement.';
+    if(created)await render();
+   }catch(error){bulkStatus.textContent='Import interrompu : '+String(error?.message||error)+'. Les comptes déjà créés restent actifs.';}
+   finally{bulkButton.disabled=false;refreshBulkCount();}
+  });
+ }
+
  async function render(){
   list.innerHTML='<p class="muted">Chargement…</p>';
   const {data,error}=await db.from('profiles').select('id,full_name,username,role,contact_email').order('full_name');
