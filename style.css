@@ -711,3 +711,19 @@ p,li,.muted,.section-sub,.notice,.list-row,.empty{font-size:calc(1em + 1px)}
 #short-stories-list[hidden],#long-stories-list[hidden]{display:none!important}
 
 .asma-toolbar{display:flex;gap:12px;align-items:center;margin:16px 0}.asma-toolbar .field{flex:1;min-width:0}.asma-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}.asma-item{margin:0;padding:12px}.asma-item summary{display:grid;grid-template-columns:30px 1fr;gap:7px;align-items:center;cursor:pointer;list-style:none}.asma-item summary::-webkit-details-marker{display:none}.asma-number{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--surface-2,#eee);font-size:.8rem}.asma-arabic{font-family:'Noto Naskh Arabic','Amiri',serif;font-size:1.55rem;text-align:right}.asma-item summary b{grid-column:2}.asma-item p{margin:10px 0 0 37px}.asma-item[hidden]{display:none!important}
+
+
+/* Commandes audio des histoires : contraste renforcé et commandes lisibles sur mobile. */
+.story-audio-panel{background:#fff!important;color:#17251f!important;border:2px solid #b7c9bf!important}
+.story-audio-panel h3{color:#103f34!important}
+.story-audio-panel p,.story-audio-panel label,.story-voice-hint{color:#263b32!important}
+.story-audio-panel .field,.story-audio-panel select{display:block;width:100%;min-height:48px;padding:12px 14px;background:#fff!important;color:#17251f!important;border:2px solid #547267!important;border-radius:10px;font:inherit;font-size:16px;opacity:1!important;visibility:visible!important}
+.story-audio-panel select option{background:#fff;color:#17251f}
+.story-audio-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.story-audio-controls button{display:inline-flex!important;align-items:center;justify-content:center;min-height:48px;padding:12px 14px;font-size:15px;font-weight:700;opacity:1!important;visibility:visible!important;white-space:normal}
+.story-audio-controls .primary{background:#145b45!important;color:#fff!important}
+.story-audio-controls .action{background:#e8f0ec!important;color:#173b2c!important;border:2px solid #547267!important}
+.story-voice-picker{display:block!important;width:100%}
+.story-voice-picker label{display:block!important;font-weight:700;margin-bottom:7px}
+.story-voice-hint{font-size:13px;margin:6px 0 0!important}
+@media(max-width:600px){.story-audio-panel{padding:14px!important}.story-audio-controls{grid-template-columns:1fr 1fr}.story-audio-controls button{min-width:0;font-size:14px;padding:10px 8px}.story-audio-settings{align-items:stretch!important;flex-direction:column!important}}
