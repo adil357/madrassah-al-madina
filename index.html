@@ -37,10 +37,20 @@
           });
         }
         const registration = await registrationPromise;
+        const activateWaiting = () => {
+          if (registration.waiting && navigator.serviceWorker.controller) {
+            registration.waiting.postMessage({ type: 'SKIP_WAITING' });
+          }
+        };
+        registration.addEventListener('updatefound', () => {
+          const installing = registration.installing;
+          if (!installing) return;
+          installing.addEventListener('statechange', () => {
+            if (installing.state === 'installed') activateWaiting();
+          });
+        });
         await registration.update();
-        if (registration.waiting && navigator.serviceWorker.controller) {
-          registration.waiting.postMessage({ type: 'SKIP_WAITING' });
-        }
+        activateWaiting();
       } catch (error) {
         console.warn('[Madrassah] Mise à jour automatique :', error);
       }
@@ -98,7 +108,7 @@
     </main>
   </div>
   <script src="stories-content.js?v=20261202-stories-natural-voice-v1"></script>
-  <script src="app.js?v=20261202-auto-update-v2"></script>
+  <script src="app.js?v=20261202-stories-natural-voice-v2"></script>
   <script src="features.js?v=20261129-account-rosters-v1"></script>
   <script src="school.js?v=20261201-ramadan-tasbih-stories-v1"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
