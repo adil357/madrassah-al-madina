@@ -1,4 +1,4 @@
-const CACHE_NAME = 'madina-shell-v36';
+const CACHE_NAME = 'madina-shell-v37';
 const APP_SHELL = [
   './', './index.html', './style.css', './app.js', './stories-content.js',
   './features.js', './school.js', './auth.js', './manifest.webmanifest',
@@ -9,7 +9,7 @@ const APP_SHELL = [
 self.addEventListener('message', event => {
   if (event.data && event.data.type === 'SKIP_WAITING') self.skipWaiting();
 });
-self.addEventListener('install', event => {
+self.addEventListener('push', event => {\n  let payload = {};\n  try { payload = event.data ? event.data.json() : {}; } catch (_) { payload = { body: event.data?.text() || '' }; }\n  const title = payload.title || 'Madrassah Al Madina';\n  const options = { body: payload.body || 'Tu as une nouvelle notification.', icon: './icons/icon-192.png', badge: './icons/icon-192.png', data: { url: payload.url || './' }, tag: payload.tag || 'madina-notification' };\n  event.waitUntil(self.registration.showNotification(title, options));\n});\nself.addEventListener('notificationclick', event => {\n  event.notification.close();\n  const target = new URL(event.notification.data?.url || './', self.location.origin).href;\n  event.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(list => {\n    for (const client of list) { if (client.url.startsWith(self.location.origin) && 'focus' in client) { client.navigate(target); return client.focus(); } }\n    return self.clients.openWindow(target);\n  }));\n});\n\nself.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', event => {
