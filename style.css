@@ -706,3 +706,6 @@ p,li,.muted,.section-sub,.notice,.list-row,.empty{font-size:calc(1em + 1px)}
 
 /* Les filtres petites/grandes histoires doivent réellement masquer la grille inactive. */
 .stories-grid[hidden]{display:none!important}
+
+/* Masquage prioritaire des collections inactives, même dans une grille CSS. */
+#short-stories-list[hidden],#long-stories-list[hidden]{display:none!important}
