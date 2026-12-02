@@ -701,3 +701,5 @@ p,li,.muted,.section-sub,.notice,.list-row,.empty{font-size:calc(1em + 1px)}
 .ramadan-badges{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
 .ramadan-badge{font-size:12px;padding:7px 10px;border-radius:20px;background:#f4ead0;color:#6b5422}
 .ramadan-badge.locked{background:#ecefed;color:#737b76}
+
+.story-audio-panel{margin:18px 0 22px;padding:18px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(135deg,#f8f5e9,#fff)}.story-audio-panel h3{margin:0 0 8px;color:var(--green)}.story-audio-controls,.story-audio-settings{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:12px 0}.story-audio-settings label{display:flex;align-items:center;gap:8px;font-size:.92rem}.story-audio-settings select{border:1px solid var(--line);border-radius:8px;padding:8px;background:#fff;color:var(--ink)}.story-audio-loop input{width:17px;height:17px}.story-audio-panel .notice{margin:10px 0 0}.story-audio-controls button{min-height:40px}@media(max-width:600px){.story-audio-controls button{flex:1 1 42%}.story-audio-settings{align-items:flex-start;flex-direction:column}}
