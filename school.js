@@ -245,7 +245,36 @@ async function wireAdminMaintenance(){
 function openAdminPreview(role){
  window.madinaAdminPreviewActive=true;
  if(role==='Enseignant'){teacherPage('grades');return;}
+ if(role==='Parent'){demoSpacePage('Parent','overview');return;}
+ if(role==='Élève'){demoSpacePage('Élève','overview');return;}
  rolePage(role);
+}
+function demoSpacePage(role,tab='overview'){
+ const parent=role==='Parent';
+ const tabs=parent
+  ? [['overview','Vue d’ensemble'],['grades','Notes'],['lessons','Devoirs & leçons'],['attendance','Présences & retards'],['sanctions','Sanctions'],['contact','Mes coordonnées']]
+  : [['overview','Accueil'],['quran','Coran'],['arabic','Apprendre l’arabe'],['courses','Cours & devoirs'],['quizzes','Quiz'],['schedule','Emploi du temps'],['attendance','Mon suivi'],['messages','Messagerie']];
+ const panels=parent?{
+  overview:'<div class="parent-stats"><article class="card"><span class="admin-kicker">MOYENNE</span><strong>—</strong><p>Aucune donnée de démonstration</p></article><article class="card"><span class="admin-kicker">PRÉSENCES</span><strong>—</strong><p>Suivi de l’enfant</p></article><article class="card"><span class="admin-kicker">RETARDS</span><strong>—</strong><p>Informations communiquées</p></article><article class="card"><span class="admin-kicker">SANCTIONS</span><strong>—</strong><p>Notifications aux parents</p></article></div><div class="grid"><article class="card"><h3>Suivi de mon enfant</h3><p>Les notes, absences, retards et devoirs apparaîtront ici lorsqu’un compte parent sera lié à un élève.</p></article><article class="card"><h3>Dernières informations</h3><p class="muted">Aucune information réelle n’est affichée dans cet aperçu.</p></article></div>',
+  grades:'<section class="card"><h3>Notes et évaluations</h3><div class="empty">Les notes de l’enfant apparaîtront ici après la saisie par les enseignants.</div></section>',
+  lessons:'<section class="card"><h3>Devoirs et leçons</h3><div class="empty">Les cours et devoirs publiés pour la classe de l’enfant apparaîtront ici.</div></section>',
+  attendance:'<section class="card"><h3>Présences, absences et retards</h3><p>Consulte les informations communiquées par la madrassah et envoie une justification si nécessaire.</p><div class="empty">Aucun relevé de présence dans cet aperçu.</div></section>',
+  sanctions:'<section class="card"><h3>Sanctions et justifications</h3><p>Les parents pourront consulter les sanctions qui leur ont été communiquées et envoyer une explication.</p><div class="empty">Aucune sanction à afficher.</div></section>',
+  contact:'<section class="card"><h3>Mes coordonnées parent</h3><p>Les coordonnées permettent à l’administration de contacter la famille.</p><div class="empty">Les informations du parent seront affichées ici.</div></section>'
+ }:{
+  overview:'<div class="admin-stats"><article class="card"><span class="admin-kicker">MON PARCOURS</span><strong>—</strong><p>Progression générale</p></article><article class="card"><span class="admin-kicker">QUIZ</span><strong>—</strong><p>Résultats</p></article><article class="card"><span class="admin-kicker">DEVOIRS</span><strong>—</strong><p>À faire</p></article></div><div class="grid"><article class="card"><h3>Bienvenue dans ton espace élève</h3><p>Retrouve tes apprentissages, ton Coran, tes cours, tes quiz et les informations de la madrassah.</p></article><article class="card"><h3>À retenir</h3><p class="muted">Les informations personnelles apparaîtront uniquement sur ton vrai compte élève.</p></article></div>',
+  quran:'<section class="card"><h3>Coran virtuel</h3><p>Lecture du Mushaf, écoute audio, répétition des versets, vitesse de lecture et traduction.</p><div class="empty">Ouvre le lecteur Coran depuis ton espace élève pour commencer.</div></section>',
+  arabic:'<section class="card"><h3>Apprendre à lire l’arabe</h3><p>Découvre les lettres, écoute leur prononciation et entraîne-toi avec des exercices.</p><div class="empty">Tes exercices et ta progression apparaîtront ici.</div></section>',
+  courses:'<section class="card"><h3>Cours et devoirs</h3><p>Retrouve les leçons publiées par tes enseignants et les devoirs à faire.</p><div class="empty">Aucun cours ou devoir de démonstration.</div></section>',
+  quizzes:'<section class="card"><h3>Quiz et apprentissage</h3><p>Entraîne-toi et consulte tes résultats.</p><div class="empty">Tes quiz et résultats seront affichés ici.</div></section>',
+  schedule:'<section class="card"><h3>Mon emploi du temps</h3><div class="empty">Ton emploi du temps apparaîtra ici lorsqu’il sera configuré.</div></section>',
+  attendance:'<section class="card"><h3>Mes présences et retards</h3><div class="empty">Ton suivi de présence sera affiché ici.</div></section>',
+  messages:'<section class="card"><h3>Messagerie</h3><p>Échange avec les personnes autorisées de la madrassah.</p><div class="empty">Aucune conversation dans cet aperçu.</div></section>'
+ };
+ const title=parent?'Espace parents':'Espace élève';
+ page(parent?'parent':'spaces',title,'<section class="parent-welcome card"><div><span class="admin-eyebrow">'+(parent?'ESPACE FAMILLE':'ESPACE APPRENTISSAGE')+'</span><h2>'+(parent?'Bienvenue dans ton espace parent':'Bienvenue dans ton espace élève')+'</h2><p>'+(parent?'Retrouve ici le suivi scolaire de tes enfants.':'Retrouve ici tes cours, tes apprentissages et ton suivi.')+'</p></div><span class="pill">Aperçu sans compte réel</span></section><div class="parent-tabs">'+tabs.map(([key,label])=>'<button type="button" class="action '+(tab===key?'selected':'')+'" data-demo-tab="'+key+'">'+label+'</button>').join('')+'</div>'+panels[tab]+'<p class="notice">Mode démonstration : aucun élève, parent, dossier ou résultat réel n’est chargé ou modifié.</p>');
+ content.querySelectorAll('[data-demo-tab]').forEach(button=>button.addEventListener('click',()=>demoSpacePage(role,button.dataset.demoTab)));
+ addAdminPreviewBar(title);
 }
 function addAdminPreviewBar(role){
  if(!window.madinaAdminPreviewActive)return;
