@@ -826,9 +826,9 @@ async function teacherPage(tab='grades'){
   if(tab==='sanctions'){table='student_sanctions';payload={...base,student_id:fd.get('student_id'),sanction_type:fd.get('sanction_type'),reason:String(fd.get('reason')).trim(),sanction_date:fd.get('sanction_date'),duration:String(fd.get('duration')||'').trim()||null,comment:String(fd.get('comment')||'').trim()||null,parent_notified:fd.get('parent_notified')==='on'};}
   if(tab==='attendance'){table='student_attendance';payload={...base,student_id:fd.get('student_id'),status:fd.get('status'),attendance_date:fd.get('attendance_date'),session_label:String(fd.get('session_label')).trim(),delay_minutes:fd.get('delay_minutes')?Number(fd.get('delay_minutes')):null,comment:String(fd.get('comment')||'').trim()||null};}
   const result=await db.from(table).insert(payload);
-  button.disabled=false;button.textContent=tab==='grades'?'Enregistrer la note':tab==='lessons'?'Publier la leçon':tab==='attendance'?'Enregistrer la présence':'Enregistrer la sanction';
+  button.disabled=false;button.textContent=tab==='grades'?'Enregistrer les notes de la classe':tab==='lessons'?'Publier la leçon':tab==='attendance'?'Enregistrer la présence':'Enregistrer la sanction';
   if(result.error){status.textContent='Erreur : '+result.error.message;return;}
-  status.textContent='Enregistré avec succès.';teacherPage(tab);
+  status.textContent=tab==='grades'?'Notes enregistrées pour '+students.length+' élèves.':'Enregistré avec succès.';teacherPage(tab);
  });
  const recordBox=document.getElementById('teacher-records');
  const table=tab==='grades'?'student_grades':tab==='lessons'?'school_lessons':tab==='attendance'?'student_attendance':'student_sanctions';
