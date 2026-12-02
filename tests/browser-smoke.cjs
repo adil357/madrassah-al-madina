@@ -398,6 +398,13 @@ const server = http.createServer((req, res) => {
       }));
       throw new Error('Admin account creation did not finish. Diagnostic: ' + JSON.stringify(diagnostic) + '. Form: ' + JSON.stringify(accountFormState) + '. Browser errors: ' + errors.join(' | '));
     }
+    await page.locator('#admin-accounts-search').waitFor();
+    await page.locator('#admin-accounts-search').fill('prof-test');
+    if (await page.locator('#admin-accounts-list [data-account-search-row]:visible').count() !== 1) throw new Error('Accounts vault search did not filter by username');
+    await page.locator('#admin-accounts-search').fill('aucun-resultat');
+    if (await page.locator('#admin-accounts-list [data-account-search-row]:visible').count() !== 0) throw new Error('Accounts vault search did not hide non-matching accounts');
+    await page.locator('#admin-accounts-search').fill('');
+    if (await page.locator('#admin-accounts-list [data-account-search-row]:visible').count() !== 1) throw new Error('Clearing accounts vault search did not restore account rows');
     await page.locator('[data-admin-go="teachers"]').click();
     await page.locator('#admin-teacher-assignments').waitFor();
     await page.locator('#admin-assignment-form').waitFor();
