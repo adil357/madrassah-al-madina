@@ -815,3 +815,17 @@ p,li,.muted,.section-sub,.notice,.list-row,.empty{font-size:calc(1em + 1px)}
 .teacher-grade-average{text-align:center!important;font-weight:850;color:#70e1d8;background:rgba(71,211,205,.09)!important;font-variant-numeric:tabular-nums}
 .teacher-grade-submit{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
 @media(max-width:600px){.teacher-grade-heading{flex-direction:column}.teacher-grade-meta{grid-template-columns:1fr 1fr}.teacher-grade-entry-table{min-width:460px}}
+
+
+/* Tableau de notes et création groupée de comptes */
+.teacher-grade-empty{padding:1.2rem!important;text-align:center;color:#b9cfca;background:rgba(70,210,198,.07)!important;line-height:1.6}
+.admin-bulk-table-scroll{width:100%;overflow-x:auto;border:1px solid rgba(71,211,205,.25);border-radius:13px;margin:1rem 0}
+.admin-bulk-table{width:100%;min-width:780px;border-collapse:separate;border-spacing:0}
+.admin-bulk-table thead th{padding:.8rem;text-align:left;background:rgba(58,205,196,.16);color:#75e8e1;border-bottom:1px solid rgba(71,211,205,.3)}
+.admin-bulk-table tbody td{padding:.55rem;border-bottom:1px solid rgba(173,211,207,.12);background:rgba(255,255,255,.018)}
+.admin-bulk-table tbody tr:nth-child(even) td{background:rgba(71,211,205,.045)}
+.admin-bulk-table tbody tr:last-child td{border-bottom:0}
+.admin-bulk-table input,.admin-bulk-table select{min-width:130px;width:100%}
+.admin-bulk-table [data-bulk-remove]{min-width:40px;padding:.55rem}
+.admin-bulk-actions{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;margin:.8rem 0}
+.admin-bulk-actions #admin-bulk-count{flex:1}
