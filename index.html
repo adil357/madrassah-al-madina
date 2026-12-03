@@ -13,7 +13,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="description" content="Espace numérique de la Madrassah Al Madina.">
   <title>Madrassah Al Madina</title>
-  <link rel="stylesheet" href="style.css?v=20261202-parent-space-v2">
+  <link rel="stylesheet" href="style.css?v=20261203-gradebook-bulk-v1">
   <script>document.documentElement.dataset.auth="loading"</script>
   <style>html:not([data-auth="app"]) .app-shell{display:none!important}</style>
   <script>
@@ -60,6 +60,10 @@
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'visible') checkUpdate();
     });
+    window.addEventListener('online', checkUpdate);
+    window.setInterval(() => {
+      if (document.visibilityState === 'visible') checkUpdate();
+    }, 15 * 60 * 1000);
   })();
   </script>
 </head>
@@ -109,9 +113,9 @@
     </main>
   </div>
   <script src="stories-content.js?v=20261202-stories-natural-voice-v1"></script>
-  <script src="app.js?v=20261202-voice-notifications-fix-v1"></script>
+  <script src="app.js?v=20261203-auto-update-v2"></script>
   <script src="features.js?v=20261129-account-rosters-v1"></script>
-  <script src="school.js?v=20261203-classwide-grades-cache-v2"></script>
+  <script src="school.js?v=20261203-gradebook-bulk-v2"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="auth.js?v=20261129-class1-audio-pronunciation-v3class1-arabic-v1"></script>
 </body>
