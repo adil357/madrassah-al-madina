@@ -247,7 +247,9 @@ const halalRestaurants=[
 {name:"G La Dalle Sainte-Clotilde",region:"Nord",city:"Sainte-Clotilde",address:"11 Rue Roger Payet, 97490 Sainte-Clotilde",halalStatus:"Adresse présente dans la liste Halal Réunion ; statut actuel à revérifier"},
 {name:"Fleur de canne",region:"Est",city:"Saint-André",address:"275 Chemin Patelin, 97440 Saint-André",halalStatus:"Fiche officielle Halal Réunion — Restauration rapide ; le Fumoir est devenu Fleur de canne"},
 {name:"O’Tacos Saint-Pierre",region:"Sud",city:"Saint-Pierre",address:"109 Boulevard Hubert Delisle, 97410 Saint-Pierre",halalStatus:"Fiche officielle Halal Réunion — Restauration rapide"},
-{name:"O’Tacos Saint-Denis",region:"Nord",city:"Saint-Denis",address:"35 Rue de la Compagnie, 97400 Saint-Denis",halalStatus:"Fiche officielle Halal Réunion — Restauration rapide"}
+{name:"O’Tacos Saint-Denis",region:"Nord",city:"Saint-Denis",address:"35 Rue de la Compagnie, 97400 Saint-Denis",halalStatus:"Fiche officielle Halal Réunion — Restauration rapide"},
+{name:"Gong cha Saint-Denis",region:"Nord",city:"Saint-Denis",address:"122 Rue Juliette Dodu, 97400 Saint-Denis",halalStatus:"Certification Halal Réunion annoncée en octobre 2024 ; vérifier le renouvellement actuel"},
+{name:"Gong cha Le Port",region:"Ouest",city:"Le Port",address:"34 Rue François de Mahy, 97420 Le Port",halalStatus:"Certification Halal Réunion annoncée le 14 septembre 2026"}
 ];
 // Les anciennes fiches du répertoire sont conservées dans la catégorie Restaurant.
 halalRestaurants.forEach(r=>{if(!r.category)r.category="Restaurant";});
