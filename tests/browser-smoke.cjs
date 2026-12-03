@@ -417,7 +417,7 @@ const server = http.createServer((req, res) => {
     const bulkRole = page.locator('#admin-bulk-rows tr').first().locator('[data-bulk-role]');
     if (!(await bulkRole.locator('option[value="testeur"]').count())) throw new Error('Tester role is missing from bulk account table');
     await bulkRole.selectOption('testeur');
-    if (!(await page.locator('#admin-bulk-rows tr').first().locator('[data-bulk-email]').isRequired())) throw new Error('Tester role must require an email');
+    if (!(await page.locator('#admin-bulk-rows tr').first().locator('[data-bulk-email]').evaluate(el => el.required))) throw new Error('Tester role must require an email');
     await page.locator('#admin-bulk-add-row').click();
     if (await page.locator('#admin-bulk-rows tr').count() !== 6) throw new Error('Add row button did not append a bulk account row');
     await page.locator('[data-account-mode="single"]').click();
