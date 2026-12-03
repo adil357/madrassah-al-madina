@@ -234,7 +234,7 @@ const halalRestaurants=[
 {name:"LGM Le Port · Cap Sacré-Cœur",region:"Ouest",city:"Le Port",category:"Glacier",address:"Centre commercial Cap Sacré-Cœur, 97420 Le Port",halalStatus:"Adresse présente dans la liste Halal Réunion du 1er avril 2024 ; statut actuel à revérifier"},
 {name:"Kfé Glacé",region:"Ouest",city:"Le Port",category:"Glacier",address:"32 Avenue de la Commune de Paris, 97420 Le Port",halalStatus:"Reprise de certification annoncée par Halal Réunion le 1er décembre 2026"},
 {name:"Le Jaipur",region:"Nord",city:"Saint-Denis",address:"48 Rue Pasteur, 97400 Saint-Denis",halalStatus:"Fiche officielle Halal Réunion — Restaurant"},
-{name:"FaroGrillade",region:"Nord",city:"Sainte-Clotilde",address:"224 Boulevard Jean Jaurès, 97490 Sainte-Clotilde",halalStatus:"Fiche officielle Halal Réunion — Restauration rapide"},
+{name:"FaroGrillade",region:"Nord",city:"Saint-Denis",address:"224 Boulevard Jean Jaurès, 97400 Saint-Denis",halalStatus:"Fiche officielle Halal Réunion — Restauration rapide"},
 {name:"Planet Pizza",region:"Nord",city:"Saint-Denis",address:"94 Rue Sainte-Marie, 97400 Saint-Denis",halalStatus:"Fiche officielle Halal Réunion — Pizzeria"},
 {name:"Sham’s Pizza",region:"Nord",city:"Saint-Denis",address:"50 Rue Pasteur, 97400 Saint-Denis",halalStatus:"Fiche officielle Halal Réunion — Pizzeria"},
 {name:"O’Tacos Le Port",region:"Ouest",city:"Le Port",address:"34 Rue François de Mahy, 97420 Le Port",halalStatus:"Fiche officielle Halal Réunion — Restauration rapide"},
