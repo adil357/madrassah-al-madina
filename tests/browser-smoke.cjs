@@ -409,6 +409,19 @@ const server = http.createServer((req, res) => {
       throw new Error('Admin account creation did not finish. Diagnostic: ' + JSON.stringify(diagnostic) + '. Form: ' + JSON.stringify(accountFormState) + '. Browser errors: ' + errors.join(' | '));
     }
     await page.locator('#admin-accounts-search').waitFor();
+    const singleRole = page.locator('#admin-account-role');
+    if (!(await singleRole.locator('option[value="testeur"]').count())) throw new Error('Tester role is missing from single account creation');
+    await page.locator('[data-account-mode="bulk"]').click();
+    await page.locator('#admin-bulk-rows').waitFor();
+    if (await page.locator('#admin-bulk-rows tr').count() !== 5) throw new Error('Bulk account table should start with five editable rows');
+    const bulkRole = page.locator('#admin-bulk-rows tr').first().locator('[data-bulk-role]');
+    if (!(await bulkRole.locator('option[value="testeur"]').count())) throw new Error('Tester role is missing from bulk account table');
+    await bulkRole.selectOption('testeur');
+    if (!(await page.locator('#admin-bulk-rows tr').first().locator('[data-bulk-email]').isRequired())) throw new Error('Tester role must require an email');
+    await page.locator('#admin-bulk-add-row').click();
+    if (await page.locator('#admin-bulk-rows tr').count() !== 6) throw new Error('Add row button did not append a bulk account row');
+    await page.locator('[data-account-mode="single"]').click();
+
     if (!(await page.locator('#admin-accounts-list .admin-tester-badge').filter({hasText:'TESTEUR'}).isVisible())) throw new Error('Teacher tester badge is missing in accounts vault');
     const testerRoleSelect = page.locator('#admin-accounts-list [data-account-role]').first();
     if (!(await testerRoleSelect.locator('option[value="testeur"]').count())) throw new Error('Tester role is missing from the account role dropdown');
