@@ -911,7 +911,10 @@ function installGlobalArabicKeyboard(){
  document.body.appendChild(root);let active=null;
  document.addEventListener('focusin',e=>{const el=e.target;if(el instanceof HTMLTextAreaElement||(el instanceof HTMLInputElement&&['text','search'].includes((el.type||'text').toLowerCase())))active=el;});
  const toggle=root.querySelector('.madina-arabic-toggle'),panel=root.querySelector('.madina-arabic-panel');
+ const closePanel=()=>{panel.hidden=true;toggle.setAttribute('aria-expanded','false');};
  toggle.addEventListener('click',()=>{panel.hidden=!panel.hidden;toggle.setAttribute('aria-expanded',String(!panel.hidden));});
+ document.addEventListener('pointerdown',e=>{if(!root.contains(e.target)&&!panel.hidden)closePanel();},true);
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)closePanel();});
  root.querySelector('.madina-arabic-keys').addEventListener('mousedown',e=>e.preventDefault());
  root.querySelector('.madina-arabic-keys').addEventListener('click',e=>{const key=e.target.closest('[data-key]')?.dataset.key;if(key===undefined||!active||!active.isConnected)return;active.focus();const start=active.selectionStart??active.value.length,end=active.selectionEnd??active.value.length;let before=active.value.slice(0,start),after=active.value.slice(end),insert=key;if(key==='BACKSPACE'){if(start===end&&start>0)before=before.slice(0,-1);insert='';}else if(key==='ENTER')insert='\\n';active.value=before+insert+after;const pos=before.length+insert.length;active.setSelectionRange(pos,pos);active.dispatchEvent(new Event('input',{bubbles:true}));});
 }
