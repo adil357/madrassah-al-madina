@@ -1,4 +1,4 @@
-const CACHE_NAME = 'madina-shell-v39';
+const CACHE_NAME = 'madina-shell-v40';
 const APP_SHELL = [
   './', './index.html', './style.css', './app.js', './stories-content.js',
   './features.js', './school.js', './auth.js', './manifest.webmanifest',
