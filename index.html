@@ -31,7 +31,7 @@
     const checkUpdate = async () => {
       try {
         if (!registrationPromise) {
-          registrationPromise = navigator.serviceWorker.register('./service-worker.js', {
+          registrationPromise = navigator.serviceWorker.register('./service-worker.js?v=20261203-auto-v2', {
             scope: './',
             updateViaCache: 'none'
           });
