@@ -407,6 +407,9 @@ const server = http.createServer((req, res) => {
     }
     await page.locator('#admin-accounts-search').waitFor();
     if (!(await page.locator('#admin-accounts-list .admin-tester-badge').filter({hasText:'TESTEUR'}).isVisible())) throw new Error('Teacher tester badge is missing in accounts vault');
+    const testerRoleSelect = page.locator('#admin-accounts-list [data-account-role]').first();
+    if (!(await testerRoleSelect.locator('option[value="testeur"]').count())) throw new Error('Tester role is missing from the account role dropdown');
+    if (await testerRoleSelect.inputValue() !== 'testeur') throw new Error('Existing tester account is not selected as Testeur in the role dropdown');
     await page.locator('#admin-accounts-search').fill('prof-test');
     if (await page.locator('#admin-accounts-list [data-account-search-row]:visible').count() !== 1) throw new Error('Accounts vault search did not filter by username');
     await page.locator('#admin-accounts-search').fill('aucun-resultat');
