@@ -525,8 +525,8 @@ async function wireAdminAccounts(){
    if(!/^[-a-z0-9._]{3,60}$/.test(username)){errors.push({line,reason:'Identifiant invalide (3 à 60 caractères).'});return;}
    if(password.length<8||password.length>200){errors.push({line,reason:'Mot de passe : 8 à 200 caractères.'});return;}
    if(!['eleve','parent','enseignant','testeur','administration','directeur'].includes(role)){errors.push({line,reason:'Rôle invalide.'});return;}
-   if(!['eleve','parent'].includes(role)&&!/^\\S+@\\S+\\.\\S+$/.test(email)){errors.push({line,reason:'Une adresse e-mail valide est obligatoire pour ce rôle.'});return;}
-   if(email&&!/^\\S+@\\S+\\.\\S+$/.test(email)){errors.push({line,reason:'Adresse e-mail invalide.'});return;}
+   if(!['eleve','parent'].includes(role)&&!/^\S+@\S+\.\S+$/.test(email)){errors.push({line,reason:'Une adresse e-mail valide est obligatoire pour ce rôle.'});return;}
+   if(email&&!/^\S+@\S+\.\S+$/.test(email)){errors.push({line,reason:'Adresse e-mail invalide.'});return;}
    rows.push({username,password,role,email:email||null,line});
   });
   return {rows,errors,total:rows.length+errors.length};
