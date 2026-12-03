@@ -831,3 +831,6 @@ p,li,.muted,.section-sub,.notice,.list-row,.empty{font-size:calc(1em + 1px)}
 .admin-bulk-actions #admin-bulk-count{flex:1}
 
 .restaurant-results{display:grid;gap:.55rem}.restaurant-row{display:flex;align-items:center;justify-content:space-between;gap:1rem;width:100%;padding:1rem;border:1px solid var(--border,rgba(71,211,205,.2));border-radius:12px;background:var(--card,rgba(255,255,255,.025));color:inherit;text-align:left;cursor:pointer}.restaurant-row:hover{border-color:#48d5ce;background:rgba(71,211,205,.07)}.restaurant-row span:first-child{display:grid;gap:.25rem}.restaurant-row b{color:#65ded8}.restaurant-row small{color:var(--muted,#a9b9b7)}.restaurant-detail-links{display:flex;gap:.65rem;flex-wrap:wrap;margin:1rem 0}.restaurant-detail-links a{text-decoration:none}
+
+/* Sélecteur de catégories du répertoire halal */
+.restaurant-category-tabs{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 16px}.restaurant-category-tabs .action{min-width:130px;border:1px solid #354242;background:#202f2f;color:#edf5f4}.restaurant-category-tabs .action.active{background:#145b5a;border-color:#61e6db;color:#8cf0e7;box-shadow:0 0 0 1px #61e6db inset}
