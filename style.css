@@ -787,3 +787,5 @@ p,li,.muted,.section-sub,.notice,.list-row,.empty{font-size:calc(1em + 1px)}
 /* Repérage des comptes enseignants testeurs */
 .admin-tester-badge{display:inline-flex;align-items:center;margin-left:.45rem;padding:.15rem .5rem;border-radius:999px;background:#dbeafe;color:#1d4ed8;font-size:.7rem;font-weight:800;letter-spacing:.04em;vertical-align:middle}
 .admin-account-role-actions{display:flex;flex-direction:column;gap:.45rem;min-width:145px}
+
+.admin-tester-role-label{display:block;padding:.35rem .5rem;border-radius:.5rem;background:#dbeafe;color:#1d4ed8;font-size:.72rem;font-weight:850;letter-spacing:.025em}
