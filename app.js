@@ -232,7 +232,22 @@ const halalRestaurants=[
 {name:"LGM Saint-Pierre · Rue François de Mahy",region:"Sud",city:"Saint-Pierre",category:"Glacier",address:"55 Rue François de Mahy, 97410 Saint-Pierre",halalStatus:"Adresse présente dans la liste Halal Réunion du 1er avril 2024 ; statut actuel à revérifier"},
 {name:"LGM Saint-Paul",region:"Ouest",city:"Saint-Paul",category:"Glacier",address:"5 Rue Marius et Ary Leblond, 97460 Saint-Paul",halalStatus:"Fiche Glacier Halal Réunion"},
 {name:"LGM Le Port · Cap Sacré-Cœur",region:"Ouest",city:"Le Port",category:"Glacier",address:"Centre commercial Cap Sacré-Cœur, 97420 Le Port",halalStatus:"Adresse présente dans la liste Halal Réunion du 1er avril 2024 ; statut actuel à revérifier"},
-{name:"Kfé Glacé",region:"Ouest",city:"Le Port",category:"Glacier",address:"32 Avenue de la Commune de Paris, 97420 Le Port",halalStatus:"Reprise de certification annoncée par Halal Réunion le 1er décembre 2026"}
+{name:"Kfé Glacé",region:"Ouest",city:"Le Port",category:"Glacier",address:"32 Avenue de la Commune de Paris, 97420 Le Port",halalStatus:"Reprise de certification annoncée par Halal Réunion le 1er décembre 2026"},
+{name:"Le Jaipur",region:"Nord",city:"Saint-Denis",address:"48 Rue Pasteur, 97400 Saint-Denis",halalStatus:"Fiche officielle Halal Réunion — Restaurant"},
+{name:"FaroGrillade",region:"Nord",city:"Sainte-Clotilde",address:"224 Boulevard Jean Jaurès, 97490 Sainte-Clotilde",halalStatus:"Fiche officielle Halal Réunion — Restauration rapide"},
+{name:"Planet Pizza",region:"Nord",city:"Saint-Denis",address:"94 Rue Sainte-Marie, 97400 Saint-Denis",halalStatus:"Fiche officielle Halal Réunion — Pizzeria"},
+{name:"Sham’s Pizza",region:"Nord",city:"Saint-Denis",address:"50 Rue Pasteur, 97400 Saint-Denis",halalStatus:"Fiche officielle Halal Réunion — Pizzeria"},
+{name:"O’Tacos Le Port",region:"Ouest",city:"Le Port",address:"34 Rue François de Mahy, 97420 Le Port",halalStatus:"Fiche officielle Halal Réunion — Restauration rapide"},
+{name:"Pizza Zino Saint-Louis",region:"Sud",city:"Saint-Louis",address:"83 Avenue du Docteur Raymond Vergès, 97450 Saint-Louis",halalStatus:"Fiche officielle Halal Réunion — Pizzeria"},
+{name:"Burger House Saint-Paul",region:"Ouest",city:"Saint-Paul",address:"85 Rue Suffren, 97460 Saint-Paul",halalStatus:"Fiche officielle Halal Réunion — Restauration rapide"},
+{name:"La Ref Burger",region:"Ouest",city:"Le Port",address:"21 Rue du Général de Gaulle, 97420 Le Port",halalStatus:"Fiche officielle Halal Réunion — certification annoncée en juillet 2025"},
+{name:"Pizza Uno Monthyon",region:"Nord",city:"Saint-Denis",address:"21 Rue Monthyon, 97400 Saint-Denis",halalStatus:"Fiche officielle Halal Réunion — Pizzeria ; reprise de certification annoncée en mars 2026"},
+{name:"Pizza Uno Boulevard Sud",region:"Nord",city:"Sainte-Clotilde",address:"220 Boulevard Jean Jaurès, 97490 Sainte-Clotilde",halalStatus:"Fiche officielle Halal Réunion — Pizzeria ; reprise de certification annoncée en mars 2026"},
+{name:"Pizza Zino Saint-Pierre",region:"Sud",city:"Saint-Pierre",address:"83 Rue des Bons Enfants, 97410 Saint-Pierre",halalStatus:"Fiche officielle Halal Réunion — Pizzeria"},
+{name:"G La Dalle Sainte-Clotilde",region:"Nord",city:"Sainte-Clotilde",address:"11 Rue Roger Payet, 97490 Sainte-Clotilde",halalStatus:"Adresse présente dans la liste Halal Réunion ; statut actuel à revérifier"},
+{name:"Fleur de canne",region:"Est",city:"Saint-André",address:"275 Chemin Patelin, 97440 Saint-André",halalStatus:"Fiche officielle Halal Réunion — Restauration rapide ; le Fumoir est devenu Fleur de canne"},
+{name:"O’Tacos Saint-Pierre",region:"Sud",city:"Saint-Pierre",address:"109 Boulevard Hubert Delisle, 97410 Saint-Pierre",halalStatus:"Fiche officielle Halal Réunion — Restauration rapide"},
+{name:"O’Tacos Saint-Denis",region:"Nord",city:"Saint-Denis",address:"35 Rue de la Compagnie, 97400 Saint-Denis",halalStatus:"Fiche officielle Halal Réunion — Restauration rapide"}
 ];
 // Les anciennes fiches du répertoire sont conservées dans la catégorie Restaurant.
 halalRestaurants.forEach(r=>{if(!r.category)r.category="Restaurant";});
