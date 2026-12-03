@@ -750,7 +750,7 @@ async function loadAdminClassAssignments(type){
  }));
 }
 function escapeTeacher(value){return String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
-let teacherCurrentClass='',teacherCurrentTab='grades',teacherClassOptions=[];
+let teacherCurrentClass='',teacherCurrentTab='grades',teacherClassOptions=[],teacherDataCache={profileId:'',classes:null,students:new Map()};
 async function teacherPage(tab='grades'){
  const profile=window.madinaProfile,db=window.madinaSupabase;
  const allowed=['enseignant','teacher','professeur','administration','directeur','super_admin'];
@@ -759,22 +759,30 @@ async function teacherPage(tab='grades'){
  teacherCurrentTab=tab;
  page('teacher','Espace enseignant','<div class="card"><p>Chargement de tes classes…</p></div>');
  const admin=['administration','directeur','super_admin'].includes(String(profile.role).toLowerCase());
- let classesResult;
- if(admin) classesResult=await db.from('classes').select('id,name,sort_order').order('sort_order');
- else {
-  const memberships=await db.from('class_memberships').select('class_id, classes(id,name,sort_order)').eq('profile_id',profile.id).eq('membership_role','teacher');
-  if(memberships.error){page('teacher','Espace enseignant','<div class="card notice">Impossible de charger tes classes : '+escapeTeacher(memberships.error.message)+'</div>');return;}
-  teacherClassOptions=(memberships.data||[]).map(x=>x.classes).filter(Boolean);
-  classesResult={data:teacherClassOptions,error:null};
+ if(teacherDataCache.profileId!==profile.id)teacherDataCache={profileId:profile.id,classes:null,students:new Map()};
+ let classesResult={data:teacherDataCache.classes,error:null};
+ if(!teacherDataCache.classes){
+  if(admin) classesResult=await db.from('classes').select('id,name,sort_order').order('sort_order');
+  else {
+   const memberships=await db.from('class_memberships').select('class_id, classes(id,name,sort_order)').eq('profile_id',profile.id).eq('membership_role','teacher');
+   if(memberships.error){page('teacher','Espace enseignant','<div class="card notice">Impossible de charger tes classes : '+escapeTeacher(memberships.error.message)+'</div>');return;}
+   classesResult={data:(memberships.data||[]).map(x=>x.classes).filter(Boolean),error:null};
+  }
+  if(classesResult.error){page('teacher','Espace enseignant','<div class="card notice">Erreur : '+escapeTeacher(classesResult.error.message)+'</div>');return;}
+  teacherDataCache.classes=classesResult.data||[];
  }
- if(admin)teacherClassOptions=classesResult.data||[];
- if(classesResult.error){page('teacher','Espace enseignant','<div class="card notice">Erreur : '+escapeTeacher(classesResult.error.message)+'</div>');return;}
+ teacherClassOptions=teacherDataCache.classes||[];
  if(!teacherCurrentClass||!teacherClassOptions.some(c=>c.id===teacherCurrentClass))teacherCurrentClass=teacherClassOptions[0]?.id||'';
  if(!teacherCurrentClass){page('teacher','Espace enseignant','<div class="card"><h3>Aucune classe affectée</h3><p>Ton compte enseignant doit être associé à une classe dans la gestion des affectations avant de pouvoir saisir des notes ou publier des leçons.</p></div>');return;}
  const className=teacherClassOptions.find(c=>c.id===teacherCurrentClass)?.name||'Classe';
- const studentsResult=await db.from('class_memberships').select('profile_id, profiles(id,full_name,first_name,last_name)').eq('class_id',teacherCurrentClass).eq('membership_role','student');
- if(studentsResult.error){page('teacher','Espace enseignant','<div class="card notice">Impossible de charger les élèves : '+escapeTeacher(studentsResult.error.message)+'</div>');return;}
-  const students=(studentsResult.data||[]).map(x=>({id:x.profile_id,name:x.profiles?.full_name||[x.profiles?.first_name,x.profiles?.last_name].filter(Boolean).join(' ')||'Élève'})).sort((a,b)=>a.name.localeCompare(b.name,'fr',{sensitivity:'base'}));
+ const needsStudents=['grades','calls','attendance','sanctions'].includes(tab);
+ let students=teacherDataCache.students.get(teacherCurrentClass)||[];
+ if(needsStudents&&!teacherDataCache.students.has(teacherCurrentClass)){
+  const studentsResult=await db.from('class_memberships').select('profile_id, profiles(id,full_name,first_name,last_name)').eq('class_id',teacherCurrentClass).eq('membership_role','student');
+  if(studentsResult.error){page('teacher','Espace enseignant','<div class="card notice">Impossible de charger les élèves : '+escapeTeacher(studentsResult.error.message)+'</div>');return;}
+  students=(studentsResult.data||[]).map(x=>({id:x.profile_id,name:x.profiles?.full_name||[x.profiles?.first_name,x.profiles?.last_name].filter(Boolean).join(' ')||'Élève'})).sort((a,b)=>a.name.localeCompare(b.name,'fr',{sensitivity:'base'}));
+  teacherDataCache.students.set(teacherCurrentClass,students);
+ }
  const studentOptions=students.map(s=>'<option value="'+escapeTeacher(s.id)+'">'+escapeTeacher(s.name)+'</option>').join('');
  const tabs=[['grades','Notes'],['lessons','Leçons'],['sanctions','Sanctions'],['attendance','Présences & retards'],['calls','Appeler un parent'],['assistant','Assistant IA']];
  const tabButtons=tabs.map(t=>'<button type="button" class="action '+(tab===t[0]?'selected':'')+'" data-teacher-tab="'+t[0]+'">'+t[1]+'</button>').join('');
