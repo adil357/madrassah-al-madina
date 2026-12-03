@@ -789,3 +789,29 @@ p,li,.muted,.section-sub,.notice,.list-row,.empty{font-size:calc(1em + 1px)}
 .admin-account-role-actions{display:flex;flex-direction:column;gap:.45rem;min-width:145px}
 
 .admin-tester-role-label{display:block;padding:.35rem .5rem;border-radius:.5rem;background:#dbeafe;color:#1d4ed8;font-size:.72rem;font-weight:850;letter-spacing:.025em}
+
+
+/* Carnet de notes : tableau de classe intégré au thème Madrassah Al Madina */
+.teacher-grade-card{border:1px solid rgba(71,211,205,.24);background:linear-gradient(145deg,rgba(23,48,47,.98),rgba(17,31,31,.98))}
+.teacher-grade-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin-bottom:1.2rem}
+.teacher-grade-heading h3{margin:.25rem 0 .45rem;color:var(--text,#eef8f7)}
+.teacher-grade-count{white-space:nowrap;border:1px solid rgba(71,211,205,.35);background:rgba(71,211,205,.1);color:#65e2dc;border-radius:999px;padding:.4rem .7rem;font-size:.8rem;font-weight:800}
+.teacher-grade-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.8rem;padding:1rem;border:1px solid rgba(71,211,205,.2);border-radius:14px;background:rgba(5,20,20,.32)}
+.teacher-grade-meta>label,.teacher-grade-coef>label{display:flex;flex-direction:column;gap:.4rem;font-weight:700;font-size:.88rem}
+.teacher-grade-coef{display:flex;flex-direction:column;gap:.5rem;align-items:flex-start;justify-content:flex-end}
+.teacher-grade-coef #teacher-coefficient-wrap{width:100%}
+.teacher-grade-table-scroll{width:100%;overflow-x:auto;border:1px solid rgba(71,211,205,.25);border-radius:13px}
+.teacher-grade-entry-table{width:100%;border-collapse:separate;border-spacing:0;min-width:520px}
+.teacher-grade-entry-table thead th{padding:.85rem 1rem;text-align:left;background:rgba(58,205,196,.16);color:#75e8e1;font-weight:850;border-bottom:1px solid rgba(71,211,205,.3)}
+.teacher-grade-entry-table thead th:nth-child(2){width:180px}
+.teacher-grade-entry-table thead th:last-child{text-align:center;width:180px}
+.teacher-grade-entry-table tbody th,.teacher-grade-entry-table tbody td{padding:.48rem .8rem;border-bottom:1px solid rgba(173,211,207,.12);background:rgba(255,255,255,.018)}
+.teacher-grade-entry-table tbody tr:nth-child(even) th,.teacher-grade-entry-table tbody tr:nth-child(even) td{background:rgba(71,211,205,.045)}
+.teacher-grade-entry-table tbody tr:last-child th,.teacher-grade-entry-table tbody tr:last-child td{border-bottom:0}
+.teacher-grade-entry-table tbody th{font-weight:650;text-align:left}
+.teacher-grade-entry-table .teacher-grade-entry{display:flex;align-items:center;gap:.45rem}
+.teacher-grade-entry-table .teacher-grade-entry input{min-width:0;width:100%;max-width:115px;text-align:center}
+.teacher-grade-entry-table .teacher-grade-denominator{white-space:nowrap;color:var(--muted,#a9b9b7)}
+.teacher-grade-average{text-align:center!important;font-weight:850;color:#70e1d8;background:rgba(71,211,205,.09)!important;font-variant-numeric:tabular-nums}
+.teacher-grade-submit{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+@media(max-width:600px){.teacher-grade-heading{flex-direction:column}.teacher-grade-meta{grid-template-columns:1fr 1fr}.teacher-grade-entry-table{min-width:460px}}
