@@ -545,11 +545,19 @@ async function wireAdminAccounts(){
    bulkButton.disabled=true;let created=0,failed=0;const failures=[];
    try{
     for(let start=0;start<parsed.rows.length;start+=50){
-     const chunk=parsed.rows.slice(start,start+50);
+     const chunk=parsed.rows.slice(start,start+50),serverRows=chunk.map(row=>({...row,role:row.role==='testeur'?'enseignant':row.role}));
      bulkStatus.textContent='Création en cours : '+created+' / '+parsed.rows.length+' comptes…';
-     const {data,error}=await db.functions.invoke('admin-invite-user',{body:{action:'bulk_create',rows:chunk}});
+     const {data,error}=await db.functions.invoke('admin-invite-user',{body:{action:'bulk_create',rows:serverRows}});
      if(error||data?.error){failed+=chunk.length;failures.push({line:chunk[0]?.line||start+1,reason:data?.error||error.message});continue;}
      created+=Number(data.created||0);failed+=Number(data.failed||0);
+     for(const result of (data.results||[]).filter(x=>x.ok)){
+      const original=chunk.find(row=>row.username===result.username);
+      if(original?.role==='testeur'||original?.email){
+       const {data:account}=await db.from('profiles').select('id').eq('username',result.username).maybeSingle();
+       if(account?.id&&original.role==='testeur'){const tester=await db.functions.invoke('admin-invite-user',{body:{action:'set_tester',user_id:account.id,is_tester:true}});if(tester.error||tester.data?.error)failures.push({line:result.line,reason:'Compte créé mais statut Testeur non attribué.'});}
+       if(account?.id&&original.email){const emailUpdate=await db.functions.invoke('admin-invite-user',{body:{action:'set_contact_email',user_id:account.id,email:original.email}});if(emailUpdate.error||emailUpdate.data?.error)failures.push({line:result.line,reason:'Compte créé mais e-mail non associé.'});}
+      }
+     }
      (data.results||[]).filter(x=>!x.ok).forEach(x=>failures.push({line:x.line,reason:x.username+': '+x.error}));
     }
     bulkStatus.textContent='Terminé : '+created+' compte(s) créé(s), '+failed+' échec(s).';
@@ -617,11 +625,15 @@ async function wireAdminAccounts(){
    button.disabled=true;button.textContent='Création…';
    const noEmail=['eleve','parent'].includes(currentRole.value);
    currentStatus.textContent=noEmail?'Création du compte sans e-mail…':'Création directe du compte avec e-mail…';
-   const fd=new FormData(currentForm),body={full_name:fd.get('full_name'),email:fd.get('email'),username:fd.get('username'),role:fd.get('role'),password:fd.get('password')};
+   const fd=new FormData(currentForm),requestedRole=fd.get('role'),body={full_name:fd.get('full_name'),email:fd.get('email'),username:fd.get('username'),role:requestedRole==='testeur'?'enseignant':requestedRole,password:fd.get('password')};
    try{
     const {data,error}=await currentDb.functions.invoke('admin-invite-user',{body});
     if(error||data?.error){currentStatus.textContent='Création impossible : '+(data?.error||error.message);return;}
-    const successMessage=data.message||'Compte créé.';
+    if(requestedRole==='testeur'){
+     const testerResult=await currentDb.functions.invoke('admin-invite-user',{body:{action:'set_tester',user_id:data.user_id,is_tester:true}});
+     if(testerResult.error||testerResult.data?.error){currentStatus.textContent='Compte créé comme enseignant, mais statut Testeur non attribué : '+(testerResult.data?.error||testerResult.error.message);return;}
+    }
+    const successMessage=requestedRole==='testeur'?'Compte Testeur créé avec accès à toutes les classes.':(data.message||'Compte créé.');
     currentForm.reset();
     const resetRole=currentForm.querySelector('#admin-account-role');
     resetRole.dispatchEvent(new Event('change',{bubbles:true}));
