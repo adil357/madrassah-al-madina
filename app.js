@@ -191,7 +191,27 @@ const restaurantDirectory=[
 {region:"Sud",cities:["Cilaos","Saint-Louis","Saint-Pierre","Le Tampon","Petite-Île","Plaine des Cafres"]}
 ];
 const restaurantState={region:"Nord",city:"Saint-Denis",query:""};
-const halalRestaurants=[];
+const halalRestaurants=[
+{name:"G La Dalle",region:"Nord",city:"Saint-Denis",address:"47 Rue Juliette Dodu, 97400 Saint-Denis",halalStatus:"Référencé parmi les entreprises certifiées par Halal Réunion (source consultée)"},
+{name:"La Cafet’ de Bibi",region:"Nord",city:"Saint-Denis",address:"10 Rue Mazagran, 97400 Saint-Denis",halalStatus:"Référencé parmi les entreprises certifiées par Halal Réunion (source consultée)"},
+{name:"La Kaz Libanaise",region:"Nord",city:"Saint-Denis",address:"20 Avenue de la Victoire, 97400 Saint-Denis",halalStatus:"Certification Halal Réunion publiée ; vérifier son actualité auprès de l’établissement"},
+{name:"Délice des Amoureux",region:"Nord",city:"Saint-Denis",address:"16 Avenue de la Victoire, 97400 Saint-Denis",halalStatus:"Cuisine annoncée 100 % halal par l’Office de tourisme de La Réunion"},
+{name:"Massala Kitchen",region:"Nord",city:"Saint-Denis",address:"76 Rue Jules Auber, 97400 Saint-Denis",halalStatus:"Halal signalé dans les annuaires consultés ; confirmation directe conseillée"},
+{name:"Resto Shalimar",region:"Nord",city:"Saint-Denis",address:"74 Rue Sainte-Anne, 97400 Saint-Denis",halalStatus:"Référencé halal dans les annuaires consultés ; confirmation directe conseillée"},
+{name:"Rajbhog",region:"Nord",city:"Saint-Denis",address:"78 Rue Pasteur, 97400 Saint-Denis",halalStatus:"Halal signalé par une fiche spécialisée ; vérifier directement"},
+{name:"Restaurant Angaya",region:"Nord",city:"Sainte-Clotilde",address:"169 Rue Lory les Bas, Sainte-Clotilde",halalStatus:"Référencé parmi les entreprises certifiées par Halal Réunion (source consultée)"},
+{name:"Chicken Street",region:"Nord",city:"Saint-Denis",address:"92 Rue Juliette Dodu, 97400 Saint-Denis",halalStatus:"Certification Halal Réunion publiée ; vérifier son actualité auprès de l’établissement"},
+{name:"Crousty Game",region:"Ouest",city:"Le Port",address:"33 Rue François de Mahy, 97420 Le Port",halalStatus:"Certification annoncée par Halal Réunion le 7 novembre 2026"},
+{name:"Les Grillades De Mamabé",region:"Ouest",city:"Le Port",address:"21 Rue René Michel, 97420 Le Port",halalStatus:"Référencé comme restaurant halal ; confirmation directe conseillée"},
+{name:"Ô Riz D’mat",region:"Ouest",city:"Saint-Paul",address:"111 Boulevard du Front de Mer, 97460 Saint-Paul",halalStatus:"Catégorie restaurant halal sur la fiche établissement ; confirmation directe conseillée"},
+{name:"Le Bar A 4",region:"Ouest",city:"Saint-Paul",address:"24 Rue Eugène Dayot, 97460 Saint-Paul",halalStatus:"Référencé comme restaurant halal ; confirmation directe conseillée"},
+{name:"FGK Fast Good Kebab",region:"Ouest",city:"Saint-Paul",address:"2 Place des Coquillages, 97434 Saint-Paul",halalStatus:"Halal non confirmé par un organisme dans les sources consultées ; vérifier directement"},
+{name:"Caffè Leone",region:"Sud",city:"Saint-Pierre",address:"67 Rue des Bons Enfants, 97410 Saint-Pierre",halalStatus:"Certification annoncée par Halal Réunion le 28 novembre 2026"},
+{name:"Cosy Grill",region:"Sud",city:"Saint-Pierre",address:"1 Rue Désiré Barquisseau, 97410 Saint-Pierre",halalStatus:"Catégorie restaurant halal sur la fiche établissement ; confirmation directe conseillée"},
+{name:"Galam Massala",region:"Sud",city:"Saint-Pierre",address:"5 Rue du Four à Chaux, 97410 Saint-Pierre",halalStatus:"Cuisine référencée comme halal dans certains annuaires ; confirmation directe conseillée"},
+{name:"G La Dalle",region:"Sud",city:"Saint-Pierre",address:"Centre commercial Casabona, 97410 Saint-Pierre",halalStatus:"Certification Halal Réunion publiée ; vérifier son actualité auprès de l’établissement"},
+{name:"Berliner Das Original - Kebab",region:"Sud",city:"Le Tampon",address:"Centre commercial HYPER U La Chatoire, 9 Rue d’Italie, 97430 Le Tampon",halalStatus:"Le restaurant indique que ses viandes sont halal ; confirmation directe conseillée"}
+];
 function renderHalalRestaurants(){
  const host=document.getElementById("halal-restaurant-directory");if(!host)return;
  const safe=v=>String(v||"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
