@@ -226,7 +226,13 @@ const halalRestaurants=[
 {name:"Sara de Mère en Fille",region:"Sud",city:"Saint-Louis",address:"95 Rue du Marché, 97450 Saint-Louis",halalStatus:"Fiche Google classée Indian Muslim restaurant ; certification non confirmée"},
 {name:"O’Tacos Saint-André",region:"Est",city:"Saint-André",address:"100 Chemin Lefaguyes, 97440 Saint-André",halalStatus:"Catégorie restaurant halal sur Google ; référence dans la liste Halal Réunion, statut actuel à vérifier"},
 {name:"Restaurant Le Berbère",region:"Est",city:"Saint-André",address:"150 Rue de la Gare, 97440 Saint-André",halalStatus:"Avis clients mentionnant halal ; certification non confirmée"},
-{name:"O’Tacos Saint-Benoît",region:"Est",city:"Saint-Benoît",address:"RN3, secteur Bras-Fusil, 97470 Saint-Benoît",halalStatus:"Catégorie restaurant halal sur Google ; confirmation directe conseillée"}
+{name:"O’Tacos Saint-Benoît",region:"Est",city:"Saint-Benoît",address:"RN3, secteur Bras-Fusil, 97470 Saint-Benoît",halalStatus:"Catégorie restaurant halal sur Google ; confirmation directe conseillée"},
+{name:"LGM Saint-Denis",region:"Nord",city:"Saint-Denis",category:"Glacier",address:"110 Rue Jean Chatel, 97400 Saint-Denis",halalStatus:"Fiche Glacier Halal Réunion"},
+{name:"LGM Saint-Pierre · Boulevard Bank",region:"Sud",city:"Saint-Pierre",category:"Glacier",address:"126 Rue Luc Lorion, 97410 Saint-Pierre",halalStatus:"Fiche Glacier Halal Réunion"},
+{name:"LGM Saint-Pierre · Rue François de Mahy",region:"Sud",city:"Saint-Pierre",category:"Glacier",address:"55 Rue François de Mahy, 97410 Saint-Pierre",halalStatus:"Adresse présente dans la liste Halal Réunion du 1er avril 2024 ; statut actuel à revérifier"},
+{name:"LGM Saint-Paul",region:"Ouest",city:"Saint-Paul",category:"Glacier",address:"5 Rue Marius et Ary Leblond, 97460 Saint-Paul",halalStatus:"Fiche Glacier Halal Réunion"},
+{name:"LGM Le Port · Cap Sacré-Cœur",region:"Ouest",city:"Le Port",category:"Glacier",address:"Centre commercial Cap Sacré-Cœur, 97420 Le Port",halalStatus:"Adresse présente dans la liste Halal Réunion du 1er avril 2024 ; statut actuel à revérifier"},
+{name:"Kfé Glacé",region:"Ouest",city:"Le Port",category:"Glacier",address:"32 Avenue de la Commune de Paris, 97420 Le Port",halalStatus:"Reprise de certification annoncée par Halal Réunion le 1er décembre 2026"}
 ];
 // Les anciennes fiches du répertoire sont conservées dans la catégorie Restaurant.
 halalRestaurants.forEach(r=>{if(!r.category)r.category="Restaurant";});
