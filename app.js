@@ -233,7 +233,7 @@ function renderHalalRestaurants(){
  const safe=v=>String(v||"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
  const cities=restaurantDirectory.find(x=>x.region===restaurantState.region)?.cities||[];
  if(!cities.includes(restaurantState.city))restaurantState.city=cities[0]||"";
- const matches=halalRestaurants.filter(r=>r.region===restaurantState.region&&r.city===restaurantState.city&&(!restaurantState.query||[r.name,r.address,r.category].join(" ").toLocaleLowerCase("fr").includes(restaurantState.query.toLocaleLowerCase("fr"))));
+ const matches=halalRestaurants.filter(r=>r.region===restaurantState.region&&r.city===restaurantState.city&&(!restaurantState.query||[r.name,r.address,r.category].join(" ").toLocaleLowerCase("fr").includes(restaurantState.query.toLocaleLowerCase("fr")))).sort((a,b)=>a.name.localeCompare(b.name,"fr",{sensitivity:"base"}));
  const counts=region=>halalRestaurants.filter(r=>r.region===region).length;
  host.innerHTML='<div class="mosque-map-card"><div class="mosque-map-heading"><b>La Réunion</b><span>Choisis une zone</span></div><div class="mosque-island" aria-label="Carte schématique de La Réunion divisée en quatre régions">'+
  '<button class="mosque-zone zone-north '+(restaurantState.region==="Nord"?"active":"")+'" data-rest-region="Nord"><b>Nord</b><small>'+counts("Nord")+' restaurants</small></button>'+
