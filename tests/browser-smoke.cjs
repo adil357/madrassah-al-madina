@@ -330,6 +330,9 @@ const server = http.createServer((req, res) => {
     await page.locator('[data-school-page="teacher"]').click();
     await page.locator('#teacher-grade-form').waitFor();
     if (!(await page.locator('#teacher-grade-form input[name^="grade_"]').count())) throw new Error('Class-wide student grade inputs missing');
+    if (await page.locator('#teacher-grade-form .teacher-grade-entry-table thead th').allTextContents().then(x=>x.join('|')) !== 'Élève|Note|Moyenne générale') throw new Error('Gradebook table columns are incorrect');
+    if (!(await page.locator('#teacher-grade-form .teacher-grade-average').count())) throw new Error('Student average column is missing');
+    if (!(await page.locator('#teacher-grade-form [name="graded_on"]').count())) throw new Error('Grade date field is missing');
     if (!(await page.locator('#teacher-grade-form #teacher-grade-scale').count())) throw new Error('Grade scale selector missing');
     await page.locator('#teacher-grade-form #teacher-grade-scale').selectOption('18');
     if (await page.locator('#teacher-grade-form .teacher-grade-entry input').first().getAttribute('max') !== '18') throw new Error('Grade input maximum did not follow selected scale');
