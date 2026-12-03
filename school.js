@@ -498,28 +498,42 @@ async function wireAdminAccounts(){
   status.textContent=noEmail?'Tu définis directement l’identifiant et le mot de passe.':'Personnel : e-mail + identifiant + mot de passe. Le compte sera créé directement, sans invitation.';
  }
  roleField.addEventListener('change',syncAccountMode);syncAccountMode();
- const modeButtons=content.querySelectorAll('[data-account-mode]'),singlePanel=content.querySelector('[data-account-panel="single"]'),bulkPanel=content.querySelector('[data-account-panel="bulk"]'),bulkInput=content.querySelector('#admin-bulk-accounts-input'),bulkCount=content.querySelector('#admin-bulk-count'),bulkStatus=content.querySelector('#admin-bulk-status'),bulkErrors=content.querySelector('#admin-bulk-errors'),bulkButton=content.querySelector('#admin-bulk-create');
+ const modeButtons=content.querySelectorAll('[data-account-mode]'),singlePanel=content.querySelector('[data-account-panel="single"]'),bulkPanel=content.querySelector('[data-account-panel="bulk"]'),bulkRowsHost=content.querySelector('#admin-bulk-rows'),bulkCount=content.querySelector('#admin-bulk-count'),bulkStatus=content.querySelector('#admin-bulk-status'),bulkErrors=content.querySelector('#admin-bulk-errors'),bulkButton=content.querySelector('#admin-bulk-create'),bulkAddButton=content.querySelector('#admin-bulk-add-row');
  function setAccountMode(mode){singlePanel.hidden=mode!=='single';bulkPanel.hidden=mode!=='bulk';modeButtons.forEach(b=>{const active=b.dataset.accountMode===mode;b.classList.toggle('primary',active);b.classList.toggle('action',!active);b.setAttribute('aria-pressed',String(active));});}
  modeButtons.forEach(b=>b.addEventListener('click',()=>setAccountMode(b.dataset.accountMode)));
- const parseBulkRows=()=>{
-  const lines=String(bulkInput?.value||'').split(/\r?\n/).map((line,index)=>({line:line.trim(),number:index+1})).filter(x=>x.line);
+ const bulkRoleOptions=[['eleve','Élève'],['parent','Parent'],['enseignant','Enseignant'],['testeur','Testeur'],['administration','Administration'],['directeur','Directeur']];
+ function addBulkAccountRow(values={}){
+  if(!bulkRowsHost||bulkRowsHost.children.length>=1500)return;
+  const tr=document.createElement('tr');
+  tr.innerHTML='<td><input class="field" data-bulk-username maxlength="60" placeholder="prenom.nom" autocomplete="off"></td><td><input class="field" data-bulk-password type="password" minlength="8" maxlength="200" placeholder="8 caractères minimum" autocomplete="new-password"></td><td><select class="field" data-bulk-role>'+bulkRoleOptions.map(([v,l])=>'<option value="'+v+'">'+l+'</option>').join('')+'</select></td><td><input class="field" data-bulk-email type="email" placeholder="Facultatif pour élève / parent"></td><td><button type="button" class="action" data-bulk-remove aria-label="Supprimer cette ligne">✕</button></td>';
+  bulkRowsHost.appendChild(tr);
+  tr.querySelector('[data-bulk-username]').value=values.username||'';
+  tr.querySelector('[data-bulk-password]').value=values.password||'';
+  tr.querySelector('[data-bulk-role]').value=values.role||'eleve';
+  tr.querySelector('[data-bulk-email]').value=values.email||'';
+  const syncEmail=()=>{const role=tr.querySelector('[data-bulk-role]').value,required=!['eleve','parent'].includes(role),email=tr.querySelector('[data-bulk-email]');email.required=required;email.placeholder=required?'E-mail obligatoire pour ce rôle':'Facultatif pour élève / parent';};
+  tr.querySelector('[data-bulk-role]').addEventListener('change',()=>{syncEmail();refreshBulkCount();});
+  tr.querySelectorAll('input').forEach(input=>input.addEventListener('input',refreshBulkCount));
+  tr.querySelector('[data-bulk-remove]').addEventListener('click',()=>{tr.remove();refreshBulkCount();});
+  syncEmail();refreshBulkCount();
+ }
+ function parseBulkRows(){
   const rows=[],errors=[];
-  for(const item of lines){
-   const parts=item.line.includes('\t')?item.line.split('\t'):item.line.includes(';')?item.line.split(';'):item.line.split(',');
-   const [rawUser,rawPassword,rawRole]=parts.map(x=>String(x||'').trim());
-   if(rows.length===0&&/^(identifiant|username|login)$/i.test(rawUser))continue;
-   const roleText=String(rawRole||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-   const roleMap={eleve:'eleve',student:'eleve',parent:'parent',parents:'parent',enseignant:'enseignant',enseignante:'enseignant',teacher:'enseignant',professeur:'enseignant',administration:'administration',admin:'administration',directeur:'directeur'};
-   const username=String(rawUser||'').toLowerCase();
-   if(parts.length<3||!username||!rawPassword||!roleMap[roleText]){errors.push({line:item.number,reason:'Il faut 3 colonnes : identifiant, mot de passe, rôle valide.'});continue;}
-   if(!/^[-a-z0-9._]{3,60}$/.test(username)){errors.push({line:item.number,reason:'Identifiant invalide (3 à 60 caractères : lettres, chiffres, point, tiret, souligné).'});continue;}
-   if(rawPassword.length<8||rawPassword.length>200){errors.push({line:item.number,reason:'Mot de passe : 8 à 200 caractères.'});continue;}
-   rows.push({username,password:rawPassword,role:roleMap[roleText],line:item.number});
-  }
-  return {rows,errors,total:lines.length};
- };
- const refreshBulkCount=()=>{if(!bulkInput)return;const parsed=parseBulkRows();bulkCount.textContent=parsed.rows.length+' compte(s) prêt(s) · '+parsed.errors.length+' ligne(s) à corriger';};
- bulkInput?.addEventListener('input',refreshBulkCount);
+  [...(bulkRowsHost?.querySelectorAll('tr')||[])].forEach((tr,index)=>{
+   const username=tr.querySelector('[data-bulk-username]').value.trim().toLowerCase(),password=tr.querySelector('[data-bulk-password]').value,role=tr.querySelector('[data-bulk-role]').value,email=tr.querySelector('[data-bulk-email]').value.trim().toLowerCase(),line:index+1;
+   if(!username&&!password&&!email)return;
+   if(!/^[-a-z0-9._]{3,60}$/.test(username)){errors.push({line,reason:'Identifiant invalide (3 à 60 caractères).'});return;}
+   if(password.length<8||password.length>200){errors.push({line,reason:'Mot de passe : 8 à 200 caractères.'});return;}
+   if(!['eleve','parent','enseignant','testeur','administration','directeur'].includes(role)){errors.push({line,reason:'Rôle invalide.'});return;}
+   if(!['eleve','parent'].includes(role)&&!/^\\S+@\\S+\\.\\S+$/.test(email)){errors.push({line,reason:'Une adresse e-mail valide est obligatoire pour ce rôle.'});return;}
+   if(email&&!/^\\S+@\\S+\\.\\S+$/.test(email)){errors.push({line,reason:'Adresse e-mail invalide.'});return;}
+   rows.push({username,password,role,email:email||null,line});
+  });
+  return {rows,errors,total:rows.length+errors.length};
+ }
+ function refreshBulkCount(){if(!bulkCount)return;const parsed=parseBulkRows();bulkCount.textContent=parsed.rows.length+' compte(s) prêt(s) · '+parsed.errors.length+' ligne(s) à corriger';}
+ bulkAddButton?.addEventListener('click',()=>addBulkAccountRow());
+ for(let i=0;i<5;i++)addBulkAccountRow();
  if(bulkButton&&!bulkButton.dataset.bound){
   bulkButton.dataset.bound='1';
   bulkButton.addEventListener('click',async()=>{
