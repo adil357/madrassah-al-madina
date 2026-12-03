@@ -520,7 +520,7 @@ async function wireAdminAccounts(){
  function parseBulkRows(){
   const rows=[],errors=[];
   [...(bulkRowsHost?.querySelectorAll('tr')||[])].forEach((tr,index)=>{
-   const username=tr.querySelector('[data-bulk-username]').value.trim().toLowerCase(),password=tr.querySelector('[data-bulk-password]').value,role=tr.querySelector('[data-bulk-role]').value,email=tr.querySelector('[data-bulk-email]').value.trim().toLowerCase(),line:index+1;
+   const username=tr.querySelector('[data-bulk-username]').value.trim().toLowerCase(),password=tr.querySelector('[data-bulk-password]').value,role=tr.querySelector('[data-bulk-role]').value,email=tr.querySelector('[data-bulk-email]').value.trim().toLowerCase(),line=index+1;
    if(!username&&!password&&!email)return;
    if(!/^[-a-z0-9._]{3,60}$/.test(username)){errors.push({line,reason:'Identifiant invalide (3 à 60 caractères).'});return;}
    if(password.length<8||password.length>200){errors.push({line,reason:'Mot de passe : 8 à 200 caractères.'});return;}
