@@ -497,10 +497,10 @@ async function wireAdminAccounts(){
   submitButton.textContent='Créer le compte directement';
   status.textContent=noEmail?'Tu définis directement l’identifiant et le mot de passe.':'Personnel : e-mail + identifiant + mot de passe. Le compte sera créé directement, sans invitation.';
  }
- roleField.addEventListener('change',syncAccountMode);syncAccountMode();
+ if(!roleField.dataset.syncBound){roleField.dataset.syncBound='1';roleField.addEventListener('change',syncAccountMode);}syncAccountMode();
  const modeButtons=content.querySelectorAll('[data-account-mode]'),singlePanel=content.querySelector('[data-account-panel="single"]'),bulkPanel=content.querySelector('[data-account-panel="bulk"]'),bulkRowsHost=content.querySelector('#admin-bulk-rows'),bulkCount=content.querySelector('#admin-bulk-count'),bulkStatus=content.querySelector('#admin-bulk-status'),bulkErrors=content.querySelector('#admin-bulk-errors'),bulkButton=content.querySelector('#admin-bulk-create'),bulkAddButton=content.querySelector('#admin-bulk-add-row');
  function setAccountMode(mode){singlePanel.hidden=mode!=='single';bulkPanel.hidden=mode!=='bulk';modeButtons.forEach(b=>{const active=b.dataset.accountMode===mode;b.classList.toggle('primary',active);b.classList.toggle('action',!active);b.setAttribute('aria-pressed',String(active));});}
- modeButtons.forEach(b=>b.addEventListener('click',()=>setAccountMode(b.dataset.accountMode)));
+ modeButtons.forEach(b=>{if(!b.dataset.modeBound){b.dataset.modeBound='1';b.addEventListener('click',()=>setAccountMode(b.dataset.accountMode));}});
  const bulkRoleOptions=[['eleve','Élève'],['parent','Parent'],['enseignant','Enseignant'],['testeur','Testeur'],['administration','Administration'],['directeur','Directeur']];
  function addBulkAccountRow(values={}){
   if(!bulkRowsHost||bulkRowsHost.children.length>=1500)return;
@@ -532,8 +532,8 @@ async function wireAdminAccounts(){
   return {rows,errors,total:rows.length+errors.length};
  }
  function refreshBulkCount(){if(!bulkCount)return;const parsed=parseBulkRows();bulkCount.textContent=parsed.rows.length+' compte(s) prêt(s) · '+parsed.errors.length+' ligne(s) à corriger';}
- bulkAddButton?.addEventListener('click',()=>addBulkAccountRow());
- for(let i=0;i<5;i++)addBulkAccountRow();
+ if(bulkAddButton&&!bulkAddButton.dataset.bound){bulkAddButton.dataset.bound='1';bulkAddButton.addEventListener('click',()=>addBulkAccountRow());}
+ if(bulkRowsHost&&!bulkRowsHost.children.length){for(let i=0;i<5;i++)addBulkAccountRow();}
  if(bulkButton&&!bulkButton.dataset.bound){
   bulkButton.dataset.bound='1';
   bulkButton.addEventListener('click',async()=>{
