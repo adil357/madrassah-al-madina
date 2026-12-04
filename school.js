@@ -845,15 +845,15 @@ async function teacherPage(tab='grades'){
  page('teacher','Espace enseignant','<div class="teacher-heading"><div><span class="admin-eyebrow">OUTILS PÉDAGOGIQUES</span><h2 class="section-title">Espace enseignant</h2><p class="section-sub">Saisie des notes, publication des leçons et suivi des élèves.</p></div><span class="pill">'+escapeTeacher(className)+'</span></div><div class="teacher-toolbar"><label>Classe<select id="teacher-class-select" class="field">'+teacherClassOptions.map(c=>'<option value="'+escapeTeacher(c.id)+'" '+(c.id===teacherCurrentClass?'selected':'')+'>'+escapeTeacher(c.name)+'</option>').join('')+'</select></label><div class="teacher-tabs">'+tabButtons+'</div></div><div class="teacher-main">'+body+'</div><div class="teacher-records" id="teacher-records"><p class="muted">Chargement des enregistrements…</p></div>');
  if(window.madinaAdminPreviewActive)addAdminPreviewBar('Enseignant');
  document.getElementById('teacher-class-select')?.addEventListener('change',e=>{teacherCurrentClass=e.target.value;teacherPage(teacherCurrentTab);});
- if(!content.dataset.teacherTabsBound){
-  content.addEventListener('click',event=>{
-   const button=event.target.closest('[data-teacher-tab]');
-   if(!button||!content.contains(button))return;
+ if(!document.documentElement.dataset.teacherTabsBound){
+  document.addEventListener('click',event=>{
+   const button=event.target.closest?.('[data-teacher-tab]');
+   if(!button)return;
    event.preventDefault();
    const nextTab=button.dataset.teacherTab;
    if(nextTab)teacherPage(nextTab);
-  });
-  content.dataset.teacherTabsBound='true';
+  },true);
+  document.documentElement.dataset.teacherTabsBound='true';
  }
  if(tab==='assistant'){
   const aiForm=document.getElementById('teacher-ai-form'),aiStatus=document.getElementById('teacher-ai-status'),aiOutput=document.getElementById('teacher-ai-output'),useButton=document.getElementById('teacher-ai-use');
