@@ -114,6 +114,30 @@ const server = http.createServer((req, res) => {
     await page.locator('.app-shell').waitFor({ state: 'visible', timeout: 10000 });
     if (await page.locator('html').getAttribute('data-auth') !== 'app') throw new Error('Authentication mock did not open the app shell; auth=' + await page.locator('html').getAttribute('data-auth') + '; errors=' + errors.join(' | '));
     await page.getByText('Bienvenue à la Madrassah').waitFor();
+    await page.evaluate(() => {
+      const input=document.createElement('input');input.type='text';input.id='direction-auto-test';document.body.appendChild(input);
+      const area=document.createElement('textarea');area.id='direction-auto-textarea-test';document.body.appendChild(area);
+    });
+    await page.waitForFunction(() => document.getElementById('direction-auto-test')?.getAttribute('dir')==='auto' && document.getElementById('direction-auto-textarea-test')?.getAttribute('dir')==='auto');
+    const directionCheck=await page.evaluate(() => {
+      const input=document.getElementById('direction-auto-test'),area=document.getElementById('direction-auto-textarea-test');
+      input.value='مرحبا';area.value='Bonjour';
+      return {arabic:getComputedStyle(input).direction,french:getComputedStyle(area).direction};
+    });
+    if(directionCheck.arabic!=='rtl'||directionCheck.french!=='ltr')throw new Error('Automatic RTL/LTR direction failed: '+JSON.stringify(directionCheck));
+    await page.locator('#direction-auto-test,#direction-auto-textarea-test').evaluateAll(nodes=>nodes.forEach(node=>node.remove()));
+    await page.locator('button[data-page="class1"]').click();
+    await page.locator('#class1-lesson').waitFor();
+    const classPages=page.locator('#class1-page-tabs button');
+    if(await classPages.count()!==8)throw new Error('Class 1 should contain eight learning pages');
+    for(let pageIndex=0;pageIndex<8;pageIndex++){
+      await classPages.nth(pageIndex).click();
+      const pronunciation=page.locator('#class1-lesson .class1-french-pronunciation');
+      await pronunciation.first().waitFor();
+      const phonetics=await pronunciation.allTextContents();
+      if(!phonetics.length||phonetics.some(value=>value.replace(/Prononciation en français/i,'').trim().length===0))throw new Error('Missing French pronunciation on Class 1 page '+(pageIndex+1));
+    }
+    console.log('PASS: Arabic/French fields automatically switch RTL/LTR and all eight Class 1 pages show French pronunciation.');
     const expected = {
       dashboard:'Tableau de bord', class1:'Classe 1 · Apprendre l’arabe', quran:'Coran virtuel', duas:'Douas & Kalimas', islamicAssistant:'Assistant islamique IA',
       courses:'Cours & devoirs', timetable:'Emploi du temps', attendance:'Présences & retards',
