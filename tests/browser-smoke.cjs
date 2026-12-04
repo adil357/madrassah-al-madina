@@ -136,8 +136,16 @@ const server = http.createServer((req, res) => {
     await page.locator('#madina-global-arabic [data-key="ض"]').click();
     if (await arabicSubject.inputValue() !== 'ض') throw new Error('Global Arabic keyboard did not insert Arabic text in the teacher form');
     console.log('PASS: Global Arabic keyboard is available and inserts text in teacher forms.');
-    await page.locator('[data-teacher-tab="lessons"]').click();
-    await page.locator('#teacher-lesson-form').waitFor();
+    // Close the floating keyboard before navigating: its panel can cover the
+    // teacher tabs, so the next click must target the actual navigation button.
+    await page.keyboard.press('Escape');
+    await page.locator('#madina-global-arabic .madina-arabic-panel').waitFor({ state: 'hidden' });
+    const lessonsTab = page.locator('[data-teacher-tab="lessons"]');
+    await lessonsTab.scrollIntoViewIfNeeded();
+    await lessonsTab.click();
+    await page.locator('[data-teacher-tab="lessons"].selected').waitFor();
+    await page.locator('#teacher-lesson-form').waitFor({ state: 'visible', timeout: 10000 });
+    if (!(await page.locator('#teacher-lesson-form input[name="subject"]').isVisible())) throw new Error('Lesson subject field is not visible');
     await page.locator('[data-teacher-tab="grades"]').click();
     await page.locator('.teacher-grade-entry-table').waitFor();
     if (!(await page.locator('.teacher-grade-entry-table thead').textContent()).includes('Moyenne générale')) throw new Error('Whole-class grade table header is missing');
