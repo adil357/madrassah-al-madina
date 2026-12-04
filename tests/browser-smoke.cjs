@@ -337,14 +337,16 @@ const server = http.createServer((req, res) => {
     await page.locator('#quran-page-open').click();
     if (!(await page.locator('#quran-reader-status').textContent()).includes('1 et 604')) throw new Error('Quran page bounds validation did not show an error');
     await page.locator('#quran-page-number').fill('1');
+    const pageOneResponse = page.waitForResponse(response => response.url().includes('/v1/page/1/quran-uthmani') && response.ok());
     await page.locator('#quran-page-open').click();
-    await page.locator('.quran-mushaf-page').waitFor();
+    await pageOneResponse;
+    await page.waitForFunction(() => !!document.querySelector('.quran-mushaf-arabic')?.textContent.includes('بِسْمِ اللَّهِ'));
 
     if (!(await page.locator('.quran-mushaf-arabic').textContent()).includes('بِسْمِ اللَّهِ')) {
       throw new Error('Quran page did not render the Arabic verse');
     }
     const sizeSlider = page.locator('#quran-font-size');
-    await sizeSlider.fill('48');
+    await sizeSlider.evaluate(el => { el.value='48'; el.dispatchEvent(new Event('input',{bubbles:true})); });
     let mushafSize = await page.locator('.quran-mushaf-arabic').evaluate(el => getComputedStyle(el).fontSize);
     if (mushafSize !== '48px') throw new Error('Arabic font size slider did not resize the full Mushaf text: ' + mushafSize);
     await page.locator('[data-quran-mode="surah"]').click();
