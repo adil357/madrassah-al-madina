@@ -361,7 +361,7 @@ const server = http.createServer((req, res) => {
     if (await page.locator('#quran-next').isEnabled()) throw new Error('Surah 114 should disable next-surah navigation');
     if (!(await page.locator('#quran-prev').isEnabled())) throw new Error('Surah 114 should allow previous-surah navigation');
     await page.locator('#quran-show-translation').uncheck();
-    if (!(await page.locator('#quran-verses').evaluate(el => el.classList.contains('translation-hidden')))) throw new Error('Quran translation toggle did not hide the French translation');
+    if (!(await page.locator('.quran-reader-page').evaluate(el => el.classList.contains('translation-hidden')))) throw new Error('Quran translation toggle did not hide the French translation');
     await page.locator('#quran-show-translation').check();
     if (await page.locator('#quran-verses').evaluate(el => el.classList.contains('translation-hidden'))) throw new Error('Quran translation toggle did not restore the French translation');
     const downloadPromise = page.waitForEvent('download');
@@ -377,7 +377,7 @@ const server = http.createServer((req, res) => {
     });
     const audioRequestStart = requestedAudioAyahs.length;
     await page.locator('#quran-play-audio').click();
-    await page.waitForFunction(() => document.getElementById('quran-play-audio')?.disabled === false, {timeout:5000});
+    await page.waitForFunction(() => document.getElementById('quran-play-audio')?.disabled === false, null, {timeout:5000});
     if (requestedAudioAyahs.length-audioRequestStart !== 2) throw new Error('Quran repeat count did not replay the ayah twice');
     if (await page.evaluate(() => window.__quranAudioSpeeds.length!==2 || window.__quranAudioSpeeds.some(x=>x!==0.5))) throw new Error('Quran playback speed 0.5x was not applied to each replay');
     await page.locator('#quran-loop-audio').check();
@@ -385,7 +385,7 @@ const server = http.createServer((req, res) => {
     await page.locator('#quran-play-audio').click();
     await page.waitForTimeout(50);
     await page.locator('#quran-stop-audio').click();
-    await page.waitForFunction(() => document.getElementById('quran-play-audio')?.disabled === false, {timeout:3000});
+    await page.waitForFunction(() => document.getElementById('quran-play-audio')?.disabled === false, null, {timeout:3000});
     await page.locator('#quran-loop-audio').uncheck();
     console.log('PASS: Quran 604-page navigation, surah 114 boundary, French translation toggle, text download, audio repeat, 0.5x speed and stop/loop controls.');
 
