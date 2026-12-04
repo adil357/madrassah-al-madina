@@ -891,14 +891,16 @@ function wireQuran(){
       if(audioStopRequested)return;
       if(!item.number)continue;
       const data=await api('ayah/'+item.number+'/ar.alafasy');
+      if(audioStopRequested)return;
       if(!data.audio)throw new Error('Audio indisponible');
-      audio.src=data.audio;audio.playbackRate=speed;await audio.play();
-      await new Promise((resolve,reject)=>{activeAudioResolve=()=>{activeAudioResolve=null;resolve();};audio.onended=()=>activeAudioResolve?.();audio.onerror=()=>{activeAudioResolve=null;reject(new Error('Lecture audio impossible'));};});
+      audio.src=data.audio;audio.playbackRate=speed;
+      const ended=new Promise((resolve,reject)=>{activeAudioResolve=()=>{activeAudioResolve=null;resolve();};audio.onended=()=>activeAudioResolve?.();audio.onerror=()=>{activeAudioResolve=null;reject(new Error('Lecture audio impossible'));};});
+      await audio.play();await ended;
      }
     }
    }while(loopAudio.checked&&!audioStopRequested);
   }catch(e){console.error('[Madrassah] Quran audio',e);loading('La récitation audio est momentanément indisponible.');}
-  finally{playAudio.disabled=false;playSelection.disabled=false;playAudio.textContent='▶ Écouter tout';playSelection.textContent='▶ Lire la sélection';}
+  finally{activeAudioResolve=null;playAudio.disabled=false;playSelection.disabled=false;playAudio.textContent='▶ Écouter tout';playSelection.textContent='▶ Lire la sélection';}
  }
  playAudio.addEventListener('click',()=>playPassage(currentItems,playAudio));
  playSelection.addEventListener('click',()=>{const items=selectedAyahs();if(items.length)playPassage(items,playSelection);else loading('Surligne un ou plusieurs versets en arabe avec ta souris, puis clique sur « Lire la sélection ».');});
