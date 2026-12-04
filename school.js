@@ -666,7 +666,7 @@ async function wireMessaging(){
   const studentRoles=['eleve','élève','student'];
   const parentRoles=['parent','parents','tuteur'];
   const staffRoles=['enseignant','teacher','professeur','administration','directeur','super_admin'];
-  const allowedRoles=studentRoles.includes(role)?staffRoles:parentRoles.includes(role)?[...parentRoles,...staffRoles]:null;
+  const allowedRoles=studentRoles.includes(role)||parentRoles.includes(role)?staffRoles:null;
   const allowed=(data||[]).filter(p=>!allowedRoles||allowedRoles.includes(String(p.role||'').toLowerCase()));
   contacts.innerHTML='<option value="">Choisir un destinataire…</option>'+allowed.map(p=>'<option value="'+clean(p.id)+'">'+clean(p.full_name||p.username||'Compte')+' · '+clean(p.role)+'</option>').join('');
   if(!allowed.length)status.textContent='Aucun contact autorisé disponible pour le moment. Demande à l’administration de vérifier les comptes des professeurs.';
