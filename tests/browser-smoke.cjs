@@ -91,9 +91,9 @@ const server = http.createServer((req, res) => {
     } else {
       const edition = parts[4] || parts[3];
       data = [{
-        edition:{identifier:'quran-uthmani'},ayahs:[{numberInSurah:1,text:'بِسْمِ اللَّهِ',surah:{number:1}}]
+        edition:{identifier:'quran-uthmani'},ayahs:[{number:1,numberInSurah:1,text:'بِسْمِ اللَّهِ',surah:{number:1}}]
       },{
-        edition:{identifier:'fr.hamidullah'},ayahs:[{numberInSurah:1,text:'Au nom d’Allah',surah:{number:1}}]
+        edition:{identifier:'fr.hamidullah'},ayahs:[{number:1,numberInSurah:1,text:'Au nom d’Allah',surah:{number:1}}]
       }];
     }
     return route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({code:200,data})});
