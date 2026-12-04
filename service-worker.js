@@ -1,4 +1,4 @@
-const CACHE_NAME = 'madina-shell-v45-auto-direction';
+const CACHE_NAME = 'madina-shell-v46-quran-render-preferences';
 const APP_SHELL = [
   './', './index.html', './style.css', './app.js', './stories-content.js',
   './features.js', './school.js', './auth.js', './manifest.webmanifest',
