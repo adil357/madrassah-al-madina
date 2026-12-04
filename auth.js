@@ -8,13 +8,41 @@
   document.body.classList.remove('authenticated');
   shell.hidden = true;
 
+  const REMEMBER_DURATION_MS = 60 * 24 * 60 * 60 * 1000;
+  const REMEMBER_UNTIL_KEY = 'madinaRememberUntil';
+  const AUTH_STORAGE_KEY = 'sb-iyrofoduznxebjvweebr-auth-token';
   let rememberDevice = localStorage.getItem('madinaRememberDevice') !== 'false';
+
+  // Les anciennes sessions mémorisées (avant la limite de 2 mois) reçoivent
+  // une première échéance de 60 jours au lieu d'être supprimées au déploiement.
+  if (rememberDevice && localStorage.getItem(AUTH_STORAGE_KEY)) {
+    let rememberUntil = Number(localStorage.getItem(REMEMBER_UNTIL_KEY) || 0);
+    if (!rememberUntil) {
+      rememberUntil = Date.now() + REMEMBER_DURATION_MS;
+      localStorage.setItem(REMEMBER_UNTIL_KEY, String(rememberUntil));
+    }
+    if (Date.now() >= rememberUntil) {
+      localStorage.removeItem(AUTH_STORAGE_KEY);
+      localStorage.removeItem(REMEMBER_UNTIL_KEY);
+    }
+  }
+
   const storage = {
-    getItem: key => (rememberDevice ? localStorage : sessionStorage).getItem(key),
+    getItem: key => {
+      if (!rememberDevice) return sessionStorage.getItem(key);
+      const rememberUntil = Number(localStorage.getItem(REMEMBER_UNTIL_KEY) || 0);
+      if (rememberUntil && Date.now() >= rememberUntil) {
+        localStorage.removeItem(key);
+        localStorage.removeItem(REMEMBER_UNTIL_KEY);
+        return null;
+      }
+      return localStorage.getItem(key);
+    },
     setItem: (key, value) => (rememberDevice ? localStorage : sessionStorage).setItem(key, value),
     removeItem: key => {
       localStorage.removeItem(key);
       sessionStorage.removeItem(key);
+      if (key === AUTH_STORAGE_KEY) localStorage.removeItem(REMEMBER_UNTIL_KEY);
     }
   };
 
@@ -55,7 +83,7 @@
         <input id="madina-identifier" type="text" autocomplete="username" required placeholder="Ex. : Adil.rojoa" value="">
         <label for="madina-password">Mot de passe</label>
         <input id="madina-password" type="password" autocomplete="current-password" required>
-        <label class="auth-remember"><input id="madina-remember" type="checkbox"> Se souvenir de moi sur cet appareil</label>
+        <label class="auth-remember"><input id="madina-remember" type="checkbox"> Se souvenir de moi pendant 2 mois sur cet appareil</label>
         <button class="auth-submit" id="madina-submit" type="submit">Se connecter</button>
       </form>
       <div class="auth-actions"><button class="auth-link" id="madina-forgot" type="button">Mot de passe oublié ?</button></div>
@@ -270,6 +298,15 @@
     event.preventDefault();
     rememberDevice = remember.checked;
     localStorage.setItem('madinaRememberDevice', String(rememberDevice));
+    if (rememberDevice) {
+      // Durée fixe de 60 jours à partir de cette connexion.
+      localStorage.setItem(REMEMBER_UNTIL_KEY, String(Date.now() + REMEMBER_DURATION_MS));
+      sessionStorage.removeItem(AUTH_STORAGE_KEY);
+    } else {
+      localStorage.removeItem(AUTH_STORAGE_KEY);
+      localStorage.removeItem(REMEMBER_UNTIL_KEY);
+      sessionStorage.removeItem(AUTH_STORAGE_KEY);
+    }
     showError('');
     submit.disabled = true;
     submit.textContent = 'Connexion…';
