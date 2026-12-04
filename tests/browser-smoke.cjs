@@ -438,6 +438,7 @@ const server = http.createServer((req, res) => {
     if (!(await singleRole.locator('option[value="testeur"]').count())) throw new Error('Tester role is missing from single account creation');
     await page.locator('[data-account-mode="bulk"]').click();
     await page.locator('#admin-bulk-rows').waitFor();
+    await page.waitForFunction(() => document.querySelectorAll('#admin-bulk-rows tr').length === 5, { timeout: 5000 });
     if (await page.locator('#admin-bulk-rows tr').count() !== 5) throw new Error('Bulk account table should start with five editable rows');
     const bulkRole = page.locator('#admin-bulk-rows tr').first().locator('[data-bulk-role]');
     if (!(await bulkRole.locator('option[value="testeur"]').count())) throw new Error('Tester role is missing from bulk account table');
