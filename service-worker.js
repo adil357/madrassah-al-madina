@@ -1,4 +1,4 @@
-const CACHE_NAME = 'madina-shell-v40';
+const CACHE_NAME = 'madina-shell-v41';
 const APP_SHELL = [
   './', './index.html', './style.css', './app.js', './stories-content.js',
   './features.js', './school.js', './auth.js', './manifest.webmanifest',
@@ -41,8 +41,14 @@ self.addEventListener('notificationclick', event => {
   }));
 });
 
+const SUPABASE_SCRIPT = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()));
+  event.waitUntil(caches.open(CACHE_NAME).then(async cache => {
+    await cache.addAll(APP_SHELL);
+    try { await cache.add(SUPABASE_SCRIPT); } catch (error) {
+      console.warn('[Madrassah] Bibliothèque Supabase non mise en cache :', error);
+    }
+  }).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', event => {
   event.waitUntil(caches.keys()
@@ -52,7 +58,15 @@ self.addEventListener('activate', event => {
 self.addEventListener('fetch', event => {
   const request = event.request;
   const url = new URL(request.url);
-  if (request.method !== 'GET' || url.origin !== self.location.origin) return;
+  if (request.method !== 'GET') return;
+  if (url.hostname === 'cdn.jsdelivr.net' && url.pathname.includes('/npm/@supabase/supabase-js/')) {
+    event.respondWith(caches.match(request).then(cached => cached || fetch(request).then(response => {
+      if (response && response.ok) caches.open(CACHE_NAME).then(cache => cache.put(request, response.clone())).catch(() => {});
+      return response;
+    })));
+    return;
+  }
+  if (url.origin !== self.location.origin) return;
   if (url.pathname.includes('/rest/') || url.pathname.includes('/auth/') || url.pathname.includes('/functions/')) return;
   // Toujours demander les fichiers de l'application au serveur en premier :
   // cela évite de servir une ancienne version après une longue absence.
