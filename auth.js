@@ -232,7 +232,7 @@
   async function showAuthenticated(user) {
     if (recoveryMode) return;
     const profileTimeout = new Promise((_, reject) =>
-      setTimeout(() => reject(new Error('profile_timeout')), 7000)
+      setTimeout(() => reject(new Error('profile_timeout')), 20000)
     );
     try {
       const profileRequest = client.from('profiles')
@@ -423,7 +423,7 @@
       console.warn('[Madrassah] Supabase session check timed out.');
       showLogin("La vérification de la session prend trop de temps. Tu peux réessayer de te connecter.");
     }
-  }, 6000);
+  }, 20000);
 
   client.auth.getSession().then(({ data, error }) => {
     sessionCheckFinished = true;
