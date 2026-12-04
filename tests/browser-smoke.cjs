@@ -306,12 +306,13 @@ const server = http.createServer((req, res) => {
     await page.waitForFunction(() => window.lastClass1Utterance === 'bine');
     if (await page.locator('#class1-speed').inputValue() !== '0.5' || await page.locator('#class1-repeat').inputValue() !== '3') throw new Error('Class 1 audio speed/repeat controls failed');
     await page.locator('#class1-stop').click();
-    await page.evaluate(() => { window.class1SpeechLog = []; });
+    await page.evaluate(() => { window.class1SpeechLog = []; window.class1ActiveSpeech = 0; window.class1MaxConcurrentSpeech = 0; });
     await page.locator('#class1-test-three').click();
     await page.waitForFunction(() => window.class1SpeechLog.length >= 3, { timeout: 12000 });
     const pronunciation = await page.evaluate(() => window.class1SpeechLog.slice(-3));
     if (pronunciation.join('|') !== 'bine|mine|tine') throw new Error('Bin/Min/Tin audio sequence is mixed or incorrect: ' + pronunciation.join('|'));
-    if (await page.evaluate(() => window.class1MaxConcurrentSpeech) > 1) throw new Error('Class 1 audio overlapped multiple syllables instead of playing sequentially');
+    const maxConcurrentSpeech = await page.evaluate(() => window.class1MaxConcurrentSpeech);
+    if (maxConcurrentSpeech > 1) throw new Error('Class 1 audio overlapped multiple syllables instead of playing sequentially (max concurrent: ' + maxConcurrentSpeech + '; sequence: ' + pronunciation.join('|') + ')');
     await page.locator('#class1-stop').click();
     await page.locator('button[data-page="islamicAssistant"]').click();
     await page.locator('#islamic-chat-form').waitFor();
