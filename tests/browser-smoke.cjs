@@ -151,6 +151,7 @@ const server = http.createServer((req, res) => {
       const debug = await page.evaluate(() => ({
         tab: document.querySelector('[data-teacher-tab="lessons"]')?.outerHTML,
         navigator: typeof window.madinaTeacherTab,
+        tabDebug: window.__teacherTabDebug,
         content: document.getElementById('page-content')?.innerText?.slice(0, 1200)
       }));
       throw new Error('Lesson tab click did not open its form: ' + JSON.stringify(debug));
