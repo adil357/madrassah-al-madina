@@ -145,7 +145,16 @@ const server = http.createServer((req, res) => {
     // Trigger the real button click handler without pointer-coordinate ambiguity
     // from the fixed keyboard toggle at the edge of the viewport.
     await lessonsTab.evaluate(button => button.click());
-    await page.locator('#teacher-lesson-form').waitFor({ state: 'attached', timeout: 10000 });
+    try {
+      await page.locator('#teacher-lesson-form').waitFor({ state: 'attached', timeout: 3000 });
+    } catch {
+      const debug = await page.evaluate(() => ({
+        tab: document.querySelector('[data-teacher-tab="lessons"]')?.outerHTML,
+        navigator: typeof window.madinaTeacherTab,
+        content: document.getElementById('page-content')?.innerText?.slice(0, 1200)
+      }));
+      throw new Error('Lesson tab click did not open its form: ' + JSON.stringify(debug));
+    }
     await page.locator('#teacher-lesson-form input[name="subject"]').waitFor({ state: 'visible', timeout: 10000 });
     await page.locator('[data-teacher-tab="grades"]').click();
     await page.locator('.teacher-grade-entry-table').waitFor();
