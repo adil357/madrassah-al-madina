@@ -13,6 +13,36 @@ Deno.serve(async(req:Request)=>{
  if(callerError||caller?.role!=="super_admin")return json({error:"Action réservée au Super administrateur."},403);
  let body:Record<string,unknown>;try{body=await req.json();}catch{return json({error:"Données invalides."},400);}
  const allowed=["eleve","parent","enseignant","administration","directeur"];
+ if(body.action==="set_contact_email"){
+  const userId=String(body.user_id||"");
+  const email=String(body.email||"").trim().toLowerCase();
+  if(!userId||userId===authData.user.id)return json({error:"Compte invalide. Ton propre compte Super administrateur ne peut pas être modifié ici."},400);
+  if(!/^\S+@\S+\.\S+$/.test(email)||email.length>254)return json({error:"Adresse e-mail invalide."},400);
+  const {data:target,error:targetError}=await admin.from("profiles").select("id").eq("id",userId).maybeSingle();
+  if(targetError||!target)return json({error:"Compte introuvable."},404);
+  const {error}=await admin.from("profiles").update({contact_email:email,updated_at:new Date().toISOString()}).eq("id",userId);
+  if(error)return json({error:"Impossible d'enregistrer l'adresse : "+error.message},400);
+  return json({ok:true,message:"Adresse enregistrée. Le membre devra se connecter puis demander sa vérification par e-mail avant de pouvoir l'utiliser pour récupérer son mot de passe."});
+ }
+ if(body.action==="set_tester"){
+  const userId=String(body.user_id||""),isTester=body.is_tester===true;
+  if(!userId||userId===authData.user.id)return json({error:"Compte invalide."},400);
+  const {data:target,error:targetError}=await admin.from("profiles").select("id,role").eq("id",userId).maybeSingle();
+  if(targetError||!target)return json({error:"Compte introuvable."},404);
+  if(target.role!=="enseignant")return json({error:"Le statut testeur est réservé aux comptes enseignants."},400);
+  const {error}=await admin.from("profiles").update({is_tester:isTester,updated_at:new Date().toISOString()}).eq("id",userId);
+  if(error)return json({error:"Impossible de modifier le statut testeur : "+error.message},400);
+  if(isTester){
+   const {data:classes,classError}=await admin.from("classes").select("id");
+   if(classError)return json({error:"Statut testeur enregistré, mais lecture des classes impossible : "+classError.message},500);
+   const memberships=(classes||[]).map((item:{id:string})=>({class_id:item.id,profile_id:userId,membership_role:"teacher"}));
+   if(memberships.length){
+    const {error:membershipError}=await admin.from("class_memberships").upsert(memberships,{onConflict:"class_id,profile_id,membership_role",ignoreDuplicates:true});
+    if(membershipError)return json({error:"Statut testeur enregistré, mais attribution des classes impossible : "+membershipError.message},500);
+   }
+  }
+  return json({ok:true,message:isTester?"Rôle Testeur attribué avec accès enseignant à toutes les classes.":"Statut testeur retiré."});
+ }
  if(body.action==="set_role"){
   const userId=String(body.user_id||""),role=String(body.role||"");
   if(!userId||!allowed.includes(role))return json({error:"Compte ou rôle invalide."},400);
@@ -20,6 +50,27 @@ Deno.serve(async(req:Request)=>{
   const {error}=await admin.from("profiles").update({role,updated_at:new Date().toISOString()}).eq("id",userId);
   if(error)return json({error:"Impossible de modifier ce rôle : "+error.message},400);
   return json({ok:true,message:"Rôle mis à jour."});
+ }
+ if(body.action==="bulk_create"){
+  const rows=Array.isArray(body.rows)?body.rows:[];
+  if(!rows.length||rows.length>50)return json({error:"Chaque envoi doit contenir entre 1 et 50 comptes."},400);
+  const results=[];let createdCount=0;
+  for(let index=0;index<rows.length;index++){
+   const row=rows[index]||{},username=String(row.username||"").trim().toLowerCase(),password=String(row.password||""),role=String(row.role||"");
+   if(!/^[-a-z0-9._]{3,60}$/.test(username)||!allowed.includes(role)||password.length<8||password.length>200){
+    results.push({line:Number(row.line)||index+1,username,error:"Identifiant, rôle ou mot de passe invalide."});continue;
+   }
+   const {data:existing,error:lookupError}=await admin.from("profiles").select("id").ilike("username",username).maybeSingle();
+   if(lookupError){results.push({line:Number(row.line)||index+1,username,error:"Vérification impossible."});continue;}
+   if(existing){results.push({line:Number(row.line)||index+1,username,error:"Identifiant déjà utilisé."});continue;}
+   const email=username+"@accounts.madrassah-almadina.invalid";
+   const {data:created,error:createError}=await admin.auth.admin.createUser({email,password,email_confirm:true,user_metadata:{full_name:username,username}});
+   if(createError||!created.user){results.push({line:Number(row.line)||index+1,username,error:createError?.message||"Création impossible."});continue;}
+   const {error:profileError}=await admin.from("profiles").update({full_name:username,username,contact_email:null,role,updated_at:new Date().toISOString()}).eq("id",created.user.id);
+   if(profileError){await admin.auth.admin.deleteUser(created.user.id);results.push({line:Number(row.line)||index+1,username,error:"Profil non configuré : "+profileError.message});continue;}
+   createdCount++;results.push({line:Number(row.line)||index+1,username,role,ok:true});
+  }
+  return json({ok:true,created:createdCount,failed:results.length-createdCount,results,message:createdCount+" compte(s) créé(s) sur "+rows.length+"."});
  }
  const fullName=String(body.full_name||"").trim(),username=String(body.username||"").trim().toLowerCase(),role=String(body.role||"");
  if(!fullName||fullName.length>120||!/^[-a-z0-9._]{3,60}$/.test(username)||!allowed.includes(role))return json({error:"Renseigne un nom, un identifiant valide (3 à 60 caractères) et un rôle autorisé."},400);
