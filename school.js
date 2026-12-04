@@ -823,7 +823,7 @@ async function teacherPage(tab='grades'){
  if(tab==='grades'&&students.length){const avgResult=await db.from('student_grades').select('student_id,grade,max_grade,coefficient').eq('class_id',teacherCurrentClass).limit(2000);if(!avgResult.error){const totals=new Map();(avgResult.data||[]).forEach(g=>{const weight=Number(g.coefficient||1),value=Number(g.grade||0)/Number(g.max_grade||20)*20,old=totals.get(g.student_id)||{sum:0,weight:0};old.sum+=value*weight;old.weight+=weight;totals.set(g.student_id,old);});gradeAverages=new Map([...totals].map(([id,v])=>[id,v.weight?(v.sum/v.weight).toFixed(1):'—']));}}
  const tabs=[['grades','Notes'],['lessons','Leçons'],['sanctions','Sanctions'],['attendance','Présences & retards'],['calls','Appeler un parent'],['assistant','Assistant IA']];
  window.madinaTeacherTab=nextTab=>{if(tabs.some(item=>item[0]===nextTab))teacherPage(nextTab);};
- const tabButtons=tabs.map(t=>'<button type="button" class="action '+(tab===t[0]?'selected':'')+'" data-teacher-tab="'+t[0]+'" onclick="window.madinaTeacherTab(\''+t[0]+'\')">'+t[1]+'</button>').join('');
+ const tabButtons=tabs.map(t=>'<button type="button" class="action '+(tab===t[0]?'selected':'')+'" data-teacher-tab="'+t[0]+'" onclick="window.madinaTeacherTab(this.dataset.teacherTab)"'+t[1]+'</button>').join('');
  let body='';
  if(tab==='calls'){
   const linksResult=students.length?await db.from('parent_children').select('parent_id,child_id,profiles!parent_children_parent_id_fkey(full_name,username)').in('child_id',students.map(s=>s.id)): {data:[],error:null};
