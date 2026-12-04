@@ -416,7 +416,7 @@ h1,h2,h3,.section-title,.card h3{font-family:'DM Sans',Arial,sans-serif!importan
 .class1-letter-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:12px;margin:18px 0}
 .class1-letter-card{background:white;border:1px solid var(--line);border-radius:14px;padding:13px;display:grid;justify-items:center;gap:8px;text-align:center}
 .class1-arabic{font-family:'Noto Naskh Arabic','Amiri',serif;font-size:42px;line-height:1.5;color:var(--green);min-height:62px}
-.class1-letter-card .action{font-size:12px;padding:8px 11px}
+.class1-letter-card .action{font-size:12px;padding:8px 11px}.class1-french-pronunciation{display:grid;gap:3px;direction:ltr;color:var(--text);font-size:13px;font-weight:650;line-height:1.35}.class1-french-pronunciation span{font-size:10px;font-weight:500;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
 .class1-navigation{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media(max-width:600px){.class1-lesson{padding:14px}.class1-letter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
