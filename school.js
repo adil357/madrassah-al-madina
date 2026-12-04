@@ -785,7 +785,7 @@ async function loadAdminClassAssignments(type){
  }));
 }
 function escapeTeacher(value){return String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
-let teacherCurrentClass='',teacherCurrentTab='grades',teacherClassOptions=[],teacherDataCache={profileId:'',classes:null,students:new Map()};
+let teacherCurrentClass='',teacherCurrentTab='grades',teacherClassOptions=[],teacherClassOptionsProfileId='',teacherDataCache={profileId:'',classes:null,students:new Map()};
 async function teacherPage(tab='grades'){
  const profile=window.madinaProfile,db=window.madinaSupabase;
  const allowed=['enseignant','teacher','professeur','administration','directeur','super_admin'];
@@ -807,6 +807,7 @@ async function teacherPage(tab='grades'){
   teacherDataCache.classes=classesResult.data||[];
  }
  teacherClassOptions=teacherDataCache.classes||[];
+ teacherClassOptionsProfileId=profile.id;
  if(!teacherCurrentClass||!teacherClassOptions.some(c=>c.id===teacherCurrentClass))teacherCurrentClass=teacherClassOptions[0]?.id||'';
  if(!teacherCurrentClass){page('teacher','Espace enseignant','<div class="card"><h3>Aucune classe affectée</h3><p>Ton compte enseignant doit être associé à une classe dans la gestion des affectations avant de pouvoir saisir des notes ou publier des leçons.</p></div>');return;}
  const className=teacherClassOptions.find(c=>c.id===teacherCurrentClass)?.name||'Classe';
@@ -822,7 +823,7 @@ async function teacherPage(tab='grades'){
  let gradeAverages=new Map();
  if(tab==='grades'&&students.length){const avgResult=await db.from('student_grades').select('student_id,grade,max_grade,coefficient').eq('class_id',teacherCurrentClass).limit(2000);if(!avgResult.error){const totals=new Map();(avgResult.data||[]).forEach(g=>{const weight=Number(g.coefficient||1),value=Number(g.grade||0)/Number(g.max_grade||20)*20,old=totals.get(g.student_id)||{sum:0,weight:0};old.sum+=value*weight;old.weight+=weight;totals.set(g.student_id,old);});gradeAverages=new Map([...totals].map(([id,v])=>[id,v.weight?(v.sum/v.weight).toFixed(1):'—']));}}
  const tabs=[['grades','Notes'],['lessons','Leçons'],['sanctions','Sanctions'],['attendance','Présences & retards'],['calls','Appeler un parent'],['assistant','Assistant IA']];
- window.madinaTeacherTab=nextTab=>{if(tabs.some(item=>item[0]===nextTab))teacherPage(nextTab);};
+ window.madinaTeacherTab=nextTab=>{if(!tabs.some(item=>item[0]===nextTab))return;const currentProfile=window.madinaProfile;if(currentProfile&&teacherClassOptionsProfileId===currentProfile.id&&teacherClassOptions.length){teacherDataCache.profileId=currentProfile.id;teacherDataCache.classes=teacherClassOptions;}teacherPage(nextTab);};
  const tabButtons=tabs.map(t=>'<button type="button" class="action '+(tab===t[0]?'selected':'')+'" data-teacher-tab="'+t[0]+'" onclick="window.madinaTeacherTab(this.dataset.teacherTab)">'+t[1]+'</button>').join('');
  let body='';
  if(tab==='calls'){
