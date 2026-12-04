@@ -25,6 +25,7 @@ class1:{title:"Classe 1 · Apprendre l’arabe",html:`<h2 class="section-title">
  <button id="quran-play-audio" class="primary" type="button">▶ Écouter tout</button>
  <button id="quran-play-selection" class="action" type="button">▶ Lire la sélection</button>
  <button id="quran-stop-audio" class="action" type="button">■ Arrêter</button>
+ <button id="quran-download-text" class="action" type="button">⬇ Télécharger ce passage</button>
  <label>Répéter <select id="quran-repeat-count" class="field"><option value="1">1 fois</option><option value="2">2 fois</option><option value="3">3 fois</option><option value="4">4 fois</option><option value="5">5 fois</option></select></label>
  <label>Vitesse <select id="quran-audio-speed" class="field"><option value="0.5">0,5×</option><option value="0.75">0,75×</option><option value="1" selected>1×</option><option value="1.25">1,25×</option><option value="1.5">1,5×</option></select></label>
  <label class="quran-translation-toggle"><input id="quran-loop-audio" type="checkbox"> Lecture en boucle</label>
@@ -869,7 +870,7 @@ function wireQuran(){
  $('quran-surah-open').addEventListener('click',()=>openSurah(Number(surahSelect.value)));
  prev.addEventListener('click',()=>{if(mode==='surah')openSurah(currentSurah-1);else openPage(currentPage-1);});
  next.addEventListener('click',()=>{if(mode==='surah')openSurah(currentSurah+1);else openPage(currentPage+1);});
- let audioStopRequested=false;
+ let audioStopRequested=false,activeAudioResolve=null;
  function selectedAyahs(){
   const selection=window.getSelection();
   if(!selection||selection.isCollapsed||!selection.rangeCount)return [];
@@ -892,7 +893,7 @@ function wireQuran(){
       const data=await api('ayah/'+item.number+'/ar.alafasy');
       if(!data.audio)throw new Error('Audio indisponible');
       audio.src=data.audio;audio.playbackRate=speed;await audio.play();
-      await new Promise((resolve,reject)=>{audio.onended=resolve;audio.onerror=()=>reject(new Error('Lecture audio impossible'));});
+      await new Promise((resolve,reject)=>{activeAudioResolve=()=>{activeAudioResolve=null;resolve();};audio.onended=()=>activeAudioResolve?.();audio.onerror=()=>{activeAudioResolve=null;reject(new Error('Lecture audio impossible'));};});
      }
     }
    }while(loopAudio.checked&&!audioStopRequested);
@@ -901,7 +902,8 @@ function wireQuran(){
  }
  playAudio.addEventListener('click',()=>playPassage(currentItems,playAudio));
  playSelection.addEventListener('click',()=>{const items=selectedAyahs();if(items.length)playPassage(items,playSelection);else loading('Surligne un ou plusieurs versets en arabe avec ta souris, puis clique sur « Lire la sélection ».');});
- stopAudio.addEventListener('click',()=>{audioStopRequested=true;audio.pause();audio.currentTime=0;playAudio.disabled=false;playAudio.textContent='▶ Écouter';});
+ stopAudio.addEventListener('click',()=>{audioStopRequested=true;audio.pause();audio.currentTime=0;activeAudioResolve?.();playAudio.disabled=false;playSelection.disabled=false;playAudio.textContent='▶ Écouter tout';playSelection.textContent='▶ Lire la sélection';});
+ $('quran-download-text').addEventListener('click',()=>{if(!currentItems.length){loading('Choisis d’abord une page ou une sourate à télécharger.');return;}const heading=title.textContent||'Coran';const lines=[heading,'Texte arabe et traduction du sens en français',''];currentItems.forEach((item,index)=>{lines.push((index+1)+'. '+item.ar,'   '+(item.fr||'Traduction indisponible.'),'');});const blob=new Blob(['\\uFEFF'+lines.join('\\n')],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob);const link=document.createElement('a');link.href=url;link.download=heading.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/[^a-z0-9]+/gi,'-').replace(/^-|-$/g,'').toLowerCase()+'.txt';document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);loading('Téléchargement du passage préparé.');});
  speedChoice.addEventListener('change',()=>{audio.playbackRate=Number(speedChoice.value);});
  applyPreferences();
  const lastPage=Number(localStorage.getItem('madinaQuranLastPage')||1);currentPage=Math.max(1,Math.min(604,lastPage));
