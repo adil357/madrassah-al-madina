@@ -709,7 +709,7 @@ async function wireMessaging(){
   button.disabled=false;if(error){status.textContent='Message non envoyé : '+error.message;return;}
   input.value='';status.textContent='Message envoyé.';await loadThread(id);await loadConversations();
  });
- search?.addEventListener('input',loadConversations);root.querySelector('[data-focus-recipient]')?.addEventListener('click',()=>contacts.focus());
+ search?.addEventListener('input',loadConversations);root.querySelector('[data-focus-recipient]')?.addEventListener('click',()=>contacts.focus());root.querySelector('#message-refresh')?.addEventListener('click',async()=>{await loadContacts();await loadConversations();if(activeConversation)await loadThread(activeConversation);});
  await loadContacts();await loadConversations();
 }
 window.madinaWireMessaging=wireMessaging;
