@@ -242,7 +242,7 @@ const server = http.createServer((req, res) => {
     await page.locator('[data-story-mini-quiz]').click();
     await page.locator('[data-story-mini-answer="0"]').click();
     if (!(await page.locator('#story-mini-feedback').textContent()).includes('Bonne réponse')) throw new Error('Optional story quiz did not accept the correct lesson');
-    const downloadPromise = page.waitForEvent('download');
+    const quranDownloadPromise = page.waitForEvent('download');
     await page.locator('#story-download').click();
     const storyDownload = await downloadPromise;
     if (!storyDownload.suggestedFilename().endsWith('.txt')) throw new Error('Story download did not produce a text file');
@@ -366,7 +366,7 @@ const server = http.createServer((req, res) => {
     if (await page.locator('#quran-verses').evaluate(el => el.classList.contains('translation-hidden'))) throw new Error('Quran translation toggle did not restore the French translation');
     const downloadPromise = page.waitForEvent('download');
     await page.locator('#quran-download-text').click();
-    const quranDownload = await downloadPromise;
+    const quranDownload = await quranDownloadPromise;
     if (!quranDownload.suggestedFilename().endsWith('.txt')) throw new Error('Quran passage download did not create a text file');
     if (await page.locator('#quran-repeat-count').count() !== 1 || await page.locator('#quran-audio-speed').count() !== 1 || await page.locator('#quran-loop-audio').count() !== 1) throw new Error('Quran audio repeat, speed or loop controls are missing');
     await page.locator('#quran-repeat-count').selectOption('2');
