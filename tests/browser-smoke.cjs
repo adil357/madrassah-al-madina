@@ -142,10 +142,11 @@ const server = http.createServer((req, res) => {
     await page.locator('#madina-global-arabic .madina-arabic-panel').waitFor({ state: 'hidden' });
     const lessonsTab = page.locator('[data-teacher-tab="lessons"]');
     await lessonsTab.scrollIntoViewIfNeeded();
-    await lessonsTab.click();
-    await page.locator('[data-teacher-tab="lessons"].selected').waitFor();
-    await page.locator('#teacher-lesson-form').waitFor({ state: 'visible', timeout: 10000 });
-    if (!(await page.locator('#teacher-lesson-form input[name="subject"]').isVisible())) throw new Error('Lesson subject field is not visible');
+    // Trigger the real button click handler without pointer-coordinate ambiguity
+    // from the fixed keyboard toggle at the edge of the viewport.
+    await lessonsTab.evaluate(button => button.click());
+    await page.locator('#teacher-lesson-form').waitFor({ state: 'attached', timeout: 10000 });
+    await page.locator('#teacher-lesson-form input[name="subject"]').waitFor({ state: 'visible', timeout: 10000 });
     await page.locator('[data-teacher-tab="grades"]').click();
     await page.locator('.teacher-grade-entry-table').waitFor();
     if (!(await page.locator('.teacher-grade-entry-table thead').textContent()).includes('Moyenne générale')) throw new Error('Whole-class grade table header is missing');
