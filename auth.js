@@ -153,6 +153,54 @@
     if (text) text.textContent = message || 'Notre site est temporairement en maintenance. Nous revenons très bientôt.';
     setAuthState('maintenance');
   }
+  function restoreOfflineProfile(user) {
+    try {
+      const raw = storage.getItem('madina-offline-profile:' + user.id);
+      if (!raw) return false;
+      const profile = JSON.parse(raw);
+      if (!profile || !profile.role) return false;
+      window.madinaProfile = profile;
+      window.madinaUserId = user.id;
+      window.madinaSupabase = client;
+      setAuthState('app');
+      const role = String(profile.role || '').toLowerCase();
+      const adminNav = document.querySelector('[data-school-page="admin"]');
+      if (adminNav) {
+        adminNav.hidden = !['super_admin', 'directeur'].includes(role);
+        const label = adminNav.querySelector('span');
+        if (label) label.textContent = role === 'directeur' ? 'Espace directeur' : 'Super administrateur';
+      }
+      const teacherNav = document.querySelector('[data-school-page="teacher"]');
+      if (teacherNav) teacherNav.hidden = !['enseignant','teacher','professeur','administration','directeur','super_admin'].includes(role);
+      const parentNav = document.querySelector('[data-school-page="parent"]');
+      if (parentNav) parentNav.hidden = role !== 'parent';
+      const contactsNav = document.getElementById('parent-contacts-nav');
+      if (contactsNav) contactsNav.hidden = !['teacher','enseignant','professeur','directeur'].includes(role);
+      const spacesNav = document.querySelector('[data-school-page="spaces"]');
+      if (spacesNav) spacesNav.hidden = false;
+      const accountNav = document.querySelector('[data-school-page="account"]');
+      if (accountNav) accountNav.hidden = false;
+      const chip = document.querySelector('.user-chip b');
+      if (chip) chip.textContent = (profile.full_name || profile.username || 'A').charAt(0).toUpperCase();
+      const welcome = document.querySelector('.welcome .muted');
+      if (welcome) welcome.textContent = 'Mode hors connexion — ' + (profile.full_name || profile.username || 'membre') + '.';
+      if (typeof window.madinaShowPage === 'function') window.madinaShowPage('dashboard');
+      const pageContent = document.getElementById('page-content');
+      if (pageContent && !document.getElementById('madina-offline-banner')) {
+        const banner = document.createElement('div');
+        banner.id = 'madina-offline-banner';
+        banner.setAttribute('role','status');
+        banner.style.cssText = 'margin:0 0 18px;padding:13px 16px;border:1px solid #d3b56c;border-radius:12px;background:#fff7df;color:#624b12;font-weight:600';
+        banner.textContent = 'Mode hors connexion : tu peux consulter les pages déjà chargées sur cet appareil. Les notes, présences, messages et autres modifications ne seront pas enregistrés sans réseau.';
+        pageContent.prepend(banner);
+      }
+      return true;
+    } catch (error) {
+      console.warn('[Madrassah] Profil hors connexion indisponible :', error);
+      return false;
+    }
+  }
+
   async function showAuthenticated(user) {
     if (recoveryMode) return;
     const profileTimeout = new Promise((_, reject) =>
@@ -167,9 +215,11 @@
 
       if (recoveryMode) return;
       if (error || !profile) {
+        if (restoreOfflineProfile(user)) return;
         showLogin("Impossible de vérifier ton profil. Vérifie ta connexion ou contacte l'administration.");
         return;
       }
+      try { storage.setItem('madina-offline-profile:' + user.id, JSON.stringify(profile)); } catch (_) {}
       window.madinaProfile = profile;
       window.madinaUserId = user.id;
       window.madinaSupabase = client;
@@ -207,6 +257,7 @@
       if (title) title.textContent = 'Bienvenue, ' + (profile.full_name || profile.username || 'membre') + ' — ' + (profile.role || 'membre').replaceAll('_',' ') + '.';
     } catch (error) {
       console.error('[Madrassah] Profile loading failed:', error);
+      if (!recoveryMode && restoreOfflineProfile(user)) return;
       if (!recoveryMode) showLogin(
         error?.message === 'profile_timeout'
           ? "Le profil met trop de temps à charger. Vérifie ta connexion puis réessaie."
