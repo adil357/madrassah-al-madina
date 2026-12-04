@@ -242,7 +242,7 @@ const server = http.createServer((req, res) => {
     await page.locator('[data-story-mini-quiz]').click();
     await page.locator('[data-story-mini-answer="0"]').click();
     if (!(await page.locator('#story-mini-feedback').textContent()).includes('Bonne réponse')) throw new Error('Optional story quiz did not accept the correct lesson');
-    const quranDownloadPromise = page.waitForEvent('download');
+    const downloadPromise = page.waitForEvent('download');
     await page.locator('#story-download').click();
     const storyDownload = await downloadPromise;
     if (!storyDownload.suggestedFilename().endsWith('.txt')) throw new Error('Story download did not produce a text file');
@@ -363,8 +363,8 @@ const server = http.createServer((req, res) => {
     await page.locator('#quran-show-translation').uncheck();
     if (!(await page.locator('.quran-reader-page').evaluate(el => el.classList.contains('translation-hidden')))) throw new Error('Quran translation toggle did not hide the French translation');
     await page.locator('#quran-show-translation').check();
-    if (await page.locator('#quran-verses').evaluate(el => el.classList.contains('translation-hidden'))) throw new Error('Quran translation toggle did not restore the French translation');
-    const downloadPromise = page.waitForEvent('download');
+    if (await page.locator('.quran-reader-page').evaluate(el => el.classList.contains('translation-hidden'))) throw new Error('Quran translation toggle did not restore the French translation');
+    const quranDownloadPromise = page.waitForEvent('download');
     await page.locator('#quran-download-text').click();
     const quranDownload = await quranDownloadPromise;
     if (!quranDownload.suggestedFilename().endsWith('.txt')) throw new Error('Quran passage download did not create a text file');
