@@ -325,6 +325,21 @@ const server = http.createServer((req, res) => {
     await page.locator('[data-open-quran]').click();
     await page.getByText('Le Coran virtuel').waitFor();
     await page.locator('.quran-mushaf-page').waitFor({timeout:5000});
+    if (!(await page.locator('#quran-page-number').inputValue()).includes('1')) throw new Error('Quran reader did not start on page 1');
+    await page.locator('#quran-page-number').fill('604');
+    await page.locator('#quran-page-open').click();
+    await page.waitForFunction(() => document.getElementById('quran-surah-title')?.textContent.includes('604'));
+    if (await page.locator('#quran-page-next').isEnabled()) throw new Error('Quran page 604 should disable next-page navigation');
+    if (!(await page.locator('#quran-page-prev').isEnabled())) throw new Error('Quran page 604 should allow previous-page navigation');
+    await page.locator('#quran-page-prev').click();
+    await page.waitForFunction(() => document.getElementById('quran-surah-title')?.textContent.includes('603'));
+    await page.locator('#quran-page-number').fill('0');
+    await page.locator('#quran-page-open').click();
+    if (!(await page.locator('#quran-reader-status').textContent()).includes('1 et 604')) throw new Error('Quran page bounds validation did not show an error');
+    await page.locator('#quran-page-number').fill('1');
+    await page.locator('#quran-page-open').click();
+    await page.locator('.quran-mushaf-page').waitFor();
+
     if (!(await page.locator('.quran-mushaf-arabic').textContent()).includes('بِسْمِ اللَّهِ')) {
       throw new Error('Quran page did not render the Arabic verse');
     }
@@ -339,6 +354,41 @@ const server = http.createServer((req, res) => {
     }, { timeout:5000 });
     mushafSize = await page.locator('.quran-mushaf-arabic').evaluate(el => getComputedStyle(el).fontSize);
     if (mushafSize !== '48px') throw new Error('Arabic font size slider did not resize Surah mode: ' + mushafSize);
+    const surahSelect = page.locator('#quran-surah-select');
+    await surahSelect.selectOption('114');
+    await page.locator('#quran-surah-open').click();
+    await page.waitForFunction(() => document.getElementById('quran-surah-title')?.textContent.includes('Surah 114'));
+    if (await page.locator('#quran-next').isEnabled()) throw new Error('Surah 114 should disable next-surah navigation');
+    if (!(await page.locator('#quran-prev').isEnabled())) throw new Error('Surah 114 should allow previous-surah navigation');
+    await page.locator('#quran-show-translation').uncheck();
+    if (!(await page.locator('#quran-verses').evaluate(el => el.classList.contains('translation-hidden')))) throw new Error('Quran translation toggle did not hide the French translation');
+    await page.locator('#quran-show-translation').check();
+    if (await page.locator('#quran-verses').evaluate(el => el.classList.contains('translation-hidden'))) throw new Error('Quran translation toggle did not restore the French translation');
+    const downloadPromise = page.waitForEvent('download');
+    await page.locator('#quran-download-text').click();
+    const quranDownload = await downloadPromise;
+    if (!quranDownload.suggestedFilename().endsWith('.txt')) throw new Error('Quran passage download did not create a text file');
+    if (await page.locator('#quran-repeat-count').count() !== 1 || await page.locator('#quran-audio-speed').count() !== 1 || await page.locator('#quran-loop-audio').count() !== 1) throw new Error('Quran audio repeat, speed or loop controls are missing');
+    await page.locator('#quran-repeat-count').selectOption('2');
+    await page.locator('#quran-audio-speed').selectOption('0.5');
+    await page.locator('#quran-audio').evaluate(audio => {
+      window.__quranAudioSpeeds = [];
+      audio.play = function(){ window.__quranAudioSpeeds.push(this.playbackRate); setTimeout(() => this.dispatchEvent(new Event('ended')), 5); return Promise.resolve(); };
+    });
+    const audioRequestStart = requestedAudioAyahs.length;
+    await page.locator('#quran-play-audio').click();
+    await page.waitForFunction(() => document.getElementById('quran-play-audio')?.disabled === false, {timeout:5000});
+    if (requestedAudioAyahs.length-audioRequestStart !== 2) throw new Error('Quran repeat count did not replay the ayah twice');
+    if (await page.evaluate(() => window.__quranAudioSpeeds.length!==2 || window.__quranAudioSpeeds.some(x=>x!==0.5))) throw new Error('Quran playback speed 0.5x was not applied to each replay');
+    await page.locator('#quran-loop-audio').check();
+    await page.locator('#quran-audio').evaluate(audio => { audio.play = function(){ setTimeout(() => this.dispatchEvent(new Event('ended')), 20); return Promise.resolve(); }; });
+    await page.locator('#quran-play-audio').click();
+    await page.waitForTimeout(50);
+    await page.locator('#quran-stop-audio').click();
+    await page.waitForFunction(() => document.getElementById('quran-play-audio')?.disabled === false, {timeout:3000});
+    await page.locator('#quran-loop-audio').uncheck();
+    console.log('PASS: Quran 604-page navigation, surah 114 boundary, French translation toggle, text download, audio repeat, 0.5x speed and stop/loop controls.');
+
     const modes = await page.locator('[data-quran-mode]').evaluateAll(nodes => nodes.map(node => node.dataset.quranMode));
     if (modes.join(',') !== 'all,surah') throw new Error('Quran reader should only offer all Quran and Surah modes: ' + modes.join(','));
     await page.evaluate(() => {
