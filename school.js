@@ -822,7 +822,8 @@ async function teacherPage(tab='grades'){
  let gradeAverages=new Map();
  if(tab==='grades'&&students.length){const avgResult=await db.from('student_grades').select('student_id,grade,max_grade,coefficient').eq('class_id',teacherCurrentClass).limit(2000);if(!avgResult.error){const totals=new Map();(avgResult.data||[]).forEach(g=>{const weight=Number(g.coefficient||1),value=Number(g.grade||0)/Number(g.max_grade||20)*20,old=totals.get(g.student_id)||{sum:0,weight:0};old.sum+=value*weight;old.weight+=weight;totals.set(g.student_id,old);});gradeAverages=new Map([...totals].map(([id,v])=>[id,v.weight?(v.sum/v.weight).toFixed(1):'—']));}}
  const tabs=[['grades','Notes'],['lessons','Leçons'],['sanctions','Sanctions'],['attendance','Présences & retards'],['calls','Appeler un parent'],['assistant','Assistant IA']];
- const tabButtons=tabs.map(t=>'<button type="button" class="action '+(tab===t[0]?'selected':'')+'" data-teacher-tab="'+t[0]+'">'+t[1]+'</button>').join('');
+ window.madinaTeacherTab=nextTab=>{if(tabs.some(item=>item[0]===nextTab))teacherPage(nextTab);};
+ const tabButtons=tabs.map(t=>'<button type="button" class="action '+(tab===t[0]?'selected':'')+'" data-teacher-tab="'+t[0]+'" onclick="window.madinaTeacherTab(\''+t[0]+'\')">'+t[1]+'</button>').join('');
  let body='';
  if(tab==='calls'){
   const linksResult=students.length?await db.from('parent_children').select('parent_id,child_id,profiles!parent_children_parent_id_fkey(full_name,username)').in('child_id',students.map(s=>s.id)): {data:[],error:null};
@@ -845,16 +846,7 @@ async function teacherPage(tab='grades'){
  page('teacher','Espace enseignant','<div class="teacher-heading"><div><span class="admin-eyebrow">OUTILS PÉDAGOGIQUES</span><h2 class="section-title">Espace enseignant</h2><p class="section-sub">Saisie des notes, publication des leçons et suivi des élèves.</p></div><span class="pill">'+escapeTeacher(className)+'</span></div><div class="teacher-toolbar"><label>Classe<select id="teacher-class-select" class="field">'+teacherClassOptions.map(c=>'<option value="'+escapeTeacher(c.id)+'" '+(c.id===teacherCurrentClass?'selected':'')+'>'+escapeTeacher(c.name)+'</option>').join('')+'</select></label><div class="teacher-tabs">'+tabButtons+'</div></div><div class="teacher-main">'+body+'</div><div class="teacher-records" id="teacher-records"><p class="muted">Chargement des enregistrements…</p></div>');
  if(window.madinaAdminPreviewActive)addAdminPreviewBar('Enseignant');
  document.getElementById('teacher-class-select')?.addEventListener('change',e=>{teacherCurrentClass=e.target.value;teacherPage(teacherCurrentTab);});
- if(!document.documentElement.dataset.teacherTabsBound){
-  document.addEventListener('click',event=>{
-   const button=event.target.closest?.('[data-teacher-tab]');
-   if(!button)return;
-   event.preventDefault();
-   const nextTab=button.dataset.teacherTab;
-   if(nextTab)teacherPage(nextTab);
-  },true);
-  document.documentElement.dataset.teacherTabsBound='true';
- }
+
  if(tab==='assistant'){
   const aiForm=document.getElementById('teacher-ai-form'),aiStatus=document.getElementById('teacher-ai-status'),aiOutput=document.getElementById('teacher-ai-output'),useButton=document.getElementById('teacher-ai-use');
   aiForm?.addEventListener('submit',async e=>{
