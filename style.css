@@ -834,3 +834,45 @@ p,li,.muted,.section-sub,.notice,.list-row,.empty{font-size:calc(1em + 1px)}
 
 /* Sélecteur de catégories du répertoire halal */
 .restaurant-category-tabs{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 16px}.restaurant-category-tabs .action{min-width:130px;border:1px solid #354242;background:#202f2f;color:#edf5f4}.restaurant-category-tabs .action.active{background:#145b5a;border-color:#61e6db;color:#8cf0e7;box-shadow:0 0 0 1px #61e6db inset}
+
+
+/* Messagerie et documents de la madrassah */
+.messaging-layout{display:grid;grid-template-columns:minmax(210px,.8fr) minmax(300px,1.4fr) minmax(220px,.8fr);gap:14px;align-items:start}
+.messaging-folders,.messaging-main,.messaging-compose{min-width:0;padding:17px}
+.messaging-folders h3,.messaging-compose h3{margin:4px 0 12px;font-size:17px}
+.message-conversation-list{display:grid;gap:7px;max-height:520px;overflow:auto}
+.message-conversation{display:grid;gap:5px;width:100%;text-align:left;padding:12px;border:1px solid var(--line);border-radius:11px;background:var(--white);color:var(--ink);cursor:pointer}
+.message-conversation.selected{border-color:var(--green);box-shadow:inset 3px 0 var(--green)}
+.message-conversation small{color:var(--muted);font-size:11px}
+.messaging-thread-toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.messaging-secure-label{font-size:10px;color:#67d8b2;white-space:nowrap}
+.message-thread{min-height:280px;max-height:520px;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:14px 0}
+.message-bubble{max-width:88%;padding:11px 13px;border-radius:13px;background:#243535;color:var(--ink);align-self:flex-start;overflow-wrap:anywhere}
+.message-bubble.mine{align-self:flex-end;background:#194c43}
+.message-bubble p{white-space:pre-wrap;margin:7px 0;line-height:1.5}
+.message-bubble small{display:block;color:var(--muted);font-size:10px}
+.message-send-form{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end}
+.message-send-form .field{margin:0}
+.document-panel{margin:16px 0;padding:20px}
+.document-panel h3{margin:0 0 8px}
+.document-upload-form{display:grid;gap:10px;margin-top:12px}
+.document-upload-form label{display:grid;gap:5px;font-size:13px;font-weight:600}
+.document-upload-form .field{margin:0}
+.document-check{display:flex!important;grid-template-columns:auto 1fr;align-items:center}
+.document-list{display:grid;gap:9px;margin-top:12px}
+.document-row{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:13px;border:1px solid var(--line);border-radius:12px;background:var(--white)}
+.document-row>div:first-child{min-width:0;display:grid;gap:5px}
+.document-row b{overflow-wrap:anywhere}
+.document-row small{color:var(--muted);font-size:11px}
+.document-row p{margin:3px 0;color:var(--muted);font-size:12px}
+.document-actions{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:flex-end}
+.document-actions .field{max-width:145px;margin:0}
+.enrollment-info-card{padding:22px}
+.enrollment-facts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.enrollment-facts>div{display:grid;gap:8px;padding:17px;border:1px solid var(--line);border-radius:13px;background:var(--white)}
+.enrollment-facts small{color:var(--muted);font-size:12px}
+.enrollment-facts strong{font-size:18px;color:var(--green)}
+.enrollment-doc-list{line-height:1.9}
+.enrollment-doc-link{margin-top:10px}
+@media(max-width:1050px){.messaging-layout{grid-template-columns:1fr 1.5fr}.messaging-compose{grid-column:1/-1}}
+@media(max-width:700px){.messaging-layout{grid-template-columns:1fr}.messaging-compose{grid-column:auto}.message-send-form{grid-template-columns:1fr}.document-row{align-items:flex-start;flex-direction:column}.document-actions{justify-content:flex-start}.enrollment-facts{grid-template-columns:1fr}}
