@@ -844,7 +844,7 @@ function wireQuran(){
  const pageNumber=$('quran-page-number'),locationLabel=$('quran-location-label');
  const prev=$('quran-prev'),next=$('quran-next');
  const pagePrev=$('quran-page-prev'),pageNext=$('quran-page-next');
- const cache=new Map();let surahs=[],currentSurah=1,currentPage=1,mode='all',currentItems=[];
+ const cache=new Map();let surahs=[],currentSurah=1,currentPage=1,mode='all',currentItems=[],renderVersion=0;
  const savedFont=localStorage.getItem('madinaQuranFont');if(savedFont)font.value=savedFont;
  const savedSize=localStorage.getItem('madinaQuranFontSize');if(savedSize)size.value=savedSize;
  const savedTranslation=localStorage.getItem('madinaQuranTranslation');if(savedTranslation!==null)translation.checked=savedTranslation!=='false';
@@ -857,8 +857,8 @@ function wireQuran(){
  function loading(message){status.hidden=false;status.textContent=message;}
  function done(){status.hidden=true;}
  function showError(err){console.error('[Madrassah] Quran error',err);loading('Impossible de charger ce contenu. Vérifie ta connexion puis réessaie.');}
- async function openSurah(n){if(!n||n<1||n>114)return;mode='surah';currentSurah=n;surahSelect.value=String(n);const info=surahs[n-1];title.textContent=info.englishName+' · '+info.name;meta.textContent=info.numberOfAyahs+' versets · '+(info.revelationType==='Meccan'?'Mecquoise':'Médinoise');locationLabel.textContent='Sourate '+n;loading('Chargement de la sourate…');try{const d=await getSurah(n);render(d.ar.ayahs.map((x,i)=>({label:'Sourate '+n+' · Verset '+x.numberInSurah,number:x.number,ar:x.text,fr:d.fr.ayahs[i]?.text})),true);done();prev.disabled=n===1;next.disabled=n===114;}catch(e){showError(e);}}
- async function openPage(n){if(!n||n<1||n>604){loading('Le numéro de page doit être compris entre 1 et 604.');return;}mode='all';currentPage=n;pageNumber.value=n;localStorage.setItem('madinaQuranLastPage',String(n));title.textContent='Page '+n+' / 604';meta.textContent='Mushaf · page '+n;locationLabel.textContent='Page '+n;loading('Chargement de la page…');pagePrev.disabled=n===1;pageNext.disabled=n===604;try{const [ar,fr]=await Promise.all([api('page/'+n+'/quran-uthmani'),api('page/'+n+'/fr.hamidullah')]);if(!ar?.ayahs?.length)throw new Error('Page indisponible');render(ar.ayahs.map((x,i)=>({label:'Page '+n+' · '+(surahs[x.surah?.number-1]?.englishName||'Sourate')+' · Verset '+x.numberInSurah,number:x.number,ar:x.text,fr:fr?.ayahs?.[i]?.text})),true);done();prev.disabled=n===1;next.disabled=n===604;}catch(e){showError(e);}}
+ async function openSurah(n){if(!n||n<1||n>114)return;const request=++renderVersion;mode='surah';currentSurah=n;surahSelect.value=String(n);locationLabel.textContent='Sourate '+n;loading('Chargement de la sourate…');try{const d=await getSurah(n);if(request!==renderVersion)return;const info=surahs[n-1]||d.ar;title.textContent=(info.englishName||'Sourate '+n)+' · '+(info.name||'');meta.textContent=(info.numberOfAyahs||d.ar.ayahs.length)+' versets · '+(info.revelationType==='Meccan'?'Mecquoise':info.revelationType==='Medinan'?'Médinoise':'');render(d.ar.ayahs.map((x,i)=>({label:'Sourate '+n+' · Verset '+x.numberInSurah,number:x.number,ar:x.text,fr:d.fr.ayahs[i]?.text})),true);done();prev.disabled=n===1;next.disabled=n===114;}catch(e){if(request===renderVersion)showError(e);}}
+ async function openPage(n){if(!n||n<1||n>604){loading('Le numéro de page doit être compris entre 1 et 604.');return;}const request=++renderVersion;mode='all';currentPage=n;pageNumber.value=n;localStorage.setItem('madinaQuranLastPage',String(n));title.textContent='Page '+n+' / 604';meta.textContent='Mushaf · page '+n;locationLabel.textContent='Page '+n;loading('Chargement de la page…');pagePrev.disabled=n===1;pageNext.disabled=n===604;try{const [ar,fr]=await Promise.all([api('page/'+n+'/quran-uthmani'),api('page/'+n+'/fr.hamidullah')]);if(request!==renderVersion)return;if(!ar?.ayahs?.length)throw new Error('Page indisponible');render(ar.ayahs.map((x,i)=>({label:'Page '+n+' · '+(surahs[x.surah?.number-1]?.englishName||'Sourate')+' · Verset '+x.numberInSurah,number:x.number,ar:x.text,fr:fr?.ayahs?.[i]?.text})),true);done();prev.disabled=n===1;next.disabled=n===604;}catch(e){if(request===renderVersion)showError(e);}}
  function setMode(nextMode){mode=nextMode;document.querySelectorAll('[data-quran-mode]').forEach(b=>b.classList.toggle('active',b.dataset.quranMode===nextMode));$('quran-all-controls').hidden=nextMode!=='all';$('quran-surah-controls').hidden=nextMode!=='surah';if(nextMode==='all')openPage(currentPage);if(nextMode==='surah')openSurah(currentSurah);}
  document.querySelectorAll('[data-quran-mode]').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.quranMode)));
  $('quran-page-open').addEventListener('click',()=>openPage(Number(pageNumber.value)));pagePrev.addEventListener('click',()=>openPage(currentPage-1));pageNext.addEventListener('click',()=>openPage(currentPage+1));
@@ -901,7 +901,7 @@ function wireQuran(){
  speedChoice.addEventListener('change',()=>{audio.playbackRate=Number(speedChoice.value);});
  applyPreferences();
  const lastPage=Number(localStorage.getItem('madinaQuranLastPage')||1);currentPage=Math.max(1,Math.min(604,lastPage));
- api('surah').then(data=>{surahs=data;fillSurahSelect(surahSelect);surahSelect.value=String(currentSurah);openPage(currentPage);}).catch(showError);
+ api('surah').then(data=>{surahs=data;fillSurahSelect(surahSelect);surahSelect.value=String(currentSurah);if(mode==='surah')openSurah(currentSurah);else openPage(currentPage);}).catch(showError);
 }
 
 function installGlobalArabicKeyboard(){
