@@ -475,6 +475,16 @@ const server = http.createServer((req, res) => {
     await page.locator('#message-body').fill('Bonjour, test de messagerie.');
     await page.locator('#message-send-form button[type="submit"]').click();
     await page.getByText('Message envoyé.').waitFor();
+    await page.locator('[data-page="documents"]').click();
+    await page.locator('#madina-documents-root').waitFor();
+    await page.locator('#school-resources-list').waitFor();
+    await page.locator('#school-resource-form').waitFor();
+    await page.locator('#family-documents-list').waitFor();
+    await page.locator('[data-page="enrollment"]').click();
+    await page.locator('#madina-enrollment-root').waitFor();
+    await page.locator('#enrollment-settings-form').waitFor();
+    if (!(await page.locator('#madina-enrollment-root').textContent()).includes('La première inscription se fait directement à la madrassah')) throw new Error('Enrollment page must keep first registration on site');
+    console.log('PASS: Private messaging, document library, family document area and enrollment settings open.');
     await page.evaluate(() => { const nav=document.querySelector('[data-school-page="account"]'); nav.hidden=false; nav.click(); });
     await page.locator('#account-class-roster').waitFor();
     if (!(await page.locator('#account-class-roster').textContent()).includes('Professeur test') || !(await page.locator('#account-class-roster').textContent()).includes('Élève test')) throw new Error('Account class roster does not show students and teachers');
