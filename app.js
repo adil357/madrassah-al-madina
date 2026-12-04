@@ -732,12 +732,14 @@ function renderMosques(){
 
 function wireDuaTabs(){
  const root=document.querySelector('#page-content');
- if(!root||root.dataset.duaTabsReady==='1')return;
- root.dataset.duaTabsReady='1';
+ if(!root)return;
  const buttons=[...root.querySelectorAll('[data-dua-tab]')];
  const panels=[...root.querySelectorAll('[data-dua-panel]')];
+ if(!buttons.length||!panels.length)return;
  const show=(name)=>{panels.forEach(panel=>{panel.hidden=panel.dataset.duaPanel!==name;});buttons.forEach(button=>{const active=button.dataset.duaTab===name;button.setAttribute('aria-pressed',String(active));button.classList.toggle('primary',active);button.classList.toggle('action',!active);});};
  buttons.forEach(button=>button.addEventListener('click',()=>show(button.dataset.duaTab)));
+ const initial=buttons.find(button=>button.classList.contains('primary'))?.dataset.duaTab||buttons[0].dataset.duaTab||'duas';
+ show(initial);
 }
 function wireDuaAudio(){
  const hosts=[...document.querySelectorAll('#page-content .dua-list')];const host=hosts[0];if(!host||host.dataset.audioReady==='1')return;hosts.forEach(list=>list.dataset.audioReady='1');
