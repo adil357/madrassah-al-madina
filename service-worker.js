@@ -1,4 +1,4 @@
-const CACHE_NAME = 'madina-shell-v43';
+const CACHE_NAME = 'madina-shell-v44-offline-quran';
 const APP_SHELL = [
   './', './index.html', './style.css', './app.js', './stories-content.js',
   './features.js', './school.js', './auth.js', './manifest.webmanifest',
@@ -44,7 +44,8 @@ self.addEventListener('notificationclick', event => {
 const SUPABASE_SCRIPT = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(async cache => {
-    await cache.addAll(APP_SHELL);
+    // Une ressource manquante ne doit pas empêcher toute l'installation du service worker.
+    await Promise.allSettled(APP_SHELL.map(resource => cache.add(resource)));
     try { await cache.add(SUPABASE_SCRIPT); } catch (error) {
       console.warn('[Madrassah] Bibliothèque Supabase non mise en cache :', error);
     }
@@ -59,6 +60,43 @@ self.addEventListener('fetch', event => {
   const request = event.request;
   const url = new URL(request.url);
   if (request.method !== 'GET') return;
+
+  // Textes du Coran et traductions : cache utilisable hors connexion après une première lecture.
+  if (url.hostname === 'api.alquran.cloud' && url.pathname.startsWith('/v1/')) {
+    event.respondWith((async () => {
+      const cache = await caches.open(CACHE_NAME);
+      const cached = await cache.match(request);
+      const refresh = fetch(request).then(response => {
+        if (response && response.ok) cache.put(request, response.clone()).catch(() => {});
+        return response;
+      }).catch(() => null);
+      if (cached) {
+        event.waitUntil(refresh.then(() => {}));
+        return cached;
+      }
+      return (await refresh) || Response.error();
+    })());
+    return;
+  }
+
+  // Les récitations audio déjà écoutées restent disponibles hors connexion si le navigateur les a mises en cache.
+  if (url.hostname.endsWith('islamic.network') && url.pathname.includes('/quran/audio/')) {
+    event.respondWith((async () => {
+      const cache = await caches.open(CACHE_NAME);
+      const cached = await cache.match(request);
+      if (cached) return cached;
+      try {
+        const response = await fetch(request);
+        if (response && (response.ok || response.type === 'opaque')) {
+          await cache.put(request, response.clone());
+        }
+        return response;
+      } catch (_) {
+        return Response.error();
+      }
+    })());
+    return;
+  }
   if (url.hostname === 'cdn.jsdelivr.net' && url.pathname.includes('/npm/@supabase/supabase-js/')) {
     event.respondWith(caches.match(request).then(cached => cached || fetch(request).then(response => {
       if (response && response.ok) caches.open(CACHE_NAME).then(cache => cache.put(request, response.clone())).catch(() => {});
