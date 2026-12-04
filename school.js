@@ -656,7 +656,7 @@ async function wireMessaging(){
  const root=document.getElementById('madina-messaging');if(!root||root.dataset.ready==='1')return;root.dataset.ready='1';
  const db=window.madinaSupabase,profile=window.madinaProfile;
  if(!db||!profile){root.textContent='Connecte-toi pour utiliser la messagerie.';return;}
- const contacts=root.querySelector('#message-recipient'),conversationList=root.querySelector('#message-conversation-list'),thread=root.querySelector('#message-thread'),form=root.querySelector('#message-send-form'),input=root.querySelector('#message-body'),status=root.querySelector('#message-status'),newForm=root.querySelector('#message-new-form');
+ const contacts=root.querySelector('#message-recipient'),conversationList=root.querySelector('#message-conversation-list'),thread=root.querySelector('#message-thread'),form=root.querySelector('#message-send-form'),input=root.querySelector('#message-body'),status=root.querySelector('#message-status'),newForm=root.querySelector('#message-new-form'),search=root.querySelector('#message-search');
  let activeConversation=null,channel=null;
  const clean=v=>escapeTeacher(v);
  async function loadContacts(){
@@ -675,7 +675,7 @@ async function wireMessaging(){
   const {data,error}=await db.from('conversation_members').select('conversation_id,conversations(id,title,created_at,created_by)').eq('user_id',profile.id).order('joined_at',{ascending:false});
   if(error){conversationList.textContent='Impossible de charger les conversations : '+error.message;return;}
   const rows=(data||[]).map(x=>x.conversations).filter(Boolean);
-  conversationList.innerHTML=rows.length?rows.map(c=>'<button type="button" class="message-conversation '+(c.id===activeConversation?'selected':'')+'" data-open-conversation="'+clean(c.id)+'"><b>'+clean(c.title||'Conversation privée')+'</b><small>'+new Date(c.created_at).toLocaleDateString('fr-FR')+'</small></button>').join(''):'<p class="muted">Aucune conversation pour le moment.</p>';
+  const term=(search?.value||'').trim().toLocaleLowerCase('fr');const filtered=rows.filter(c=>String(c.title||'Conversation privée').toLocaleLowerCase('fr').includes(term));conversationList.innerHTML=filtered.length?filtered.map(c=>'<button type="button" class="message-conversation '+(c.id===activeConversation?'selected':'')+'" data-open-conversation="'+clean(c.id)+'"><b>'+clean(c.title||'Conversation privée')+'</b><small>'+new Date(c.created_at).toLocaleDateString('fr-FR')+'</small></button>').join(''):(rows.length?'<p class="muted">Aucune conversation ne correspond à la recherche.</p>':'<p class="muted">Aucune conversation pour le moment.</p>');
   conversationList.querySelectorAll('[data-open-conversation]').forEach(b=>b.addEventListener('click',()=>openConversation(b.dataset.openConversation)));
  }
  async function loadThread(id){
@@ -709,10 +709,105 @@ async function wireMessaging(){
   button.disabled=false;if(error){status.textContent='Message non envoyé : '+error.message;return;}
   input.value='';status.textContent='Message envoyé.';await loadThread(id);await loadConversations();
  });
- root.querySelector('#message-refresh').addEventListener('click',async()=>{await loadConversations();if(activeConversation)await loadThread(activeConversation);});
+ search?.addEventListener('input',loadConversations);root.querySelector('[data-focus-recipient]')?.addEventListener('click',()=>contacts.focus());
  await loadContacts();await loadConversations();
 }
 window.madinaWireMessaging=wireMessaging;
+
+
+async function wireMadinaDocuments(){
+ const root=document.getElementById('madina-documents-root');if(!root||root.dataset.ready==='1')return;root.dataset.ready='1';
+ const db=window.madinaSupabase,profile=window.madinaProfile;
+ if(!db||!profile){root.innerHTML='<div class="notice">Connecte-toi pour accéder aux documents.</div>';return;}
+ const role=String(profile.role||'').toLowerCase(),isAdmin=['super_admin','administration','directeur'].includes(role),isTeacher=['enseignant','teacher','professeur'].includes(role),isParent=['parent','parents','tuteur'].includes(role),canSeeFamily=isAdmin||isTeacher||isParent;
+ const safe=v=>typeof escapeTeacher==='function'?escapeTeacher(String(v??'')):String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const size=n=>n<1048576?Math.round(n/1024)+' Ko':(n/1048576).toFixed(1)+' Mo';
+ async function download(bucket,path,name){const r=await db.storage.from(bucket).createSignedUrl(path,300);if(r.error||!r.data?.signedUrl){alert('Téléchargement impossible : '+(r.error?.message||'lien indisponible'));return;}const a=document.createElement('a');a.href=r.data.signedUrl;a.target='_blank';a.rel='noopener';a.download=name||'';document.body.appendChild(a);a.click();a.remove();}
+ const html=[];
+ html.push('<section class="card document-panel"><h3>📚 Documents partagés</h3><p class="muted">Fichiers publiés par l’administration.</p><div id="school-resources-list" class="document-list"><p class="muted">Chargement…</p></div></section>');
+ if(isAdmin)html.push('<section class="card document-panel"><h3>＋ Publier un document</h3><form id="school-resource-form" class="document-upload-form"><label>Titre<input class="field" name="title" maxlength="100" required></label><label>Catégorie<select class="field" name="category"><option>Général</option><option>Rentrée</option><option>Cours</option><option>Formulaires</option><option>Informations aux familles</option></select></label><label>Description<textarea class="field" name="description" rows="2" maxlength="500"></textarea></label><label>Fichier<input class="field" type="file" name="file" accept=".pdf,.png,.jpg,.jpeg,.webp,.docx,.xlsx,.pptx" required></label><label class="document-check"><input type="checkbox" name="published" checked> Publier pour les comptes connectés</label><button class="primary" type="submit">Envoyer le document</button><p id="school-resource-status" class="teacher-status" role="status"></p></form></section>');
+ if(canSeeFamily)html.push('<section class="card document-panel"><h3>📁 Documents des familles</h3><p class="muted">'+(isParent?'Tes documents transmis à la madrassah.':'Documents transmis par les familles que ton rôle peut consulter.')+'</p><div id="family-documents-list" class="document-list"><p class="muted">Chargement…</p></div></section>');
+ if(isParent)html.push('<section class="card document-panel"><h3>⬆ Transmettre un document</h3><p class="muted">PDF, JPG, PNG ou WEBP · 10 Mo maximum par fichier.</p><form id="family-document-form" class="document-upload-form"><label>Enfant concerné<select class="field" name="child_id" id="family-document-child"><option value="">Document lié au compte parent</option></select></label><label>Type de document<select class="field" name="document_type" required><option value="identity">Justificatif d’identité</option><option value="proof_address">Justificatif de domicile</option><option value="photo">Photo d’identité</option><option value="authorization">Autorisation parentale</option><option value="medical_note">Information médicale utile</option><option value="other">Autre document</option></select></label><label>Fichier<input class="field" type="file" name="file" accept=".pdf,.jpg,.jpeg,.png,.webp" required></label><button class="primary" type="submit">Transmettre à la madrassah</button><p id="family-document-status" class="teacher-status" role="status"></p></form></section>');
+ root.innerHTML=html.join('');
+ const resourcesBox=root.querySelector('#school-resources-list');
+ async function loadResources(){
+  const q=await db.from('school_resources').select('id,title,description,category,file_name,storage_path,file_size,published,created_at').order('created_at',{ascending:false});
+  if(q.error){resourcesBox.textContent='Impossible de charger les documents : '+q.error.message;return;}
+  const rows=q.data||[];
+  resourcesBox.innerHTML=rows.length?rows.map(d=>'<article class="document-row"><div><b>'+safe(d.title)+'</b><small>'+safe(d.category)+' · '+size(d.file_size)+' · '+new Date(d.created_at).toLocaleDateString('fr-FR')+'</small>'+(d.description?'<p>'+safe(d.description)+'</p>':'')+(!d.published?'<span class="pill">Brouillon</span>':'')+'</div><div class="document-actions"><button type="button" class="action" data-resource-download="'+safe(d.id)+'">Télécharger</button>'+(isAdmin?'<button type="button" class="action" data-resource-delete="'+safe(d.id)+'">Supprimer</button>':'')+'</div></article>').join(''):'<div class="empty">Aucun document partagé pour le moment.</div>';
+  resourcesBox.querySelectorAll('[data-resource-download]').forEach(b=>b.addEventListener('click',()=>{const d=rows.find(x=>x.id===b.dataset.resourceDownload);if(d)download('school-resources',d.storage_path,d.file_name);}));
+  resourcesBox.querySelectorAll('[data-resource-delete]').forEach(b=>b.addEventListener('click',async()=>{const d=rows.find(x=>x.id===b.dataset.resourceDelete);if(!d||!confirm('Supprimer ce document ?'))return;b.disabled=true;const x=await db.from('school_resources').delete().eq('id',d.id);if(x.error){b.disabled=false;alert(x.error.message);return;}await db.storage.from('school-resources').remove([d.storage_path]);await loadResources();}));
+ }
+ await loadResources();
+ const resourceForm=root.querySelector('#school-resource-form');
+ resourceForm?.addEventListener('submit',async e=>{
+  e.preventDefault();const button=resourceForm.querySelector('button[type="submit"]'),status=root.querySelector('#school-resource-status'),fd=new FormData(resourceForm),file=fd.get('file');
+  if(!file||!file.size)return;
+  const accepted=['application/pdf','image/jpeg','image/png','image/webp','application/vnd.openxmlformats-officedocument.wordprocessingml.document','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet','application/vnd.openxmlformats-officedocument.presentationml.presentation'];
+  if(!accepted.includes(file.type)||file.size>20*1048576){status.textContent='Format non accepté ou fichier supérieur à 20 Mo.';return;}
+  button.disabled=true;status.textContent='Envoi du fichier…';
+  const path=profile.id+'/'+crypto.randomUUID()+'-'+file.name.replace(/[^a-zA-Z0-9._-]/g,'_');
+  const up=await db.storage.from('school-resources').upload(path,file,{contentType:file.type,upsert:false});
+  if(up.error){status.textContent='Échec de l’envoi : '+up.error.message;button.disabled=false;return;}
+  const row=await db.from('school_resources').insert({title:String(fd.get('title')).trim(),description:String(fd.get('description')||'').trim()||null,category:fd.get('category'),file_name:file.name,storage_path:path,mime_type:file.type,file_size:file.size,published:fd.get('published')==='on',uploaded_by:profile.id});
+  if(row.error){await db.storage.from('school-resources').remove([path]);status.textContent='Enregistrement impossible : '+row.error.message;button.disabled=false;return;}
+  resourceForm.reset();status.textContent='Document publié.';button.disabled=false;await loadResources();
+ });
+ const familyForm=root.querySelector('#family-document-form');
+ if(familyForm){
+  const childSelect=familyForm.querySelector('#family-document-child');
+  const links=await db.from('parent_children').select('child_id').eq('parent_id',profile.id);
+  if(!links.error&&links.data?.length){const kids=await db.from('profiles').select('id,full_name,username').in('id',links.data.map(x=>x.child_id)).order('full_name');(kids.data||[]).forEach(ch=>{const op=document.createElement('option');op.value=ch.id;op.textContent=ch.full_name||ch.username||'Élève';childSelect.appendChild(op);});}
+  familyForm.addEventListener('submit',async e=>{
+   e.preventDefault();const button=familyForm.querySelector('button[type="submit"]'),status=root.querySelector('#family-document-status'),fd=new FormData(familyForm),file=fd.get('file');
+   if(!file||!file.size)return;
+   if(!['application/pdf','image/jpeg','image/png','image/webp'].includes(file.type)||file.size>10*1048576){status.textContent='Format non accepté ou fichier supérieur à 10 Mo.';return;}
+   button.disabled=true;status.textContent='Transmission en cours…';
+   const path=profile.id+'/'+crypto.randomUUID()+'-'+file.name.replace(/[^a-zA-Z0-9._-]/g,'_');
+   const up=await db.storage.from('family-documents').upload(path,file,{contentType:file.type,upsert:false});
+   if(up.error){status.textContent='Échec de l’envoi : '+up.error.message;button.disabled=false;return;}
+   const row=await db.from('family_documents').insert({owner_id:profile.id,child_id:fd.get('child_id')||null,document_type:fd.get('document_type'),file_name:file.name,storage_path:path,mime_type:file.type,file_size:file.size});
+   if(row.error){await db.storage.from('family-documents').remove([path]);status.textContent='Enregistrement impossible : '+row.error.message;button.disabled=false;return;}
+   familyForm.reset();status.textContent='Document transmis à la madrassah.';button.disabled=false;await loadFamilyDocuments();
+  });
+ }
+ async function loadFamilyDocuments(){
+  const box=root.querySelector('#family-documents-list');if(!box)return;
+  let q=db.from('family_documents').select('id,owner_id,child_id,document_type,file_name,storage_path,file_size,review_status,review_note,uploaded_at').order('uploaded_at',{ascending:false});
+  if(isParent)q=q.eq('owner_id',profile.id);
+  const result=await q;if(result.error){box.textContent='Impossible de charger les documents familiaux : '+result.error.message;return;}
+  const rows=result.data||[],ownerIds=[...new Set(rows.map(d=>d.owner_id))];
+  const owners=ownerIds.length?await db.from('profiles').select('id,full_name,username').in('id',ownerIds):{data:[]};
+  const names=new Map((owners.data||[]).map(p=>[p.id,p.full_name||p.username||'Famille']));
+  const types={identity:'Identité',proof_address:'Domicile',photo:'Photo',authorization:'Autorisation',medical_note:'Information médicale',other:'Autre'};
+  box.innerHTML=rows.length?rows.map(d=>'<article class="document-row"><div><b>'+safe(types[d.document_type]||d.document_type)+' · '+safe(d.file_name)+'</b><small>'+safe(names.get(d.owner_id)||'Famille')+' · '+new Date(d.uploaded_at).toLocaleDateString('fr-FR')+' · '+size(d.file_size)+'</small><span class="pill">'+(d.review_status==='accepted'?'Validé':d.review_status==='rejected'?'À corriger':'En attente')+'</span>'+(d.review_note?'<p>'+safe(d.review_note)+'</p>':'')+'</div><div class="document-actions"><button type="button" class="action" data-family-download="'+safe(d.id)+'">Ouvrir</button>'+(isParent&&d.review_status==='pending'?'<button type="button" class="action" data-family-delete="'+safe(d.id)+'">Retirer</button>':'')+(isAdmin?'<select class="field" data-family-status="'+safe(d.id)+'"><option value="pending" '+(d.review_status==='pending'?'selected':'')+'>En attente</option><option value="accepted" '+(d.review_status==='accepted'?'selected':'')+'>Validé</option><option value="rejected" '+(d.review_status==='rejected'?'selected':'')+'>À corriger</option></select><input class="field" data-family-note="'+safe(d.id)+'" value="'+safe(d.review_note||'')+'" placeholder="Commentaire"><button class="action" type="button" data-family-save="'+safe(d.id)+'">Enregistrer</button>':'')+'</div></article>').join(''):'<div class="empty">Aucun document transmis pour le moment.</div>';
+  box.querySelectorAll('[data-family-download]').forEach(b=>b.addEventListener('click',()=>{const d=rows.find(x=>x.id===b.dataset.familyDownload);if(d)download('family-documents',d.storage_path,d.file_name);}));
+  box.querySelectorAll('[data-family-delete]').forEach(b=>b.addEventListener('click',async()=>{const d=rows.find(x=>x.id===b.dataset.familyDelete);if(!d||!confirm('Retirer ce document ?'))return;b.disabled=true;const del=await db.from('family_documents').delete().eq('id',d.id);if(del.error){b.disabled=false;alert(del.error.message);return;}await db.storage.from('family-documents').remove([d.storage_path]);await loadFamilyDocuments();}));
+  box.querySelectorAll('[data-family-save]').forEach(b=>b.addEventListener('click',async()=>{const id=b.dataset.familySave,statusValue=box.querySelector('[data-family-status="'+id+'"]').value,note=box.querySelector('[data-family-note="'+id+'"]').value.trim();b.disabled=true;const upd=await db.from('family_documents').update({review_status:statusValue,review_note:note||null,reviewed_at:new Date().toISOString(),reviewed_by:profile.id}).eq('id',id);b.disabled=false;if(upd.error){alert(upd.error.message);return;}await loadFamilyDocuments();}));
+ }
+ await loadFamilyDocuments();
+}
+window.madinaWireDocuments=wireMadinaDocuments;
+
+async function wireMadinaEnrollment(){
+ const root=document.getElementById('madina-enrollment-root');if(!root||root.dataset.ready==='1')return;root.dataset.ready='1';
+ const db=window.madinaSupabase,profile=window.madinaProfile;if(!db||!profile){root.innerHTML='<div class="notice">Connecte-toi pour consulter les informations.</div>';return;}
+ const role=String(profile.role||'').toLowerCase(),isAdmin=['super_admin','administration','directeur'].includes(role);
+ const safe=v=>typeof escapeTeacher==='function'?escapeTeacher(String(v??'')):String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ async function render(){
+  const q=await db.from('school_enrollment_settings').select('school_start_date,school_hours,required_documents').eq('id',true).maybeSingle();
+  if(q.error){root.innerHTML='<div class="notice">Impossible de charger les informations : '+safe(q.error.message)+'</div>';return;}
+  const d=q.data||{school_start_date:null,school_hours:'',required_documents:[]};
+  const date=d.school_start_date?new Date(d.school_start_date+'T12:00:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'}):'À communiquer';
+  let html='<section class="card enrollment-info-card"><span class="admin-eyebrow">RENTRÉE SCOLAIRE</span><div class="enrollment-facts"><div><small>Date de rentrée</small><strong>'+safe(date)+'</strong></div><div><small>Horaires de la madrassah</small><strong>'+(d.school_hours?safe(d.school_hours):'À communiquer')+'</strong></div></div><div class="notice">La première inscription se fait directement à la madrassah. Le site sert à consulter les informations et à transmettre les documents demandés lorsque le compte parent est activé.</div><h3>Documents à préparer</h3><ul class="enrollment-doc-list">'+((d.required_documents||[]).map(x=>'<li>'+safe(x)+'</li>').join('')||'<li>La liste sera communiquée par l’administration.</li>')+'</ul><button class="action enrollment-doc-link" type="button" data-open-documents>📁 Ouvrir mes documents</button></section>';
+  if(isAdmin)html+='<section class="card document-panel"><h3>⚙ Paramètres de rentrée</h3><form id="enrollment-settings-form" class="document-upload-form"><label>Date de rentrée<input class="field" type="date" name="school_start_date" value="'+safe(d.school_start_date||'')+'"></label><label>Horaires de la madrassah<textarea class="field" name="school_hours" rows="2" maxlength="500" placeholder="Ex. Mercredi 14h–17h, samedi 8h–12h">'+safe(d.school_hours||'')+'</textarea></label><label>Documents à préparer (un par ligne)<textarea class="field" name="required_documents" rows="4" maxlength="1200">'+safe((d.required_documents||[]).join('\n'))+'</textarea></label><button class="primary" type="submit">Enregistrer les informations</button><p id="enrollment-settings-status" class="teacher-status" role="status"></p></form></section>';
+  root.innerHTML=html;
+  root.querySelector('[data-open-documents]')?.addEventListener('click',()=>document.querySelector('[data-page="documents"]')?.click());
+  root.querySelector('#enrollment-settings-form')?.addEventListener('submit',async e=>{e.preventDefault();const form=e.currentTarget,button=form.querySelector('button'),status=root.querySelector('#enrollment-settings-status'),fd=new FormData(form);button.disabled=true;status.textContent='Enregistrement…';const payload={id:true,school_start_date:fd.get('school_start_date')||null,school_hours:String(fd.get('school_hours')||'').trim(),required_documents:String(fd.get('required_documents')||'').split('\n').map(x=>x.trim()).filter(Boolean),updated_by:profile.id,updated_at:new Date().toISOString()};const save=await db.from('school_enrollment_settings').upsert(payload,{onConflict:'id'});button.disabled=false;if(save.error){status.textContent='Enregistrement impossible : '+save.error.message;return;}await render();});
+ }
+ await render();
+}
+window.madinaWireEnrollment=wireMadinaEnrollment;
 
 async function wireAdminClassManager(){
  const grid=document.getElementById('admin-class-grid'),roster=document.getElementById('admin-class-roster'),db=window.madinaSupabase;
