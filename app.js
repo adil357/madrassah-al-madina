@@ -1,3 +1,15 @@
+(()=>{
+  const selector='input:not([type]),input[type="text"],input[type="search"],textarea,[contenteditable="true"]';
+  const apply=root=>{
+    if(!root||root.nodeType!==1)return;
+    if(root.matches?.(selector)&&!root.hasAttribute('dir'))root.setAttribute('dir','auto');
+    root.querySelectorAll?.(selector).forEach(field=>{if(!field.hasAttribute('dir'))field.setAttribute('dir','auto');});
+  };
+  apply(document.documentElement);
+  const observer=new MutationObserver(records=>records.forEach(record=>record.addedNodes.forEach(apply)));
+  observer.observe(document.documentElement,{childList:true,subtree:true});
+})();
+
 const pages={
 dashboard:{title:"Tableau de bord",html:`<h2 class="section-title">Bienvenue à la Madrassah</h2><p class="section-sub">Retrouvez ici les informations principales de votre espace.</p><section class="general-prayer prayer-dashboard card" aria-label="Horaires généraux de prière">
 <div class="general-prayer-toolbar"><div class="prayer-mosque-select"><label for="prayer-mosque-choice">Afficher les horaires</label><select id="prayer-mosque-choice" class="field"><option value="">Horaires généraux · Saint-Denis</option></select></div><button class="action" id="general-prayer-settings" type="button">⚙ Réglages</button><input id="general-prayer-date" type="hidden"></div>
