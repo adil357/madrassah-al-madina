@@ -53,7 +53,7 @@
     .auth-screen{min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 20% 10%,#1b5948 0,#0b211c 42%,#071410 100%);font-family:inherit;color:#f7f5ed}
     .auth-card{width:min(100%,440px);padding:34px;background:#102b23;border:1px solid rgba(210,178,92,.35);border-radius:22px;box-shadow:0 24px 80px #0008}
     .auth-brand{display:flex;align-items:center;gap:14px;margin-bottom:26px}
-    .auth-mark{width:48px;height:48px;display:grid;place-items:center;border-radius:14px;background:#d3b56c;color:#103f34;font-size:27px}
+    .auth-logo{width:76px;height:76px;object-fit:contain;flex:0 0 76px;border-radius:18px;background:#052f27}.maintenance-logo{display:block;width:88px;height:88px;object-fit:contain;margin:0 auto 18px;border-radius:20px;background:#052f27}
     .auth-brand b{display:block;font-size:19px}.auth-brand small{color:#d3b56c;letter-spacing:2px}
     .auth-card h1{font-size:25px;margin:0 0 8px}.auth-muted{color:#bdc9c1;margin:0 0 24px}
     .auth-card label{display:block;margin:15px 0 7px;color:#e9e4d7;font-size:14px}
@@ -74,7 +74,7 @@
   screen.className = 'auth-screen';
   screen.innerHTML = `
     <section class="auth-card" aria-label="Connexion Madrassah Al Madina">
-      <div class="auth-brand"><span class="auth-mark">م</span><span><b>Madrassah</b><small>AL MADINA</small></span></div>
+      <div class="auth-brand"><img class="auth-logo" src="./madina-logo.svg?v=20261205-logo-v1" alt="Logo Madrassah Al Madina"><span><b>Madrassah</b><small>AL MADINA</small></span></div>
       <p style="font-size:24px;margin:0 0 4px">السلام عليكم</p>
       <h1>Connexion</h1>
       <p class="auth-muted">Accède à ton espace sécurisé.</p>
@@ -95,7 +95,7 @@
   maintenanceScreen.id = 'madina-maintenance-screen';
   maintenanceScreen.hidden = true;
   maintenanceScreen.style.cssText = 'min-height:100vh;display:none;place-items:center;padding:24px;box-sizing:border-box;background:radial-gradient(circle at 20% 10%,#1b5948 0,#0b211c 42%,#071410 100%);color:#f7f5ed;text-align:center;font-family:inherit';
-  maintenanceScreen.innerHTML = '<section style="width:min(100%,560px);padding:36px 28px;border:1px solid rgba(210,178,92,.35);border-radius:22px;background:#102b23;box-shadow:0 24px 80px #0008"><div style="width:64px;height:64px;margin:0 auto 18px;border-radius:18px;background:#d3b56c;color:#103f34;display:grid;place-items:center;font-size:38px">م</div><p style="color:#d3b56c;letter-spacing:2px;font-size:11px;font-weight:700">MADRASSAH AL MADINA</p><h1 style="font-size:28px;margin:12px 0">Site en travaux</h1><p id="madina-maintenance-message" style="color:#bdc9c1;line-height:1.7">Notre site est temporairement en maintenance. Nous revenons très bientôt.</p><p style="color:#9aafa3;font-size:12px;margin-top:24px">Merci pour ta patience.</p></section>';
+  maintenanceScreen.innerHTML = '<section style="width:min(100%,560px);padding:36px 28px;border:1px solid rgba(210,178,92,.35);border-radius:22px;background:#102b23;box-shadow:0 24px 80px #0008"><img class="maintenance-logo" src="./madina-logo.svg?v=20261205-logo-v1" alt="Logo Madrassah Al Madina"><p style="color:#d3b56c;letter-spacing:2px;font-size:11px;font-weight:700">MADRASSAH AL MADINA</p><h1 style="font-size:28px;margin:12px 0">Site en travaux</h1><p id="madina-maintenance-message" style="color:#bdc9c1;line-height:1.7">Notre site est temporairement en maintenance. Nous revenons très bientôt.</p><p style="color:#9aafa3;font-size:12px;margin-top:24px">Merci pour ta patience.</p></section>';
   document.body.appendChild(maintenanceScreen);
 
   // Source unique de vérité : loading | login | app
