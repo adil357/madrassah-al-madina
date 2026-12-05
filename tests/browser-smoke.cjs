@@ -9,6 +9,13 @@ const htmlSource = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 if (!serviceWorkerSource.includes("event.data.type === 'SKIP_WAITING'")) throw new Error('Service worker cannot activate a waiting update');
 if (!htmlSource.includes('registration.update()') || !htmlSource.includes("registration.addEventListener('updatefound'")) throw new Error('Automatic update checks are not wired on page return');
 if (!serviceWorkerSource.includes("fetch(request).then(response =>")) throw new Error('Service worker must prefer the network when checking current app files');
+const authSource = fs.readFileSync(path.join(root, 'auth.js'), 'utf8');
+const manifestSource = fs.readFileSync(path.join(root, 'manifest.webmanifest'), 'utf8');
+if (!fs.existsSync(path.join(root, 'madina-logo.svg'))) throw new Error('Official Madrassah logo asset is missing');
+if (!authSource.includes('madina-logo.svg') || !authSource.includes('class="auth-logo"')) throw new Error('Real Madrassah logo is not displayed on the login screen');
+if (!serviceWorkerSource.includes("icon: './icon-192.png") || !serviceWorkerSource.includes("badge: './icon-192.png")) throw new Error('Push notification icon paths do not point to the existing root icon');
+if (serviceWorkerSource.includes("./icons/icon-192.png")) throw new Error('Push notification still references a missing icons/ directory');
+if (!manifestSource.includes('android-icon-square.svg')) throw new Error('Android install icon is missing from the web manifest');
 const mime = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.png': 'image/png' };
 const server = http.createServer((req, res) => {
   const pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
