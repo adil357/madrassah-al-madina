@@ -10,7 +10,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=20261201-pwa-install-v2">
   <link rel="icon" type="image/svg+xml" href="icon.svg?v=20261201-pwa-install-v2">
       <meta name="theme-color" content="#103f34">
-  <link rel="manifest" href="manifest.webmanifest?v=20261205-android-square-v2">
+  <link rel="manifest" href="manifest.webmanifest?v=20261205-logo-v1">
   <meta name="description" content="Espace numérique de la Madrassah Al Madina.">
   <title>Madrassah Al Madina</title>
   <link rel="stylesheet" href="style.css?v=20261204-class1-french-pronunciation">
@@ -31,7 +31,7 @@
     const checkUpdate = async () => {
       try {
         if (!registrationPromise) {
-          registrationPromise = navigator.serviceWorker.register('./service-worker.js?v=20261205-android-icon-v2', {
+          registrationPromise = navigator.serviceWorker.register('./service-worker.js?v=20261205-install-guide-v1', {
             scope: './',
             updateViaCache: 'none'
           });
