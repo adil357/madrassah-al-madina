@@ -1,4 +1,4 @@
-const CACHE_NAME = 'madina-shell-v48-install-guide-logo';
+const CACHE_NAME = 'madina-shell-v49-brand-push-fix';
 const APP_SHELL = [
   './', './index.html', './style.css', './app.js', './stories-content.js',
   './features.js', './school.js', './auth.js', './manifest.webmanifest',
@@ -22,8 +22,8 @@ self.addEventListener('push', event => {
   const title = payload.title || 'Madrassah Al Madina';
   const options = {
     body: payload.body || 'Tu as une nouvelle notification.',
-    icon: './icons/icon-192.png',
-    badge: './icons/icon-192.png',
+    icon: './icon-192.png?v=20261201-pwa-install-v2',
+    badge: './icon-192.png?v=20261201-pwa-install-v2',
     data: { url: payload.url || './' },
     tag: payload.tag || 'madina-notification'
   };
