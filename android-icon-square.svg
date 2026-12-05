@@ -1,21 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="Madrassah Al Madina">
 <defs>
- <linearGradient id="green" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#064a38"/><stop offset="1" stop-color="#002f25"/></linearGradient>
+ <linearGradient id="green" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#064a38"/><stop offset="1" stop-color="#002f25"/></linearGradient>
  <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffe9a3"/><stop offset=".55" stop-color="#e4bd61"/><stop offset="1" stop-color="#bd8a2e"/></linearGradient>
  <linearGradient id="ivory" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fffdf3"/><stop offset="1" stop-color="#f0e5c7"/></linearGradient>
+ <clipPath id="square"><rect x="78" y="78" width="356" height="356" rx="10"/></clipPath>
 </defs>
-<rect width="512" height="512" fill="url(#green)"/>
-<path d="M248 52C154 77 113 169 143 248c26 69 98 105 170 82-58 52-153 47-207-16C45 245 57 132 131 75c34-26 76-34 117-23Z" fill="url(#gold)"/>
-<path d="M180 292v-43c0-31 23-58 56-69 33 11 56 38 56 69v43Z" fill="url(#gold)"/>
-<path d="M226 184h20v-17h-20zM233 164v-13h6v13m-10-12 13-21 13 21Z" fill="url(#gold)"/>
-<path d="M318 292V164h17v128Zm-7-128 15-27 15 27Zm6 28h20v10h-20Zm-4 38h28v10h-28Z" fill="url(#gold)"/>
-<path d="M326 158c-3-17 8-33 25-37-8 9-10 20-6 30 4 9 12 15 22 16-18 10-37 3-41-9Z" fill="url(#gold)"/>
-<path d="M0 302Q256 272 512 302V512H0Z" fill="url(#ivory)"/>
-<path d="M0 302Q256 272 512 302" fill="none" stroke="#d7ae55" stroke-width="3"/>
-<text x="256" y="350" text-anchor="middle" fill="#073b30" font-family="Georgia,serif" font-size="21" letter-spacing="2.8">MADRASSAH</text>
-<text x="256" y="410" text-anchor="middle" fill="#073b30" font-family="Georgia,serif" font-size="48" letter-spacing="-.8">AL MADINA</text>
-<path d="M78 439h137m82 0h137" stroke="#c49a43" stroke-width="2.5"/>
-<path d="m256 427 7 10 11 3-11 5-7 11-7-11-11-5 11-3Z" fill="url(#gold)" stroke="#b88b39" stroke-width="1"/>
-<text x="256" y="482" text-anchor="middle" fill="#073b30" font-family="serif" font-size="30" direction="rtl">مدرسة المدينة</text>
-<rect x="4" y="4" width="504" height="504" fill="none" stroke="url(#gold)" stroke-width="7"/>
+<!-- Fond plein : le carré central reste bien visible même si Android applique son masque d'icône. -->
+<rect width="512" height="512" fill="#053a2b"/>
+<g clip-path="url(#square)">
+ <rect x="78" y="78" width="356" height="356" fill="url(#green)"/>
+ <path d="M248 102c-66 18-94 83-73 139 18 49 69 75 121 59-42 37-109 33-147-12-43-51-34-131 19-171 24-19 53-25 80-15Z" fill="url(#gold)"/>
+ <path d="M183 282v-30c0-25 18-46 43-55 25 9 43 30 43 55v30Z" fill="url(#gold)"/>
+ <path d="M218 198h16v-14h-16zm5-17v-10h6v10m-9-9 12-19 12 19Z" fill="url(#gold)"/>
+ <path d="M315 282V174h15v108Zm-6-108 13-23 13 23Zm5 24h24v9h-24Zm-3 32h30v9h-30Z" fill="url(#gold)"/>
+ <path d="M323 169c-3-15 7-29 22-33-7 8-9 18-5 27 3 8 10 13 19 14-16 9-33 3-36-8Z" fill="url(#gold)"/>
+ <path d="M78 290q178-21 356 0v144H78Z" fill="url(#ivory)"/>
+ <path d="M78 290q178-21 356 0" fill="none" stroke="#d7ae55" stroke-width="2.5"/>
+ <text x="256" y="326" text-anchor="middle" fill="#073b30" font-family="Georgia,'Times New Roman',serif" font-size="16" letter-spacing="2">MADRASSAH</text>
+ <text x="256" y="369" text-anchor="middle" fill="#073b30" font-family="Georgia,'Times New Roman',serif" font-size="35" letter-spacing="-.5">AL MADINA</text>
+ <path d="M132 391h82m84 0h82" stroke="#c49a43" stroke-width="2"/>
+ <path d="m256 382 6 8 9 3-9 4-6 9-6-9-9-4 9-3Z" fill="url(#gold)" stroke="#b88b39"/>
+ <text x="256" y="420" text-anchor="middle" fill="#073b30" font-family="serif" font-size="23" direction="rtl">مدرسة المدينة</text>
+</g>
+<rect x="78" y="78" width="356" height="356" rx="10" fill="none" stroke="url(#gold)" stroke-width="6"/>
 </svg>
