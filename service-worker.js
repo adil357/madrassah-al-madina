@@ -1,11 +1,13 @@
-const CACHE_NAME = 'madina-shell-v47-android-square-icon';
+const CACHE_NAME = 'madina-shell-v48-install-guide-logo';
 const APP_SHELL = [
   './', './index.html', './style.css', './app.js', './stories-content.js',
   './features.js', './school.js', './auth.js', './manifest.webmanifest',
   './apple-touch-icon.png?v=20261201-pwa-install-v2',
   './icon-192.png?v=20261201-pwa-install-v2',
   './icon.svg?v=20261201-pwa-install-v2',
-  './android-icon-square.svg?v=20261205-android-square-v2'
+  './android-icon-square.svg?v=20261205-logo-v1',
+  './madina-logo.svg?v=20261205-logo-v1',
+  './installation-guide.svg?v=20261205-samsung-guide-v1'
 ];
 self.addEventListener('message', event => {
   if (event.data && event.data.type === 'SKIP_WAITING') self.skipWaiting();
